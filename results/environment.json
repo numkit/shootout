@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-15T12:16:20Z",
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "python": "3.13.14"
+  },
+  "hardware": {
+    "cpu": {
+      "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+      "NumberOfCores": 24,
+      "NumberOfLogicalProcessors": 24,
+      "MaxClockSpeed": 2700
+    },
+    "gpus": [
+      {
+        "Name": "Intel(R) Graphics",
+        "AdapterRAM": 2147479552,
+        "DriverVersion": "32.0.101.8826"
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+        "AdapterRAM": 4293918720,
+        "DriverVersion": "32.0.15.9191"
+      }
+    ],
+    "ram_bytes": 68050067456
+  },
+  "engines": {
+    "numkit": {
+      "path": "C:\\Users\\User\\Projects\\numkit\\bundle\\build\\bin\\Release\\numkit.exe",
+      "version": "NumKit 1.0.0",
+      "size_mb": 20.38
+    },
+    "numkit_codegen": {
+      "path": "C:\\Users\\User\\Projects\\numkit\\bundle\\build\\bin\\Release\\numkit-codegen.exe",
+      "size_mb": 1.74
+    },
+    "runmat": {
+      "path": "C:\\Users\\User\\Projects\\numkit\\shootout\\.tools\\runmat\\bin\\runmat.exe",
+      "version": "runmat 0.7.4",
+      "size_mb": 849.41
+    },
+    "matlab": {
+      "path": "C:\\Program Files\\MATLAB\\R2025b\\bin\\matlab.exe",
+      "version": "R2025b"
+    }
+  }
+}

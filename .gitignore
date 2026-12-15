@@ -1,0 +1,24 @@
+# Isolated toolchains, downloaded binaries, caches, and optional external checkouts
+.tools/
+external/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary build & scratch outputs
+.tmp/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.out
+*.log

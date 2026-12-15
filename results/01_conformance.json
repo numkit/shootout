@@ -1,0 +1,3543 @@
+{
+  "schema_version": 1,
+  "total_cases": 168,
+  "suites": [
+    "01_syntax",
+    "02_types",
+    "03_indexing",
+    "04_functions_vm",
+    "05_oop_modules",
+    "06_linalg_num",
+    "07_kernels",
+    "08_io_text_data",
+    "09_workflows"
+  ],
+  "engines": {
+    "numkit": {
+      "wall_seconds": 9.27,
+      "totals": {
+        "total": 168,
+        "pass": 167,
+        "mismatch": 0,
+        "syntax_or_compile_error": 0,
+        "runtime_error": 1,
+        "timeout_or_crash": 0
+      },
+      "by_suite": {
+        "01_syntax": {
+          "total": 29,
+          "pass": 29,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        },
+        "02_types": {
+          "total": 15,
+          "pass": 15,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        },
+        "03_indexing": {
+          "total": 15,
+          "pass": 15,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        },
+        "04_functions_vm": {
+          "total": 22,
+          "pass": 22,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        },
+        "05_oop_modules": {
+          "total": 21,
+          "pass": 20,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 1,
+          "timeout_or_crash": 0
+        },
+        "06_linalg_num": {
+          "total": 21,
+          "pass": 21,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        },
+        "07_kernels": {
+          "total": 12,
+          "pass": 12,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        },
+        "08_io_text_data": {
+          "total": 15,
+          "pass": 15,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        },
+        "09_workflows": {
+          "total": 18,
+          "pass": 18,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "01_syntax/anonymous_fn_syntax_edges",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 287.96,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/block_comments_nesting_and_line_trap",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 284.7,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/block_keywords_and_switch_syntax",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 288.01,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/command_vs_expr_syntax",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 290.39,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/complex_literals_vs_shadowed_ij",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 246.58,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/contextual_keywords_as_vars",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 240.17,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/dot_operator_disambig",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 247.19,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/hex_and_binary_integer_literals",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 255.56,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/line_continuations",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 218.76,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/matrix_whitespace_ops",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 216.65,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/name_Equals_value_call_syntax",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 218.87,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/negative/arguments_after_executable_stmt",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 17.64,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_irirugoc/arguments_after_executable_stmt.m: An arguments block must precede all executable statements in a function (at line 9 col 5)"
+        },
+        {
+          "case_id": "01_syntax/negative/brace_on_lhs_multi_assign",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 18.44,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_mor879no/brace_on_lhs_multi_assign.m: Unexpected token ';' at line 5 col 10"
+        },
+        {
+          "case_id": "01_syntax/negative/case_after_otherwise_in_switch",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 16.95,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_ra9iwm84/case_after_otherwise_in_switch.m: Unexpected token 'case' at line 11 col 5"
+        },
+        {
+          "case_id": "01_syntax/negative/chained_assignment",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 16.65,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_h42jo80j/chained_assignment.m: Unexpected token '=' at line 5 col 7"
+        },
+        {
+          "case_id": "01_syntax/negative/classdef_after_stmt",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 22.83,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_4geipmnw/classdef_after_stmt.m: Illegal use of reserved keyword \"classdef\" at line 6 col 1"
+        },
+        {
+          "case_id": "01_syntax/negative/extra_stray_end",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 24.1,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_oehz4tj2/extra_stray_end.m: line 6, column 1: 'end' used outside of indexing context | in <script> (C:/Users/User/AppData/Local/Temp/nk_so_c_oehz4tj2/extra_stray_end.m:6)"
+        },
+        {
+          "case_id": "01_syntax/negative/increment_operator_unsupported",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 17.59,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_52tisszv/increment_operator_unsupported.m: Unexpected token ';' at line 6 col 4"
+        },
+        {
+          "case_id": "01_syntax/negative/invalid_lhs_expr_assign",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 18.72,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_8iwqoj9b/invalid_lhs_expr_assign.m: Compiler: unsupported assignment target"
+        },
+        {
+          "case_id": "01_syntax/negative/malformed_hex_literal",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 207.13,
+          "detail": "x = | 1"
+        },
+        {
+          "case_id": "01_syntax/negative/unclosed_block_comment",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 17.52,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_jn2gk9b5/unclosed_block_comment.m: Unterminated block comment at line 9 col 1"
+        },
+        {
+          "case_id": "01_syntax/negative/unclosed_double_quote_string",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 18.48,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_8orzkgvt/unclosed_double_quote_string.m: Unterminated string literal at line 5 col 5"
+        },
+        {
+          "case_id": "01_syntax/negative/unclosed_if_block",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 17.51,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_m5vqh3qr/unclosed_if_block.m: Parse error at line 8 col 1: expected end, got ''"
+        },
+        {
+          "case_id": "01_syntax/negative/unmatched_brackets",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 18.34,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_4d_u0gpl/unmatched_brackets.m: Mismatched bracket: expected ']' but found ')' at line 5 col 16"
+        },
+        {
+          "case_id": "01_syntax/numeric_literal_forms_and_leading_dot",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 228.55,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/operator_precedence_matrix",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 235.99,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/quote_transpose_concat_traps",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 228.52,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/semicolon_comma_statement_sep",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 214.56,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/transpose_and_quote_chains",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 239.28,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/cell_nesting_and_conversions",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 239.55,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/char_nd_and_coercions",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 234.88,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/complex_branch_cuts_and_zeros",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 222.18,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/datetime_duration_categorical_core",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 234.45,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/empty_nd_geometry",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 234.93,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/ieee754_nan_inf_signed_zero",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 235.07,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/integer_all_widths_and_bitops",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 220.6,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/integer_saturation_rounding",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 221.99,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/logical_ops_and_shortcircuit_errors",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 237.49,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/single_mixed_precision",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 238.16,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/sparse_creation_and_ops",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 223.19,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/string_arrays_and_methods",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 213.84,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/string_vs_char_semantics",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 238.47,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/struct_arrays_and_operations",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 240.57,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/table_core_operations",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 233.75,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/auto_growth_and_fill_values",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 226.93,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/cell_paren_vs_brace_assign",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 242.93,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/colon_operator_edge_cases",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 237.07,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/concatenation_type_precedence",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 222.66,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/cow_compound_lvalue_unshare",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 211.44,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/dynamic_fields_and_chained_indexing",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 232.31,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/end_and_linear_nd",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 222.51,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/end_in_nested_and_multi_dim",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 223.81,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/implicit_expansion_nd",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 218.24,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/linear_assignment_shape_preservation",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 224.52,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/logical_indexing_growth_and_errors",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 226.55,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/nd_reshape_permute_squeeze",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 233.32,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/slice2d_binop_aliasing",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 238.15,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/slice_deletion_orientation",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 234.05,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/trailing_singleton_dims_and_sub2ind",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 236.85,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/anon_fn_workspace_snapshot",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 231.81,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/ans_and_inputname_reflection",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 232.36,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/arguments_block_positional_defaults",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 233.63,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/arguments_block_repeating_and_namevalue",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 235.24,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/closures_in_loops_binding_semantics",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 231.28,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/closures_mutable_upvalues",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 220.16,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/control_flow_switch_while_break",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 228.95,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/cow_function_arg_aliasing",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 231.3,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/csl_splat_and_collapse",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 212.96,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/eval_evalin_assignin_scopes",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 220.5,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/ewise_and_transpose_fusion_edges",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 234.28,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/feval_str2func_func2str",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 228.05,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/for_range_fast_vs_slow",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 216.96,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/horzcat_append_loop_growth",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 218.74,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/multi_assign_lhs_evaluation_order",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 227.96,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/nargin_nargout_and_tilde",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 222.37,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/oncleanup_raii_normal_and_throw",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 221.47,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/persistent_and_global_scoping",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 217.54,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/recursion_and_mutual_local_fns",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 239.29,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/shortcircuit_if_vs_expr",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 226.72,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/try_catch_mexception_unwind",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 238.87,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/varargin_varargout_forwarding",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 213.28,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/abstract_and_sealed_classes",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 221.61,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/custom_subsref_subsasgn_end",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 230.7,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/enumeration_class_methods",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 225.0,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/events_listeners_and_notify",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 226.17,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/function_precedence_shadowing",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 231.87,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/handle_destructor_delete_isvalid",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 249.32,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/handle_lifecycle_and_events_or_links",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 1431.75,
+          "detail": "1 | 100 | __VAR_END__ | __SO_VARS_OK__"
+        },
+        {
+          "case_id": "05_oop_modules/introspection_isa_metaclass",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 227.54,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/isequal_isequaln_deep_containers",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 206.43,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/legacy_at_folder_class",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 204.76,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/method_arity_boundaries",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 206.52,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/multiple_inheritance_diamond",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 195.16,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/object_arrays_and_csl_props",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 192.08,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/operator_overloading_dual",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 191.8,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/package_scoped_class_and_import",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 190.66,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/pkg_and_multi_out_method",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 196.37,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/private_folder_scoping",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 195.65,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/property_attributes_and_access",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 201.69,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/static_methods_and_factories",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 207.95,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/subsref_chained_dot_brace_paren",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 209.45,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/value_vs_handle_inherit",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 216.91,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/backslash_special_structures",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 209.13,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/complex_factorizations_backslash",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 197.77,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/fft_1d_2d_parseval_and_primes",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 194.6,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/fminsearch_nelder_mead_2d_3d",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 205.41,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/forsythe_defective_jordan_schur",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 203.97,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/generalized_eig_and_qz_invariants",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 218.89,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/gsvd_reconstruction_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 211.17,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/higham_ill_conditioned_residuals",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 223.42,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/interpolation_and_quadrature_core",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 222.06,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/kron_null_orth_and_norms",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 223.79,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/matrix_expm_logm_sqrtm",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 217.21,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/ode23_and_ode15s_stiff_decay",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 228.15,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/ode45_harmonic_and_events",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 212.31,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/pascal_spd_exact_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 208.46,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/polynomial_calculus_conv_deconv",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 200.71,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/qr_pivoting_and_chol_two_output",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 229.72,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/rootfinding_and_1d_min_core",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 230.22,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/sparse_direct_solvers_and_lu_qr",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 243.89,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/special_functions_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 240.05,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/vandermonde_and_companion_roots",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 199.18,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/wilkinson_and_rosser_symmetric_eig",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 197.19,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/conjugate_gradient_poisson",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 204.63,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/cooley_tukey_fft_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 203.89,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/edit_distance_dp_matrix",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 209.0,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/fdtd_1d_wave_cavity",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 202.8,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/householder_qr_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 204.36,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/kmeans_lloyd_deterministic",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 219.39,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/lu_partial_pivot_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 190.42,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/nbody_symplectic_leapfrog",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 188.27,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/pagerank_power_iter",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 193.29,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/poisson_2d_gauss_seidel",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 214.57,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/rk4_euler_rigid_body",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 199.24,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/viterbi_hmm_decoder",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 198.59,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/accumarray_and_group_splitapply",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 186.97,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/ascii_save_load_roundtrip",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 195.3,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/base_conversions_swapbytes_typecast",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 189.84,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/binary_file_io_fseek_ftell",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 189.06,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/cumulative_ops_and_diff_gradient",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 201.01,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/find_k_first_last_and_nonzeros",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 211.26,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/histcounts_and_discretize_edges",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 198.51,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/mat_save_load_roundtrip",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 193.16,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/regexp_tokens_named_and_split",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 195.21,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/regexprep_backrefs_and_arrays",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 193.39,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/set_ops_unique_ismember_rows",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 213.18,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/sorting_complex_nan_and_sortrows",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 201.67,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/sprintf_cyclic_and_formatting",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 190.04,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/sscanf_and_textscan_parsing",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 214.34,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/text_file_io_fgetl_vs_fgets",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 229.99,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf01_signal_multirate_iir_spectral",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 225.37,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf02_signal_stft_hilbert_ar_envelope",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 205.31,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf03_stats_glm_ridge_hypothesis_pipeline",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 209.95,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf04_stats_pca_clustering_spline_fit",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 213.86,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf05_image_morphology_watershed_props",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 211.13,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf06_image_color_edges_hough_radon",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 204.82,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf07_comm_qam_conv_viterbi_link",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 213.74,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf08_comm_ofdm_hamming_huffman",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 224.0,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf09_control_lqr_observer_closedloop",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 228.39,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf10_control_c2d_dlqr_kalman_margins",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 213.63,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf11_wavelet_multilevel_1d_2d_denoise",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 200.17,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf12_wavelet_packets_cwt_ridge",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 208.68,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf13_audio_mfcc_mel_pitch_pipeline",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 224.48,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf14_optim_constrained_qp_lp_nlsq",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 198.47,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf15_optim_fmincon_rosenbrock_kkt",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 192.76,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf16_cas_calculus_transforms_ode",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 192.83,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf17_cas_vector_calc_codegen_optim",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 210.49,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf18_cross_toolbox_radar_sonar_chain",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 191.89,
+          "detail": ""
+        }
+      ]
+    },
+    "runmat-cpu": {
+      "wall_seconds": 42.84,
+      "totals": {
+        "total": 168,
+        "pass": 88,
+        "mismatch": 18,
+        "syntax_or_compile_error": 6,
+        "runtime_error": 56,
+        "timeout_or_crash": 0
+      },
+      "by_suite": {
+        "01_syntax": {
+          "total": 29,
+          "pass": 20,
+          "mismatch": 2,
+          "syntax_or_compile_error": 4,
+          "runtime_error": 3,
+          "timeout_or_crash": 0
+        },
+        "02_types": {
+          "total": 15,
+          "pass": 8,
+          "mismatch": 3,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 4,
+          "timeout_or_crash": 0
+        },
+        "03_indexing": {
+          "total": 15,
+          "pass": 11,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 4,
+          "timeout_or_crash": 0
+        },
+        "04_functions_vm": {
+          "total": 22,
+          "pass": 13,
+          "mismatch": 4,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 5,
+          "timeout_or_crash": 0
+        },
+        "05_oop_modules": {
+          "total": 21,
+          "pass": 9,
+          "mismatch": 1,
+          "syntax_or_compile_error": 2,
+          "runtime_error": 9,
+          "timeout_or_crash": 0
+        },
+        "06_linalg_num": {
+          "total": 21,
+          "pass": 9,
+          "mismatch": 3,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 9,
+          "timeout_or_crash": 0
+        },
+        "07_kernels": {
+          "total": 12,
+          "pass": 11,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 1,
+          "timeout_or_crash": 0
+        },
+        "08_io_text_data": {
+          "total": 15,
+          "pass": 6,
+          "mismatch": 5,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 4,
+          "timeout_or_crash": 0
+        },
+        "09_workflows": {
+          "total": 18,
+          "pass": 1,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 17,
+          "timeout_or_crash": 0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "01_syntax/anonymous_fn_syntax_edges",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 697.61,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/block_comments_nesting_and_line_trap",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 579.96,
+          "detail": "exit=0"
+        },
+        {
+          "case_id": "01_syntax/block_keywords_and_switch_syntax",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 698.73,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/command_vs_expr_syntax",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 682.57,
+          "detail": "6 | out_cmd_args = ans; | | ^^^^^^^^^^^^^^^^^^ | callstack: | command_vs_expr_syntax.m @ command_vs_expr_syntax.m:6:1"
+        },
+        {
+          "case_id": "01_syntax/complex_literals_vs_shadowed_ij",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 605.92,
+          "detail": "out_zero_imag_isreal[1]: expected True, got False; out_zero_imag_val: serialization error (malformed complex pair at 0: '__SO_VARS_OK__')"
+        },
+        {
+          "case_id": "01_syntax/contextual_keywords_as_vars",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "fail",
+          "category": "syntax_or_compile_error",
+          "wall_ms": 285.01,
+          "detail": "id: RunMat:SyntaxError | --> contextual_keywords_as_vars.m:9:1 | 9 | arguments = properties(end) - events; | | ^"
+        },
+        {
+          "case_id": "01_syntax/dot_operator_disambig",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 586.49,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/hex_and_binary_integer_literals",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 591.6,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/line_continuations",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 620.77,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/matrix_whitespace_ops",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 622.8,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/name_Equals_value_call_syntax",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 687.43,
+          "detail": "out_matches_classic[1]: expected True, got False"
+        },
+        {
+          "case_id": "01_syntax/negative/arguments_after_executable_stmt",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 270.36,
+          "detail": "id: RunMat:SyntaxError | --> arguments_after_executable_stmt.m:9:5 | 9 |     arguments | |     ^"
+        },
+        {
+          "case_id": "01_syntax/negative/brace_on_lhs_multi_assign",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 271.1,
+          "detail": "id: RunMat:SyntaxError | --> brace_on_lhs_multi_assign.m:5:10 | 5 | [a, b] = ; | |          ^"
+        },
+        {
+          "case_id": "01_syntax/negative/case_after_otherwise_in_switch",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 239.65,
+          "detail": "id: RunMat:SyntaxError | --> case_after_otherwise_in_switch.m:11:5 | 11 |     case 2 | |     ^"
+        },
+        {
+          "case_id": "01_syntax/negative/chained_assignment",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 291.08,
+          "detail": "id: RunMat:SyntaxError | --> chained_assignment.m:5:7 | 5 | a = b = 1; | |       ^"
+        },
+        {
+          "case_id": "01_syntax/negative/classdef_after_stmt",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "fail",
+          "category": "syntax_or_compile_error",
+          "wall_ms": 565.57,
+          "detail": "expected parse-error, but engine exited 0"
+        },
+        {
+          "case_id": "01_syntax/negative/extra_stray_end",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 332.19,
+          "detail": "error: invalid MIR expression region: MIR end expression is not enclosed by a contextual index component | id: RunMat:CompileError"
+        },
+        {
+          "case_id": "01_syntax/negative/increment_operator_unsupported",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 269.0,
+          "detail": "id: RunMat:SyntaxError | --> increment_operator_unsupported.m:6:4 | 6 | x++; | |    ^"
+        },
+        {
+          "case_id": "01_syntax/negative/invalid_lhs_expr_assign",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 280.72,
+          "detail": "id: RunMat:SyntaxError | --> invalid_lhs_expr_assign.m:5:9 | 5 | (a + b) = 5; | |         ^"
+        },
+        {
+          "case_id": "01_syntax/negative/malformed_hex_literal",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 288.85,
+          "detail": "id: RunMat:SyntaxError | --> malformed_hex_literal.m:5:5 | 5 | x = 0x1G; | |     ^"
+        },
+        {
+          "case_id": "01_syntax/negative/unclosed_block_comment",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "fail",
+          "category": "syntax_or_compile_error",
+          "wall_ms": 550.24,
+          "detail": "expected parse-error, but engine exited 0"
+        },
+        {
+          "case_id": "01_syntax/negative/unclosed_double_quote_string",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 273.04,
+          "detail": "id: RunMat:SyntaxError | --> unclosed_double_quote_string.m:5:27 | 5 | s = \"unterminated string; | |                           ^"
+        },
+        {
+          "case_id": "01_syntax/negative/unclosed_if_block",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 256.94,
+          "detail": "id: RunMat:SyntaxError | --> unclosed_if_block.m:8:1 | 8 | | | ^"
+        },
+        {
+          "case_id": "01_syntax/negative/unmatched_brackets",
+          "suite": "01_syntax",
+          "expect": "parse-error",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 270.03,
+          "detail": "id: RunMat:SyntaxError | --> unmatched_brackets.m:5:16 | 5 | A = [1, 2; 3, 4); | |                ^"
+        },
+        {
+          "case_id": "01_syntax/numeric_literal_forms_and_leading_dot",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 620.23,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/operator_precedence_matrix",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 699.84,
+          "detail": "19 | out_colon_rel   = (1:4 == 2);             % [false, true, false, false] | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | operator_precedence_matrix.m @ operator_precedence_matrix.m:19:1"
+        },
+        {
+          "case_id": "01_syntax/quote_transpose_concat_traps",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 589.57,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/semicolon_comma_statement_sep",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 609.86,
+          "detail": ""
+        },
+        {
+          "case_id": "01_syntax/transpose_and_quote_chains",
+          "suite": "01_syntax",
+          "expect": "ok",
+          "status": "fail",
+          "category": "syntax_or_compile_error",
+          "wall_ms": 279.3,
+          "detail": "id: RunMat:SyntaxError | --> transpose_and_quote_chains.m:8:20 | 8 | out_real_dbl_t = R''; | |                    ^"
+        },
+        {
+          "case_id": "02_types/cell_nesting_and_conversions",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 727.62,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/char_nd_and_coercions",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 650.65,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/complex_branch_cuts_and_zeros",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 636.64,
+          "detail": "out_isreal_cancelled[1]: expected True, got False; out_log_neg1: complex flag mismatch (expected True, got False); missing var 'out_pow_half'; missing var 'out_real_cancelled'"
+        },
+        {
+          "case_id": "02_types/datetime_duration_categorical_core",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 757.43,
+          "detail": "41 | out_counts     = countcats(c); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | datetime_duration_categorical_core.m @ datetime_duration_categorical_core.m:41:1"
+        },
+        {
+          "case_id": "02_types/empty_nd_geometry",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 635.66,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/ieee754_nan_inf_signed_zero",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 666.72,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/integer_all_widths_and_bitops",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 744.29,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/integer_saturation_rounding",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 612.85,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/logical_ops_and_shortcircuit_errors",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 612.1,
+          "detail": "out_err_elem_and_nan[1]: expected True, got False; out_err_empty_sc_and[1]: expected True, got False; out_err_nonscalar_sc_and[1]: expected True, got False; out_err_nonscalar_sc_or[1]: expected True, got False"
+        },
+        {
+          "case_id": "02_types/single_mixed_precision",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 751.0,
+          "detail": "out_cplx_prod: complex flag mismatch (expected True, got False); missing var 'out_eps_single'"
+        },
+        {
+          "case_id": "02_types/sparse_creation_and_ops",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 647.02,
+          "detail": "38 | out_spfun = spfun(@(x) x + 100, S); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | sparse_creation_and_ops.m @ sparse_creation_and_ops.m:38:1"
+        },
+        {
+          "case_id": "02_types/string_arrays_and_methods",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 613.4,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/string_vs_char_semantics",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 590.62,
+          "detail": ""
+        },
+        {
+          "case_id": "02_types/struct_arrays_and_operations",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 653.84,
+          "detail": "7 | S = struct('a', {10, 20; 30, 40}, 'b', 99, 'tag', {{'x', 'y'}}); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | struct_arrays_and_operations.m @ struct_arrays_and_operations.m:7:1"
+        },
+        {
+          "case_id": "02_types/table_core_operations",
+          "suite": "02_types",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 642.08,
+          "detail": "24 | out_brace_all_num = T{:, {'Age', 'Score'}}; | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | table_core_operations.m @ table_core_operations.m:24:1"
+        },
+        {
+          "case_id": "03_indexing/auto_growth_and_fill_values",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 705.81,
+          "detail": "29 | lg(5) = true; | | ^^^^^^^^^^^^ | callstack: | auto_growth_and_fill_values.m @ auto_growth_and_fill_values.m:29:1"
+        },
+        {
+          "case_id": "03_indexing/cell_paren_vs_brace_assign",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 664.53,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/colon_operator_edge_cases",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 690.89,
+          "detail": "39 | r_nan1 = 1:NaN; | | ^^^^^^^^^^^^^^ | callstack: | colon_operator_edge_cases.m @ colon_operator_edge_cases.m:39:1"
+        },
+        {
+          "case_id": "03_indexing/concatenation_type_precedence",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 723.39,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/cow_compound_lvalue_unshare",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 684.79,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/dynamic_fields_and_chained_indexing",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 370.02,
+          "detail": "error: bytecode operand-stack depth disagrees at control-flow join instruction 296: 1 versus 2 | id: RunMat:CompileError"
+        },
+        {
+          "case_id": "03_indexing/end_and_linear_nd",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 640.64,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/end_in_nested_and_multi_dim",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 683.97,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/implicit_expansion_nd",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 726.78,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/linear_assignment_shape_preservation",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 686.96,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/logical_indexing_growth_and_errors",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 608.33,
+          "detail": "38 | g([false, false, false, false, true]) = 99; | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | logical_indexing_growth_and_errors.m @ logical_indexing_growth_and_errors.m:38:1"
+        },
+        {
+          "case_id": "03_indexing/nd_reshape_permute_squeeze",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 878.74,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/slice2d_binop_aliasing",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 1407.19,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/slice_deletion_orientation",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 582.21,
+          "detail": ""
+        },
+        {
+          "case_id": "03_indexing/trailing_singleton_dims_and_sub2ind",
+          "suite": "03_indexing",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 664.82,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/anon_fn_workspace_snapshot",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 644.82,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/ans_and_inputname_reflection",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 694.52,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/arguments_block_positional_defaults",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 270.26,
+          "detail": "id: RunMat:FunctionArgumentDefaultUnsupported | --> arguments_block_positional_defaults.m:47:1 | 47 | function vec = dep_defaults(a, b, c) | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "case_id": "04_functions_vm/arguments_block_repeating_and_namevalue",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 266.26,
+          "detail": "id: RunMat:FunctionArgumentValidationUnsupported | --> arguments_block_repeating_and_namevalue.m:63:1 | 63 | function [total, count, vec] = collect_repeating(x) | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "case_id": "04_functions_vm/closures_in_loops_binding_semantics",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 659.52,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/closures_mutable_upvalues",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 567.83,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/control_flow_switch_while_break",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 844.34,
+          "detail": "out_err_if_nan[1]: expected True, got False; out_nested_loop_trace: size mismatch (expected [1, 3], got [1, 2])"
+        },
+        {
+          "case_id": "04_functions_vm/cow_function_arg_aliasing",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 686.36,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/csl_splat_and_collapse",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 550.44,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/eval_evalin_assignin_scopes",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 596.31,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/ewise_and_transpose_fusion_edges",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 1188.96,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/feval_str2func_func2str",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 533.2,
+          "detail": "20 | out_str2func_anon  = fh_anon([1, 3, 5], [2, 4, 12]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | feval_str2func_func2str.m @ feval_str2func_func2str.m:20:1"
+        },
+        {
+          "case_id": "04_functions_vm/for_range_fast_vs_slow",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 567.07,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/horzcat_append_loop_growth",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 785.28,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/multi_assign_lhs_evaluation_order",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 646.62,
+          "detail": "out_dep_arr[1]: expected 0, got 77 (diff=7.700e+01, tol=1.0e-11); out_dep_arr[3]: expected 77, got 0 (diff=7.700e+01, tol=1.0e-11); out_repeated_lhs[1]: expected 25, got 5 (diff=2.000e+01, tol=1.0e-11)"
+        },
+        {
+          "case_id": "04_functions_vm/nargin_nargout_and_tilde",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 627.68,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/oncleanup_raii_normal_and_throw",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 646.44,
+          "detail": "missing var 'out_caught_id'; missing var 'out_log'; missing var 'out_normal_val'"
+        },
+        {
+          "case_id": "04_functions_vm/persistent_and_global_scoping",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 539.27,
+          "detail": "missing var 'out_global_sum'; missing var 'out_global_vec'; missing var 'out_persistent_seq'; missing var 'out_shadow_local'"
+        },
+        {
+          "case_id": "04_functions_vm/recursion_and_mutual_local_fns",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2220.77,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/shortcircuit_if_vs_expr",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 652.68,
+          "detail": "|     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | shortcircuit_if_vs_expr.m @ shortcircuit_if_vs_expr.m:38:13 | must_not_execute @ shortcircuit_if_vs_expr.m:94:5"
+        },
+        {
+          "case_id": "04_functions_vm/try_catch_mexception_unwind",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 726.2,
+          "detail": ""
+        },
+        {
+          "case_id": "04_functions_vm/varargin_varargout_forwarding",
+          "suite": "04_functions_vm",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 288.38,
+          "detail": "id: RunMat:CompileError | --> varargin_varargout_forwarding.m:43:9 | 43 |         [varargout{1:nargout}] = inner_stats(varargin{:}); | |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "case_id": "05_oop_modules/abstract_and_sealed_classes",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 567.58,
+          "detail": "1 | % @tags: classdef, abstract-class, abstract-properties, abstract-methods, sealed-methods | | ^ | callstack: | main.m @ main.m:1:1"
+        },
+        {
+          "case_id": "05_oop_modules/custom_subsref_subsasgn_end",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "syntax_or_compile_error",
+          "wall_ms": 219.47,
+          "detail": "error: project composition failed: failed to parse graph-declared source \\\\?\\C:\\Users\\User\\AppData\\Local\\Temp\\nk_so_c_lj0sitmk\\RingBuf.m: Syntax error at position 420: expected identifier (found: 'end') (expected: identifier) | id: RunMat:ProjectComposition"
+        },
+        {
+          "case_id": "05_oop_modules/enumeration_class_methods",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "syntax_or_compile_error",
+          "wall_ms": 226.97,
+          "detail": "error: project composition failed: failed to parse graph-declared source \\\\?\\C:\\Users\\User\\AppData\\Local\\Temp\\nk_so_c_52x_p79h\\SeverityLevel.m: Syntax error at position 220: expected 'end' after enumeration (found: '(') | id: RunMat:ProjectComposition"
+        },
+        {
+          "case_id": "05_oop_modules/events_listeners_and_notify",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 595.11,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/function_precedence_shadowing",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 660.51,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/handle_destructor_delete_isvalid",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 563.97,
+          "detail": "16 | out_vec_valid = isvalid([r1, r2]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:16:1"
+        },
+        {
+          "case_id": "05_oop_modules/handle_lifecycle_and_events_or_links",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 636.78,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/introspection_isa_metaclass",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 576.06,
+          "detail": "27 |     isprop(c, 'Radius'), ... | |     ^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:27:5"
+        },
+        {
+          "case_id": "05_oop_modules/isequal_isequaln_deep_containers",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 759.91,
+          "detail": "out_value_objs[1]: expected True, got False; out_value_objs[4]: expected True, got False; out_value_objs[5]: expected True, got False"
+        },
+        {
+          "case_id": "05_oop_modules/legacy_at_folder_class",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 572.64,
+          "detail": "5 | p0 = LegacyPoly(); | | ^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:5:1"
+        },
+        {
+          "case_id": "05_oop_modules/method_arity_boundaries",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 728.08,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/multiple_inheritance_diamond",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 564.45,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/object_arrays_and_csl_props",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 569.41,
+          "detail": "26 | grown(3) = SensorSample(30, 9.75, 'tail'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:26:1"
+        },
+        {
+          "case_id": "05_oop_modules/operator_overloading_dual",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 742.49,
+          "detail": "24 | gx = ((3 - DualNum(xv, 1)) * (DualNum(yv, 0) ^ 2)) / (DualNum(xv, 1) + 2) + (2 ^ DualNum(xv, 1)); | |                                                                             ^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:24:77"
+        },
+        {
+          "case_id": "05_oop_modules/package_scoped_class_and_import",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 587.39,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/pkg_and_multi_out_method",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 539.52,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/private_folder_scoping",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 569.17,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/property_attributes_and_access",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 567.76,
+          "detail": "6 | out_const = [VaultItem.SCHEMA_VER, VaultItem.FEE_BP, v_def.SCHEMA_VER]; | |                                                      ^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:6:54"
+        },
+        {
+          "case_id": "05_oop_modules/static_methods_and_factories",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 582.27,
+          "detail": "7 | I_inst = R.identity(); | | ^^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:7:1"
+        },
+        {
+          "case_id": "05_oop_modules/subsref_chained_dot_brace_paren",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 636.97,
+          "detail": ""
+        },
+        {
+          "case_id": "05_oop_modules/value_vs_handle_inherit",
+          "suite": "05_oop_modules",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 566.24,
+          "detail": "|                                                                    ^^^^^^^ | callstack: | main.m @ main.m:5:1 | SubVal.SubVal @ SubVal.m:7:13"
+        },
+        {
+          "case_id": "06_linalg_num/backslash_special_structures",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 960.28,
+          "detail": "45 | yt = bt' / Ts'; | | ^^^^^^^^^^^^^^ | callstack: | backslash_special_structures.m @ backslash_special_structures.m:45:1"
+        },
+        {
+          "case_id": "06_linalg_num/complex_factorizations_backslash",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 595.53,
+          "detail": "out_chol_diag: complex flag mismatch (expected False, got True)"
+        },
+        {
+          "case_id": "06_linalg_num/fft_1d_2d_parseval_and_primes",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 1330.73,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/fminsearch_nelder_mead_2d_3d",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 827.07,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/forsythe_defective_jordan_schur",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 632.07,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/generalized_eig_and_qz_invariants",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 709.43,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/gsvd_reconstruction_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 657.73,
+          "detail": "19 | sigma = gsvd(A, B); | | ^^^^^^^^^^^^^^^^^^ | callstack: | gsvd_reconstruction_identities.m @ gsvd_reconstruction_identities.m:19:1"
+        },
+        {
+          "case_id": "06_linalg_num/higham_ill_conditioned_residuals",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 691.13,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/interpolation_and_quadrature_core",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 740.33,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/kron_null_orth_and_norms",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 860.58,
+          "detail": "38 | Q = orth(M); | | ^^^^^^^^^^^ | callstack: | kron_null_orth_and_norms.m @ kron_null_orth_and_norms.m:38:1"
+        },
+        {
+          "case_id": "06_linalg_num/matrix_expm_logm_sqrtm",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 645.92,
+          "detail": "14 | EA = expm(A); | | ^^^^^^^^^^^^ | callstack: | matrix_expm_logm_sqrtm.m @ matrix_expm_logm_sqrtm.m:14:1"
+        },
+        {
+          "case_id": "06_linalg_num/ode23_and_ode15s_stiff_decay",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 1167.75,
+          "detail": "22 |     Y23_exact_g(k, :) = (expm(A * t_grid(k)) * y0_lin)'; | |                          ^^^^^^^^^^^^^^^^^^^ | callstack: | ode23_and_ode15s_stiff_decay.m @ ode23_and_ode15s_stiff_decay.m:22:26"
+        },
+        {
+          "case_id": "06_linalg_num/ode45_harmonic_and_events",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 712.47,
+          "detail": "11 | opts_nonterm = odeset('RelTol', 1e-9, 'AbsTol', 1e-12, 'Events', @zero_cross_nonterm); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | ode45_harmonic_and_events.m @ ode45_harmonic_and_events.m:11:1"
+        },
+        {
+          "case_id": "06_linalg_num/pascal_spd_exact_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 615.7,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/polynomial_calculus_conv_deconv",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 708.84,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/qr_pivoting_and_chol_two_output",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 1073.59,
+          "detail": "80 |     norm(R_bad' * R_bad - IndefMat(1:flag_bad-1, 1:flag_bad-1), 'fro') < 1e-14 ... | |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | qr_pivoting_and_chol_two_output.m @ qr_pivoting_and_chol_two_output.m:80:10"
+        },
+        {
+          "case_id": "06_linalg_num/rootfinding_and_1d_min_core",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 561.8,
+          "detail": "out_inv_ok[4]: expected True, got False; out_xmin[1]: expected 1.249997498966665, got 1.250034668418233 (diff=3.717e-05, tol=1.0e-08)"
+        },
+        {
+          "case_id": "06_linalg_num/sparse_direct_solvers_and_lu_qr",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 1020.94,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/special_functions_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 870.05,
+          "detail": "17 | beta_ab = beta(a, b); | | ^^^^^^^^^^^^^^^^^^^^ | callstack: | special_functions_identities.m @ special_functions_identities.m:17:1"
+        },
+        {
+          "case_id": "06_linalg_num/vandermonde_and_companion_roots",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 671.32,
+          "detail": "11 | V = vander(x); | | ^^^^^^^^^^^^^ | callstack: | vandermonde_and_companion_roots.m @ vandermonde_and_companion_roots.m:11:1"
+        },
+        {
+          "case_id": "06_linalg_num/wilkinson_and_rosser_symmetric_eig",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 693.31,
+          "detail": "out_inv_ok[3]: expected True, got False; out_inv_ok[6]: expected True, got False"
+        },
+        {
+          "case_id": "07_kernels/conjugate_gradient_poisson",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 988.21,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/cooley_tukey_fft_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 1218.47,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/edit_distance_dp_matrix",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 16383.84,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/fdtd_1d_wave_cavity",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 825.41,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/householder_qr_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 973.25,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/kmeans_lloyd_deterministic",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 7355.96,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/lu_partial_pivot_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 1287.27,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/nbody_symplectic_leapfrog",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 6853.39,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/pagerank_power_iter",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 667.7,
+          "detail": "26 | deg = full(sum(A, 1)); | |            ^^^^^^^^^ | callstack: | pagerank_power_iter.m @ pagerank_power_iter.m:26:12"
+        },
+        {
+          "case_id": "07_kernels/poisson_2d_gauss_seidel",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 19780.68,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/rk4_euler_rigid_body",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2039.25,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/viterbi_hmm_decoder",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 1869.78,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/accumarray_and_group_splitapply",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 687.42,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/ascii_save_load_roundtrip",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 565.7,
+          "detail": "error: save: unsupported option '-ascii' | id: MATLAB:save:InvalidOption | callstack: | ascii_save_load_roundtrip.m @ ascii_save_load_roundtrip.m:13:5"
+        },
+        {
+          "case_id": "08_io_text_data/base_conversions_swapbytes_typecast",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 660.88,
+          "detail": "16 | out_d2base36 = dec2base(1295, 36); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | base_conversions_swapbytes_typecast.m @ base_conversions_swapbytes_typecast.m:16:1"
+        },
+        {
+          "case_id": "08_io_text_data/binary_file_io_fseek_ftell",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 663.93,
+          "detail": "error: Undefined function: ftell | id: MATLAB:UndefinedFunction | callstack: | binary_file_io_fseek_ftell.m @ binary_file_io_fseek_ftell.m:18:5"
+        },
+        {
+          "case_id": "08_io_text_data/cumulative_ops_and_diff_gradient",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 817.1,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/find_k_first_last_and_nonzeros",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 667.11,
+          "detail": "out_row_c: size mismatch (expected [1, 3], got [3, 1]); out_row_r: size mismatch (expected [1, 3], got [3, 1]); out_row_v: size mismatch (expected [1, 3], got [3, 1])"
+        },
+        {
+          "case_id": "08_io_text_data/histcounts_and_discretize_edges",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 650.71,
+          "detail": "out_cdf[1]: expected 0.2727272727272727, got 0.375 (diff=1.023e-01, tol=1.0e-11); out_cdf[2]: expected 0.4545454545454545, got 0.625 (diff=1.705e-01, tol=1.0e-11); out_cdf[3]: expected 0.7272727272727273, got 1 (diff=2.727e-01, tol=1.0e-11); out_prob[1]: expected 0.2727272727272727, got 0.375 (diff=1.023e-01, tol=1.0e-11)"
+        },
+        {
+          "case_id": "08_io_text_data/mat_save_load_roundtrip",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 768.86,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/regexp_tokens_named_and_split",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 630.83,
+          "detail": "out_icase_matches{1}: class mismatch (expected char, got string); out_icase_matches{2}: class mismatch (expected char, got string); out_icase_matches{3}: class mismatch (expected char, got string); out_icase_matches{4}: class mismatch (expected char, got string)"
+        },
+        {
+          "case_id": "08_io_text_data/regexprep_backrefs_and_arrays",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 552.13,
+          "detail": "out_cellstr{1}: class mismatch (expected char, got string); out_cellstr{2}: class mismatch (expected char, got string); out_cellstr{3}: class mismatch (expected char, got string); out_named_ref: size mismatch (expected [1, 10], got [1, 20])"
+        },
+        {
+          "case_id": "08_io_text_data/set_ops_unique_ismember_rows",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 899.52,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/sorting_complex_nan_and_sortrows",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 706.99,
+          "detail": ""
+        },
+        {
+          "case_id": "08_io_text_data/sprintf_cyclic_and_formatting",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 557.45,
+          "detail": "9 | out_cyc_partial = sprintf('(%d,%d)', [1, 2, 3]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | sprintf_cyclic_and_formatting.m @ sprintf_cyclic_and_formatting.m:9:1"
+        },
+        {
+          "case_id": "08_io_text_data/sscanf_and_textscan_parsing",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 580.8,
+          "detail": "out_ts_names{1}: class mismatch (expected char, got string); out_ts_names{2}: class mismatch (expected char, got string); out_ts_names{3}: class mismatch (expected char, got string)"
+        },
+        {
+          "case_id": "08_io_text_data/text_file_io_fgetl_vs_fgets",
+          "suite": "08_io_text_data",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 655.96,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf01_signal_multirate_iir_spectral",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 661.15,
+          "detail": "21 | [n_ord, Wn] = ellipord(Wp, Ws, 0.5, 55); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf01_signal_multirate_iir_spectral.m @ wf01_signal_multirate_iir_spectral.m:21:1"
+        },
+        {
+          "case_id": "09_workflows/wf02_signal_stft_hilbert_ar_envelope",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 856.88,
+          "detail": "28 | out_cola_ok = iscola(win, noverlap); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf02_signal_stft_hilbert_ar_envelope.m @ wf02_signal_stft_hilbert_ar_envelope.m:28:1"
+        },
+        {
+          "case_id": "09_workflows/wf03_stats_glm_ridge_hypothesis_pipeline",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 808.09,
+          "detail": "15 | [Xz, mu_x, sig_x] = zscore([x1, x2, x3]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf03_stats_glm_ridge_hypothesis_pipeline.m @ wf03_stats_glm_ridge_hypothesis_pipeline.m:15:1"
+        },
+        {
+          "case_id": "09_workflows/wf04_stats_pca_clustering_spline_fit",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 833.63,
+          "detail": "32 | out_cophenet = cophenet(Z_tree, D_vec); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf04_stats_pca_clustering_spline_fit.m @ wf04_stats_pca_clustering_spline_fit.m:32:1"
+        },
+        {
+          "case_id": "09_workflows/wf05_image_morphology_watershed_props",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 649.78,
+          "detail": "26 | img_med = medfilt2(img_u8, [3, 3], 'symmetric'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf05_image_morphology_watershed_props.m @ wf05_image_morphology_watershed_props.m:26:1"
+        },
+        {
+          "case_id": "09_workflows/wf06_image_color_edges_hough_radon",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 694.45,
+          "detail": "29 | smooth = imgaussfilt(gray, 0.8); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf06_image_color_edges_hough_radon.m @ wf06_image_color_edges_hough_radon.m:29:1"
+        },
+        {
+          "case_id": "09_workflows/wf07_comm_qam_conv_viterbi_link",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 612.76,
+          "detail": "14 | trellis = poly2trellis(7, [171, 133]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf07_comm_qam_conv_viterbi_link.m @ wf07_comm_qam_conv_viterbi_link.m:14:1"
+        },
+        {
+          "case_id": "09_workflows/wf08_comm_ofdm_hamming_huffman",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 696.27,
+          "detail": "12 | [dict, avglen] = huffmandict(1:4, p_sym); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf08_comm_ofdm_hamming_huffman.m @ wf08_comm_ofdm_hamming_huffman.m:12:1"
+        },
+        {
+          "case_id": "09_workflows/wf09_control_lqr_observer_closedloop",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 749.36,
+          "detail": "19 | out_ol_stable = isstable(sys_ol); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf09_control_lqr_observer_closedloop.m @ wf09_control_lqr_observer_closedloop.m:19:1"
+        },
+        {
+          "case_id": "09_workflows/wf10_control_c2d_dlqr_kalman_margins",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 718.64,
+          "detail": "13 | C_comp  = zpk(-1.5, -6.0, 3.0); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf10_control_c2d_dlqr_kalman_margins.m @ wf10_control_c2d_dlqr_kalman_margins.m:13:1"
+        },
+        {
+          "case_id": "09_workflows/wf11_wavelet_multilevel_1d_2d_denoise",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 724.77,
+          "detail": "16 | [C, L] = wavedec(x_noisy, 4, 'sym4'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf11_wavelet_multilevel_1d_2d_denoise.m @ wf11_wavelet_multilevel_1d_2d_denoise.m:16:1"
+        },
+        {
+          "case_id": "09_workflows/wf12_wavelet_packets_cwt_ridge",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 625.63,
+          "detail": "20 | T_wp = wpdec(x_chirp, 3, 'db4'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf12_wavelet_packets_cwt_ridge.m @ wf12_wavelet_packets_cwt_ridge.m:20:1"
+        },
+        {
+          "case_id": "09_workflows/wf13_audio_mfcc_mel_pitch_pipeline",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 779.37,
+          "detail": "19 | out_mel_rt_err  = max(abs(mel2hz(hz2mel(f_grid)) - f_grid)); | |                                  ^^^^^^^^^^^^^^ | callstack: | wf13_audio_mfcc_mel_pitch_pipeline.m @ wf13_audio_mfcc_mel_pitch_pipeline.m:19:34"
+        },
+        {
+          "case_id": "09_workflows/wf14_optim_constrained_qp_lp_nlsq",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 996.21,
+          "detail": ""
+        },
+        {
+          "case_id": "09_workflows/wf15_optim_fmincon_rosenbrock_kkt",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 857.96,
+          "detail": "34 | kkt_stationarity = grad_f_star + lam_sqp.ineqnonlin(1) * (2.0 * x_sqp); | |                                  ^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf15_optim_fmincon_rosenbrock_kkt.m @ wf15_optim_fmincon_rosenbrock_kkt.m:34:34"
+        },
+        {
+          "case_id": "09_workflows/wf16_cas_calculus_transforms_ode",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 811.6,
+          "detail": "14 | pf = partfrac(rat_f, x); | | ^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf16_cas_calculus_transforms_ode.m @ wf16_cas_calculus_transforms_ode.m:14:1"
+        },
+        {
+          "case_id": "09_workflows/wf17_cas_vector_calc_codegen_optim",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 930.35,
+          "detail": "14 | G_phi = gradient(phi, [x, y, z]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf17_cas_vector_calc_codegen_optim.m @ wf17_cas_vector_calc_codegen_optim.m:14:1"
+        },
+        {
+          "case_id": "09_workflows/wf18_cross_toolbox_radar_sonar_chain",
+          "suite": "09_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 658.36,
+          "detail": "17 | code_up     = rectpulse(barker_sym, 10); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf18_cross_toolbox_radar_sonar_chain.m @ wf18_cross_toolbox_radar_sonar_chain.m:17:1"
+        }
+      ]
+    },
+    "runmat-gpu": {
+      "wall_seconds": 47.12,
+      "totals": {
+        "total": 33,
+        "pass": 20,
+        "mismatch": 3,
+        "syntax_or_compile_error": 0,
+        "runtime_error": 10,
+        "timeout_or_crash": 0
+      },
+      "by_suite": {
+        "06_linalg_num": {
+          "total": 21,
+          "pass": 9,
+          "mismatch": 3,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 9,
+          "timeout_or_crash": 0
+        },
+        "07_kernels": {
+          "total": 12,
+          "pass": 11,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 1,
+          "timeout_or_crash": 0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "06_linalg_num/backslash_special_structures",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 4948.91,
+          "detail": "45 | yt = bt' / Ts'; | | ^^^^^^^^^^^^^^ | callstack: | backslash_special_structures.m @ backslash_special_structures.m:45:1"
+        },
+        {
+          "case_id": "06_linalg_num/complex_factorizations_backslash",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 4773.87,
+          "detail": "out_chol_diag: complex flag mismatch (expected False, got True)"
+        },
+        {
+          "case_id": "06_linalg_num/fft_1d_2d_parseval_and_primes",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 5382.07,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/fminsearch_nelder_mead_2d_3d",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 4869.16,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/forsythe_defective_jordan_schur",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2291.57,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/generalized_eig_and_qz_invariants",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2233.48,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/gsvd_reconstruction_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2186.73,
+          "detail": "19 | sigma = gsvd(A, B); | | ^^^^^^^^^^^^^^^^^^ | callstack: | gsvd_reconstruction_identities.m @ gsvd_reconstruction_identities.m:19:1"
+        },
+        {
+          "case_id": "06_linalg_num/higham_ill_conditioned_residuals",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2247.7,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/interpolation_and_quadrature_core",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2358.02,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/kron_null_orth_and_norms",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2438.82,
+          "detail": "38 | Q = orth(M); | | ^^^^^^^^^^^ | callstack: | kron_null_orth_and_norms.m @ kron_null_orth_and_norms.m:38:1"
+        },
+        {
+          "case_id": "06_linalg_num/matrix_expm_logm_sqrtm",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2266.06,
+          "detail": "14 | EA = expm(A); | | ^^^^^^^^^^^^ | callstack: | matrix_expm_logm_sqrtm.m @ matrix_expm_logm_sqrtm.m:14:1"
+        },
+        {
+          "case_id": "06_linalg_num/ode23_and_ode15s_stiff_decay",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2693.6,
+          "detail": "22 |     Y23_exact_g(k, :) = (expm(A * t_grid(k)) * y0_lin)'; | |                          ^^^^^^^^^^^^^^^^^^^ | callstack: | ode23_and_ode15s_stiff_decay.m @ ode23_and_ode15s_stiff_decay.m:22:26"
+        },
+        {
+          "case_id": "06_linalg_num/ode45_harmonic_and_events",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2487.74,
+          "detail": "11 | opts_nonterm = odeset('RelTol', 1e-9, 'AbsTol', 1e-12, 'Events', @zero_cross_nonterm); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | ode45_harmonic_and_events.m @ ode45_harmonic_and_events.m:11:1"
+        },
+        {
+          "case_id": "06_linalg_num/pascal_spd_exact_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2300.22,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/polynomial_calculus_conv_deconv",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2286.3,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/qr_pivoting_and_chol_two_output",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2782.17,
+          "detail": "80 |     norm(R_bad' * R_bad - IndefMat(1:flag_bad-1, 1:flag_bad-1), 'fro') < 1e-14 ... | |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | qr_pivoting_and_chol_two_output.m @ qr_pivoting_and_chol_two_output.m:80:10"
+        },
+        {
+          "case_id": "06_linalg_num/rootfinding_and_1d_min_core",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 2378.3,
+          "detail": "out_inv_ok[4]: expected True, got False; out_xmin[1]: expected 1.249997498966665, got 1.250034668418233 (diff=3.717e-05, tol=1.0e-08)"
+        },
+        {
+          "case_id": "06_linalg_num/sparse_direct_solvers_and_lu_qr",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 3066.33,
+          "detail": ""
+        },
+        {
+          "case_id": "06_linalg_num/special_functions_identities",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2668.13,
+          "detail": "17 | beta_ab = beta(a, b); | | ^^^^^^^^^^^^^^^^^^^^ | callstack: | special_functions_identities.m @ special_functions_identities.m:17:1"
+        },
+        {
+          "case_id": "06_linalg_num/vandermonde_and_companion_roots",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2604.87,
+          "detail": "11 | V = vander(x); | | ^^^^^^^^^^^^^ | callstack: | vandermonde_and_companion_roots.m @ vandermonde_and_companion_roots.m:11:1"
+        },
+        {
+          "case_id": "06_linalg_num/wilkinson_and_rosser_symmetric_eig",
+          "suite": "06_linalg_num",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 2427.03,
+          "detail": "out_inv_ok[3]: expected True, got False; out_inv_ok[6]: expected True, got False"
+        },
+        {
+          "case_id": "07_kernels/conjugate_gradient_poisson",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2693.13,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/cooley_tukey_fft_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2929.68,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/edit_distance_dp_matrix",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 20792.69,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/fdtd_1d_wave_cavity",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2683.41,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/householder_qr_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2800.82,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/kmeans_lloyd_deterministic",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 11014.76,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/lu_partial_pivot_pure_m",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 3360.09,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/nbody_symplectic_leapfrog",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 11306.23,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/pagerank_power_iter",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2597.01,
+          "detail": "26 | deg = full(sum(A, 1)); | |            ^^^^^^^^^ | callstack: | pagerank_power_iter.m @ pagerank_power_iter.m:26:12"
+        },
+        {
+          "case_id": "07_kernels/poisson_2d_gauss_seidel",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 21884.23,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/rk4_euler_rigid_body",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 5137.97,
+          "detail": ""
+        },
+        {
+          "case_id": "07_kernels/viterbi_hmm_decoder",
+          "suite": "07_kernels",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 3541.02,
+          "detail": ""
+        }
+      ]
+    }
+  }
+}
