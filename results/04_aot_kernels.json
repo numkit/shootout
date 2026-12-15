@@ -14,20 +14,20 @@
     "k01_scalar_harmonic": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 148.68,
-        "iters": 11,
-        "warm_median_ms": 1.708,
-        "warm_min_ms": 1.6966,
-        "spread_pct": 4.1,
+        "cold_wall_ms": 181.62,
+        "iters": 7,
+        "warm_median_ms": 2.9264,
+        "warm_min_ms": 2.4496,
+        "spread_pct": 11.32,
         "checksum": 889.63264407
       },
       "numkit-aot": {
         "status": "ok",
-        "compile_ms": 1636.8,
+        "compile_ms": 2276.6,
         "binary_kb": 10.0,
-        "exe_wall_median_ms": 10.351,
-        "exe_wall_min_ms": 9.828,
-        "pure_compute_ms": 9.828,
+        "exe_wall_median_ms": 11.947,
+        "exe_wall_min_ms": 11.489,
+        "pure_compute_ms": 2.1345,
         "checksum": 889.6326440701706
       },
       "runmat-cpu": {
@@ -57,20 +57,20 @@
     "k02_mandelbrot": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 234.05,
+        "cold_wall_ms": 244.87,
         "iters": 6,
-        "warm_median_ms": 2.8435,
-        "warm_min_ms": 2.6872,
-        "spread_pct": 1.47,
+        "warm_median_ms": 2.8759,
+        "warm_min_ms": 2.833,
+        "spread_pct": 2.38,
         "checksum": 855418.0
       },
       "numkit-aot": {
         "status": "ok",
-        "compile_ms": 2389.9,
+        "compile_ms": 2182.4,
         "binary_kb": 10.5,
-        "exe_wall_median_ms": 12.592,
-        "exe_wall_min_ms": 10.802,
-        "pure_compute_ms": 10.802,
+        "exe_wall_median_ms": 11.961,
+        "exe_wall_min_ms": 11.56,
+        "pure_compute_ms": 1.636,
         "checksum": 855418.0
       },
       "runmat-cpu": {
@@ -99,20 +99,20 @@
     "k03_fdtd_1d": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 314.7,
-        "iters": 1,
-        "warm_median_ms": 10.9397,
-        "warm_min_ms": 10.9397,
-        "spread_pct": 0.0,
+        "cold_wall_ms": 254.41,
+        "iters": 2,
+        "warm_median_ms": 7.3795,
+        "warm_min_ms": 6.035,
+        "spread_pct": 14.03,
         "checksum": 12.6130706921
       },
       "numkit-aot": {
         "status": "ok",
-        "compile_ms": 2326.4,
+        "compile_ms": 2403.5,
         "binary_kb": 17.5,
-        "exe_wall_median_ms": 21.964,
-        "exe_wall_min_ms": 21.297,
-        "pure_compute_ms": 21.297,
+        "exe_wall_median_ms": 21.96,
+        "exe_wall_min_ms": 21.724,
+        "pure_compute_ms": 6.028,
         "checksum": 12.613070692077146
       },
       "runmat-cpu": {
@@ -136,20 +136,20 @@
     "k04_poisson_2d_sor": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 291.06,
-        "iters": 1,
-        "warm_median_ms": 14.1126,
-        "warm_min_ms": 14.1126,
-        "spread_pct": 0.0,
+        "cold_wall_ms": 141.92,
+        "iters": 2,
+        "warm_median_ms": 7.9073,
+        "warm_min_ms": 7.8276,
+        "spread_pct": 1.25,
         "checksum": 42.6373349719
       },
       "numkit-aot": {
         "status": "ok",
-        "compile_ms": 2417.2,
+        "compile_ms": 1712.6,
         "binary_kb": 17.0,
-        "exe_wall_median_ms": 24.98,
-        "exe_wall_min_ms": 22.871,
-        "pure_compute_ms": 22.871,
+        "exe_wall_median_ms": 13.943,
+        "exe_wall_min_ms": 13.039,
+        "pure_compute_ms": 7.7772,
         "checksum": 42.63733497186886
       },
       "runmat-cpu": {
@@ -173,17 +173,21 @@
     "k05_nbody_symplectic": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 312.88,
+        "cold_wall_ms": 215.93,
         "iters": 1,
-        "warm_median_ms": 96.2349,
-        "warm_min_ms": 60.2681,
-        "spread_pct": 44.66,
+        "warm_median_ms": 1.0733,
+        "warm_min_ms": 1.0589,
+        "spread_pct": 1.9,
         "checksum": -26.0366861375
       },
       "numkit-aot": {
-        "status": "unsupported",
-        "compile_ms": 16.1,
-        "error": "error: codegen emitter: unsupported \u2014 indexed write to non-array 'px'"
+        "status": "ok",
+        "compile_ms": 1857.5,
+        "binary_kb": 21.0,
+        "exe_wall_median_ms": 7.124,
+        "exe_wall_min_ms": 6.75,
+        "pure_compute_ms": 1.1098,
+        "checksum": -26.03668613751637
       },
       "runmat-cpu": {
         "status": "ok",
@@ -211,20 +215,20 @@
     "k06_rk4_lorenz_ensemble": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 184.72,
-        "iters": 1,
-        "warm_median_ms": 0.3798,
-        "warm_min_ms": 0.3492,
-        "spread_pct": 13.53,
+        "cold_wall_ms": 137.91,
+        "iters": 52,
+        "warm_median_ms": 0.1768,
+        "warm_min_ms": 0.1702,
+        "spread_pct": 4.68,
         "checksum": 3.29106955203
       },
       "numkit-aot": {
         "status": "ok",
-        "compile_ms": 2012.5,
+        "compile_ms": 1685.8,
         "binary_kb": 10.5,
-        "exe_wall_median_ms": 8.677,
-        "exe_wall_min_ms": 7.733,
-        "pure_compute_ms": 7.733,
+        "exe_wall_median_ms": 6.544,
+        "exe_wall_min_ms": 6.095,
+        "pure_compute_ms": 0.3685,
         "checksum": 3.2910695520286173
       },
       "runmat-cpu": {
@@ -253,20 +257,20 @@
     "k07_viterbi_dp": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 220.99,
-        "iters": 1,
-        "warm_median_ms": 3.883,
-        "warm_min_ms": 3.883,
-        "spread_pct": 0.0,
+        "cold_wall_ms": 243.67,
+        "iters": 6,
+        "warm_median_ms": 2.8686,
+        "warm_min_ms": 2.8337,
+        "spread_pct": 1.81,
         "checksum": -45.0253543802
       },
       "numkit-aot": {
         "status": "ok",
-        "compile_ms": 20742.6,
+        "compile_ms": 2449.3,
         "binary_kb": 18.0,
-        "exe_wall_median_ms": 12.34,
-        "exe_wall_min_ms": 11.22,
-        "pure_compute_ms": 11.22,
+        "exe_wall_median_ms": 12.502,
+        "exe_wall_min_ms": 12.235,
+        "pure_compute_ms": 1.4127,
         "checksum": -45.025354380151576
       },
       "runmat-cpu": {
@@ -295,17 +299,21 @@
     "k08_householder_qr_m": {
       "numkit": {
         "status": "ok",
-        "cold_wall_ms": 181.31,
+        "cold_wall_ms": 172.76,
         "iters": 1,
-        "warm_median_ms": 15.6392,
-        "warm_min_ms": 15.5209,
-        "spread_pct": 3.38,
+        "warm_median_ms": 2.5805,
+        "warm_min_ms": 2.5805,
+        "spread_pct": 0.0,
         "checksum": 204.562138616
       },
       "numkit-aot": {
-        "status": "unsupported",
-        "compile_ms": 16.5,
-        "error": "error: codegen emitter: unsupported \u2014 indexed write to non-array 'A'"
+        "status": "ok",
+        "compile_ms": 2150.6,
+        "binary_kb": 18.0,
+        "exe_wall_median_ms": 8.766,
+        "exe_wall_min_ms": 8.359,
+        "pure_compute_ms": 2.6825,
+        "checksum": 204.56213861557754
       },
       "runmat-cpu": {
         "status": "timeout",

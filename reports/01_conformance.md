@@ -6,7 +6,7 @@ Evaluated **168** end-to-end clean-room cases against committed **MATLAB R2025b*
 
 | Engine | Passed | Total | Pass % | Value/Shape Mismatch | Syntax/Compile Error | Runtime Error | Timeout/Crash | Wall (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `numkit` | **167** | 168 | **99.4%** | 0 | 0 | 1 | 0 | 9.27 |
+| `numkit` | **168** | 168 | **100.0%** | 0 | 0 | 0 | 0 | 9.65 |
 | `runmat-cpu` | **88** | 168 | **52.4%** | 18 | 6 | 56 | 0 | 42.84 |
 | `runmat-gpu` | **20** | 33 | **60.6%** | 3 | 0 | 10 | 0 | 47.12 |
 
@@ -18,17 +18,15 @@ Evaluated **168** end-to-end clean-room cases against committed **MATLAB R2025b*
 | `02_types` | 15 | 15/15 (100%) | 8/15 (53%) | — |
 | `03_indexing` | 15 | 15/15 (100%) | 11/15 (73%) | — |
 | `04_functions_vm` | 22 | 22/22 (100%) | 13/22 (59%) | — |
-| `05_oop_modules` | 21 | 20/21 (95%) | 9/21 (43%) | — |
+| `05_oop_modules` | 21 | 21/21 (100%) | 9/21 (43%) | — |
 | `06_linalg_num` | 21 | 21/21 (100%) | 9/21 (43%) | 9/21 (43%) |
 | `07_kernels` | 12 | 12/12 (100%) | 11/12 (92%) | 11/12 (92%) |
 | `08_io_text_data` | 15 | 15/15 (100%) | 6/15 (40%) | — |
 | `09_workflows` | 18 | 18/18 (100%) | 1/18 (6%) | — |
 
-## Non-Passing Cases: `numkit` (1)
+## Non-Passing Cases: `numkit` (0)
 
-| Case | Expect | Category | Detail |
-|---|---|---|---|
-| `05_oop_modules/handle_lifecycle_and_events_or_links` | `ok` | `runtime_error` | 1 / 100 / __VAR_END__ / __SO_VARS_OK__ |
+All cases passed!
 
 ## Non-Passing Cases: `runmat-cpu` (80)
 

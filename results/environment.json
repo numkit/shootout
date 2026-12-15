@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-15T12:16:20Z",
+  "recorded_utc": "2026-12-15T14:21:15Z",
   "os": {
     "system": "Windows",
     "release": "11",
@@ -33,11 +33,11 @@
     "numkit": {
       "path": "C:\\Users\\User\\Projects\\numkit\\bundle\\build\\bin\\Release\\numkit.exe",
       "version": "NumKit 1.0.0",
-      "size_mb": 20.38
+      "size_mb": 17.2
     },
     "numkit_codegen": {
       "path": "C:\\Users\\User\\Projects\\numkit\\bundle\\build\\bin\\Release\\numkit-codegen.exe",
-      "size_mb": 1.74
+      "size_mb": 1.75
     },
     "runmat": {
       "path": "C:\\Users\\User\\Projects\\numkit\\shootout\\.tools\\runmat\\bin\\runmat.exe",

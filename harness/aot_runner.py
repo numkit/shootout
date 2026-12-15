@@ -29,12 +29,11 @@ from .engines import (
 AOT_KERNELS_DIR = SHOOTOUT_ROOT / "suites" / "aot_kernels"
 
 
-def _make_x20_wrapper(kernel_path: Path, fn_name: str) -> str:
-    """Create a nullary function calling the kernel body 20x inside one AOT binary
-    to separate pure native compute latency from Windows CreateProcess overhead."""
+def _make_x_wrapper(kernel_path: Path, fn_name: str, reps: int = 20) -> str:
+    """Create a nullary function executing the kernel body `reps` times inside one
+    AOT binary to separate pure native compute latency from Windows CreateProcess overhead."""
     src = kernel_path.read_text(encoding="utf-8-sig", errors="replace")
     lines = src.splitlines()
-    # Replace signature `function chk = fn()` with `function total = fn_x20()` and wrap body
     body_lines: list[str] = []
     in_body = False
     for ln in lines:
@@ -43,7 +42,6 @@ def _make_x20_wrapper(kernel_path: Path, fn_name: str) -> str:
                 in_body = True
             continue
         body_lines.append(ln)
-    # Strip trailing `end` of function
     while body_lines and not body_lines[-1].strip():
         body_lines.pop()
     if body_lines and body_lines[-1].strip() == "end":
@@ -51,9 +49,9 @@ def _make_x20_wrapper(kernel_path: Path, fn_name: str) -> str:
 
     indented = "\n".join(("        " + ln) if ln.strip() else "" for ln in body_lines)
     return (
-        f"function total = {fn_name}_x20()\n"
+        f"function total = {fn_name}_x{reps}()\n"
         f"    total = 0.0;\n"
-        f"    for rep__ = 1:20\n"
+        f"    for nk_rep = 1:{reps}\n"
         f"{indented}\n"
         f"        total = total + chk;\n"
         f"    end\n"
@@ -106,12 +104,13 @@ def _measure_numkit_aot(inv: EngineInventory, kernel_path: Path) -> dict[str, An
                 return {"status": "runtime_error", "compile_ms": round(compile_ms, 1), "binary_kb": size_kb}
             times_1x.append(dt)
 
-        # Build 20x wrapper to subtract Windows process-spawn overhead
-        x20_path = td_path / f"{fn_name}_x20.m"
-        write_m_clean(x20_path, _make_x20_wrapper(kernel_path, fn_name))
-        exe20 = td_path / f"{fn_name}_x20.exe"
-        p20 = subprocess.run(
-            [str(inv.numkit_exe), "build", str(x20_path), "-o", str(exe20)],
+        # Build multi-rep wrapper to subtract Windows process-spawn overhead
+        reps = 100 if min(times_1x) < 25.0 else 20
+        xk_path = td_path / f"{fn_name}_x{reps}.m"
+        write_m_clean(xk_path, _make_x_wrapper(kernel_path, fn_name, reps))
+        exek = td_path / f"{fn_name}_x{reps}.exe"
+        pk = subprocess.run(
+            [str(inv.numkit_exe), "build", str(xk_path), "-o", str(exek)],
             cwd=str(td_path),
             capture_output=True,
             text=True,
@@ -120,18 +119,18 @@ def _measure_numkit_aot(inv: EngineInventory, kernel_path: Path) -> dict[str, An
             timeout=60,
         )
         pure_ms = None
-        if p20.returncode == 0 and exe20.is_file():
-            subprocess.run([str(exe20)], capture_output=True, text=True, timeout=60)
-            times_20x: list[float] = []
+        if pk.returncode == 0 and exek.is_file():
+            subprocess.run([str(exek)], capture_output=True, text=True, timeout=60)
+            times_kx: list[float] = []
             for _ in range(5):
                 st = time.perf_counter()
-                r20 = subprocess.run([str(exe20)], capture_output=True, text=True, timeout=60)
-                dt20 = (time.perf_counter() - st) * 1000.0
-                if r20.returncode == 0:
-                    times_20x.append(dt20)
-            if times_20x:
-                delta_min = max(0.001, min(times_20x) - min(times_1x))
-                pure_ms = round(delta_min / 19.0, 4)
+                rk = subprocess.run([str(exek)], capture_output=True, text=True, timeout=60)
+                dtk = (time.perf_counter() - st) * 1000.0
+                if rk.returncode == 0:
+                    times_kx.append(dtk)
+            if times_kx:
+                delta_min = max(0.001, min(times_kx) - min(times_1x))
+                pure_ms = round(delta_min / float(reps - 1), 4)
 
         return {
             "status": "ok",

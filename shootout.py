@@ -26,10 +26,63 @@ RESULTS_DIR = SHOOTOUT_ROOT / "results"
 REPORTS_DIR = SHOOTOUT_ROOT / "reports"
 
 
-def _save_json(path: Path, data: dict) -> None:
+def _merge_json(path: Path, new_data: dict, kind: str) -> dict:
+    if not path.is_file():
+        return new_data
+    try:
+        old_data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return new_data
+    if not isinstance(old_data, dict):
+        return new_data
+
+    merged = dict(old_data)
+    if kind == "env":
+        for k in ("schema_version", "recorded_utc", "os", "hardware"):
+            if k in new_data:
+                merged[k] = new_data[k]
+        old_eng = dict(old_data.get("engines", {}))
+        old_eng.update(new_data.get("engines", {}))
+        merged["engines"] = old_eng
+    elif kind in ("conformance", "api", "xl"):
+        for k, v in new_data.items():
+            if k != "engines":
+                merged[k] = v
+        old_eng = dict(old_data.get("engines", {}))
+        old_eng.update(new_data.get("engines", {}))
+        merged["engines"] = old_eng
+    elif kind == "microbench":
+        merged["schema_version"] = new_data.get("schema_version", merged.get("schema_version", 1))
+        old_suites = dict(old_data.get("suites", {}))
+        for sname, sdata in new_data.get("suites", {}).items():
+            prev_s = dict(old_suites.get(sname, {}))
+            prev_eng = dict(prev_s.get("engines", {}))
+            prev_eng.update(sdata.get("engines", {}))
+            merged_s = dict(prev_s)
+            for sk, sv in sdata.items():
+                if sk != "engines":
+                    merged_s[sk] = sv
+            merged_s["engines"] = prev_eng
+            old_suites[sname] = merged_s
+        merged["suites"] = old_suites
+    elif kind == "aot":
+        for k in ("schema_version", "kernels"):
+            if k in new_data:
+                merged[k] = new_data[k]
+        old_res = {k: dict(v) for k, v in old_data.get("results", {}).items()}
+        for kname, kres in new_data.get("results", {}).items():
+            cur = old_res.setdefault(kname, {})
+            cur.update(kres)
+        merged["results"] = old_res
+    return merged
+
+
+def _save_json(path: Path, data: dict, merge: bool = False, kind: str = "") -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=False) + "\n", encoding="utf-8")
-    print(f"[shootout] Saved {path.relative_to(SHOOTOUT_ROOT)}", flush=True)
+    out = _merge_json(path, data, kind) if merge and kind else data
+    path.write_text(json.dumps(out, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+    tag = "Merged & saved" if merge else "Saved"
+    print(f"[shootout] {tag} {path.relative_to(SHOOTOUT_ROOT)}", flush=True)
 
 
 def main() -> int:
@@ -47,6 +100,8 @@ def main() -> int:
         help="Which pillar(s) to execute",
     )
     ap.add_argument("--no-matlab", action="store_true", help="Skip live MATLAB execution")
+    ap.add_argument("--engines", default=None, help="Comma-separated engines to execute (e.g. numkit,numkit-aot)")
+    ap.add_argument("--merge", action="store_true", help="Merge executed engine results into existing results/*.json")
     ap.add_argument("--workers", type=int, default=4, help="Parallel workers for correctness suites (default: 4)")
     ap.add_argument("--suite-filter", default=None, help="Filter conformance suite name")
     ap.add_argument("--domains", default=None, help="Comma-separated API domains (default: all 10)")
@@ -65,31 +120,59 @@ def main() -> int:
     if args.no_matlab:
         inv.matlab_exe = None
 
+    wanted: set[str] | None = None
+    if args.engines:
+        wanted = {e.strip() for e in args.engines.split(",") if e.strip()}
+
+    def _filter_engines(default_list: list[str], aot_mode: bool = False) -> list[str]:
+        if wanted is None:
+            return default_list
+        eff = set(wanted)
+        if aot_mode and "numkit" in eff:
+            eff.add("numkit-aot")
+        return [e for e in default_list if e in eff]
+
     if args.command in ("all", "env"):
         env_info = collect_environment_info(inv)
-        _save_json(RESULTS_DIR / "environment.json", env_info)
+        if wanted is not None:
+            keep = set()
+            if any(e.startswith("numkit") for e in wanted):
+                keep.update({"numkit", "numkit_codegen"})
+            if any(e.startswith("runmat") for e in wanted):
+                keep.add("runmat")
+            if "matlab" in wanted:
+                keep.add("matlab")
+            env_info["engines"] = {k: v for k, v in env_info.get("engines", {}).items() if k in keep}
+        _save_json(RESULTS_DIR / "environment.json", env_info, merge=args.merge, kind="env")
 
     if args.command in ("all", "conformance"):
-        c_engines = [e for e, ok in [("numkit", inv.numkit_exe), ("runmat-cpu", inv.runmat_exe), ("runmat-gpu", inv.runmat_exe)] if ok]
-        res = run_conformance_pillar(inv, engines=c_engines, suite_filter=args.suite_filter, workers=args.workers)
-        _save_json(RESULTS_DIR / "01_conformance.json", res)
+        c_engines = _filter_engines(
+            [e for e, ok in [("numkit", inv.numkit_exe), ("runmat-cpu", inv.runmat_exe), ("runmat-gpu", inv.runmat_exe)] if ok]
+        )
+        if c_engines:
+            res = run_conformance_pillar(inv, engines=c_engines, suite_filter=args.suite_filter, workers=args.workers)
+            _save_json(RESULTS_DIR / "01_conformance.json", res, merge=args.merge, kind="conformance")
 
     if args.command in ("all", "api"):
         doms = [d.strip() for d in args.domains.split(",")] if args.domains else list(ALL_DOMAINS)
-        a_engines = [e for e, ok in [("numkit", inv.numkit_exe), ("runmat-cpu", inv.runmat_exe)] if ok]
-        res = run_api_pillar(inv, engines=a_engines, domains=doms, workers=args.workers)
-        _save_json(RESULTS_DIR / "02_api_parity.json", res)
+        a_engines = _filter_engines(
+            [e for e, ok in [("numkit", inv.numkit_exe), ("runmat-cpu", inv.runmat_exe)] if ok]
+        )
+        if a_engines:
+            res = run_api_pillar(inv, engines=a_engines, domains=doms, workers=args.workers)
+            _save_json(RESULTS_DIR / "02_api_parity.json", res, merge=args.merge, kind="api")
 
     if args.command in ("all", "microbench"):
-        m_engines = [
+        m_engines = _filter_engines([
             e for e, ok in [
                 ("numkit", inv.numkit_exe),
                 ("runmat-cpu", inv.runmat_exe),
                 ("matlab", inv.matlab_exe),
             ] if ok
-        ]
-        res = run_microbench_pillar(inv, engines=m_engines, suites=["core", "toolboxes"])
-        _save_json(RESULTS_DIR / "03_microbenchmarks.json", res)
+        ])
+        if m_engines:
+            res = run_microbench_pillar(inv, engines=m_engines, suites=["core", "toolboxes"])
+            _save_json(RESULTS_DIR / "03_microbenchmarks.json", res, merge=args.merge, kind="microbench")
 
     if args.command in ("all", "aot"):
         k_engines = []
@@ -99,20 +182,23 @@ def main() -> int:
             k_engines.extend(["runmat-cpu", "runmat-aot"])
         if inv.matlab_exe:
             k_engines.append("matlab")
-        res = run_aot_pillar(inv, engines=k_engines)
-        _save_json(RESULTS_DIR / "04_aot_kernels.json", res)
+        k_engines = _filter_engines(k_engines, aot_mode=True)
+        if k_engines:
+            res = run_aot_pillar(inv, engines=k_engines)
+            _save_json(RESULTS_DIR / "04_aot_kernels.json", res, merge=args.merge, kind="aot")
 
     if args.command in ("all", "xl"):
-        x_engines = [
+        x_engines = _filter_engines([
             e for e, ok in [
                 ("numkit", inv.numkit_exe),
                 ("runmat-cpu", inv.runmat_exe),
                 ("runmat-gpu", inv.runmat_exe),
                 ("matlab", inv.matlab_exe),
             ] if ok
-        ]
-        res = run_xl_pillar(inv, engines=x_engines)
-        _save_json(RESULTS_DIR / "05_xl_workloads.json", res)
+        ])
+        if x_engines:
+            res = run_xl_pillar(inv, engines=x_engines)
+            _save_json(RESULTS_DIR / "05_xl_workloads.json", res, merge=args.merge, kind="xl")
 
     if args.command in ("all", "report"):
         generate_all_reports(RESULTS_DIR, REPORTS_DIR, SHOOTOUT_ROOT / "README.md")

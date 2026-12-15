@@ -15,7 +15,7 @@
   "module_count": 50,
   "engines": {
     "numkit": {
-      "wall_seconds": 6.62,
+      "wall_seconds": 6.0,
       "totals": {
         "counts": {
           "total": 10404,
@@ -76,7 +76,7 @@
             {
               "domain": "core",
               "module": "m01_elmat_construct",
-              "wall_seconds": 1.0,
+              "wall_seconds": 0.44,
               "mod_err": "",
               "counts": {
                 "total": 316,
@@ -109,7 +109,7 @@
             {
               "domain": "core",
               "module": "m02_elmat_shape_manip",
-              "wall_seconds": 0.94,
+              "wall_seconds": 0.38,
               "mod_err": "",
               "counts": {
                 "total": 276,
@@ -140,7 +140,7 @@
             {
               "domain": "core",
               "module": "m03_types_cast_predicates",
-              "wall_seconds": 0.9,
+              "wall_seconds": 0.37,
               "mod_err": "",
               "counts": {
                 "total": 229,
@@ -171,7 +171,7 @@
             {
               "domain": "core",
               "module": "m04_ops_rel_bit_set",
-              "wall_seconds": 0.94,
+              "wall_seconds": 0.39,
               "mod_err": "",
               "counts": {
                 "total": 280,
@@ -204,7 +204,7 @@
             {
               "domain": "core",
               "module": "m05_datafun_reductions_stats",
-              "wall_seconds": 0.95,
+              "wall_seconds": 0.31,
               "mod_err": "",
               "counts": {
                 "total": 336,
@@ -237,7 +237,7 @@
             {
               "domain": "core",
               "module": "m06_datafun_sort_diff_group",
-              "wall_seconds": 0.94,
+              "wall_seconds": 0.32,
               "mod_err": "",
               "counts": {
                 "total": 253,
@@ -270,7 +270,7 @@
             {
               "domain": "core",
               "module": "m07_elfun_trig_exp_round",
-              "wall_seconds": 0.57,
+              "wall_seconds": 0.29,
               "mod_err": "",
               "counts": {
                 "total": 236,
@@ -308,7 +308,7 @@
             {
               "domain": "core",
               "module": "m08_specfun_discrete_poly",
-              "wall_seconds": 0.6,
+              "wall_seconds": 0.27,
               "mod_err": "",
               "counts": {
                 "total": 190,
@@ -341,7 +341,7 @@
             {
               "domain": "core",
               "module": "m09_matfun_factorizations",
-              "wall_seconds": 0.65,
+              "wall_seconds": 0.36,
               "mod_err": "",
               "counts": {
                 "total": 218,
@@ -374,7 +374,7 @@
             {
               "domain": "core",
               "module": "m10_matfun_props_funcs_sparse",
-              "wall_seconds": 0.62,
+              "wall_seconds": 0.31,
               "mod_err": "",
               "counts": {
                 "total": 223,
@@ -407,7 +407,7 @@
             {
               "domain": "core",
               "module": "m11_funfun_ode_optim_quad",
-              "wall_seconds": 0.66,
+              "wall_seconds": 0.35,
               "mod_err": "",
               "counts": {
                 "total": 123,
@@ -440,7 +440,7 @@
             {
               "domain": "core",
               "module": "m12_iofun_files_paths_env",
-              "wall_seconds": 0.73,
+              "wall_seconds": 0.45,
               "mod_err": "",
               "counts": {
                 "total": 132,
@@ -473,7 +473,7 @@
             {
               "domain": "core",
               "module": "m13_strfun_manip_convert",
-              "wall_seconds": 0.38,
+              "wall_seconds": 0.27,
               "mod_err": "",
               "counts": {
                 "total": 253,
@@ -506,7 +506,7 @@
             {
               "domain": "core",
               "module": "m14_strfun_regex",
-              "wall_seconds": 0.35,
+              "wall_seconds": 0.24,
               "mod_err": "",
               "counts": {
                 "total": 149,
@@ -539,7 +539,7 @@
             {
               "domain": "core",
               "module": "m15_datatypes_cell_struct_dict",
-              "wall_seconds": 0.38,
+              "wall_seconds": 0.26,
               "mod_err": "",
               "counts": {
                 "total": 169,
@@ -572,7 +572,7 @@
             {
               "domain": "core",
               "module": "m16_datatypes_table_cat_time",
-              "wall_seconds": 0.43,
+              "wall_seconds": 0.29,
               "mod_err": "",
               "counts": {
                 "total": 175,
@@ -605,7 +605,7 @@
             {
               "domain": "core",
               "module": "m17_geometry_ndpage_sparse_eig",
-              "wall_seconds": 0.35,
+              "wall_seconds": 0.23,
               "mod_err": "",
               "counts": {
                 "total": 84,
@@ -638,7 +638,7 @@
             {
               "domain": "core",
               "module": "m18_lang_json_legacy_date_valid",
-              "wall_seconds": 0.26,
+              "wall_seconds": 0.23,
               "mod_err": "",
               "counts": {
                 "total": 78,
@@ -671,7 +671,7 @@
             {
               "domain": "core",
               "module": "m19_linalg_math_geom_ext",
-              "wall_seconds": 0.57,
+              "wall_seconds": 0.32,
               "mod_err": "",
               "counts": {
                 "total": 255,
@@ -704,7 +704,7 @@
             {
               "domain": "core",
               "module": "m20_data_text_archive_sys_ext",
-              "wall_seconds": 0.81,
+              "wall_seconds": 0.51,
               "mod_err": "",
               "counts": {
                 "total": 250,
@@ -742,7 +742,7 @@
             {
               "domain": "core",
               "module": "m21_deepen_shallow_5axis",
-              "wall_seconds": 0.63,
+              "wall_seconds": 0.35,
               "mod_err": "",
               "counts": {
                 "total": 261,
@@ -810,7 +810,7 @@
             {
               "domain": "signal",
               "module": "m01_iir_fir_design",
-              "wall_seconds": 0.55,
+              "wall_seconds": 0.27,
               "mod_err": "",
               "counts": {
                 "total": 155,
@@ -864,7 +864,7 @@
             {
               "domain": "signal",
               "module": "m02_filtering_conv_lti_rep",
-              "wall_seconds": 0.63,
+              "wall_seconds": 0.34,
               "mod_err": "",
               "counts": {
                 "total": 214,
@@ -946,7 +946,7 @@
             {
               "domain": "signal",
               "module": "m03_transforms_windows_cepstrum",
-              "wall_seconds": 0.61,
+              "wall_seconds": 0.32,
               "mod_err": "",
               "counts": {
                 "total": 284,
@@ -979,7 +979,7 @@
             {
               "domain": "signal",
               "module": "m04_spectral_freqresp_corr",
-              "wall_seconds": 0.88,
+              "wall_seconds": 0.65,
               "mod_err": "",
               "counts": {
                 "total": 182,
@@ -1018,14 +1018,14 @@
                 },
                 {
                   "key": "cpsd|B|centered_str",
-                  "reason": "mismatch: y1[6]: (real ok; expected 3.094013400417667e-07, got -3.094013400417777e-07 (diff=6.188e-07, tol=1.0e-07)); y1[7]: (real ok; expected -4.436494621768471e-06, got 4.436494621768439e-06 (diff=8.873e-06, tol=1.0e-07))"
+                  "reason": "mismatch: y1[6]: (real ok; expected 3.094013400417667e-07, got -3.094013400417759e-07 (diff=6.188e-07, tol=1.0e-07)); y1[7]: (real ok; expected -4.436494621768471e-06, got 4.436494621768439e-06 (diff=8.873e-06, tol=1.0e-07))"
                 }
               ]
             },
             {
               "domain": "signal",
               "module": "m05_multirate_waveforms_pulses",
-              "wall_seconds": 0.51,
+              "wall_seconds": 0.48,
               "mod_err": "",
               "counts": {
                 "total": 186,
@@ -1058,7 +1058,7 @@
             {
               "domain": "signal",
               "module": "m06_measurements_peaks_roi",
-              "wall_seconds": 0.67,
+              "wall_seconds": 0.48,
               "mod_err": "",
               "counts": {
                 "total": 175,
@@ -1121,7 +1121,7 @@
             {
               "domain": "stats",
               "module": "m01_descriptive_moving_missing",
-              "wall_seconds": 0.68,
+              "wall_seconds": 0.44,
               "mod_err": "",
               "counts": {
                 "total": 543,
@@ -1154,7 +1154,7 @@
             {
               "domain": "stats",
               "module": "m02_cont_distributions_1",
-              "wall_seconds": 0.58,
+              "wall_seconds": 0.36,
               "mod_err": "",
               "counts": {
                 "total": 375,
@@ -1187,7 +1187,7 @@
             {
               "domain": "stats",
               "module": "m03_cont_and_disc_distributions_2",
-              "wall_seconds": 0.63,
+              "wall_seconds": 0.42,
               "mod_err": "",
               "counts": {
                 "total": 470,
@@ -1220,7 +1220,7 @@
             {
               "domain": "stats",
               "module": "m04_hypothesis_tests_nonparam",
-              "wall_seconds": 0.37,
+              "wall_seconds": 0.35,
               "mod_err": "",
               "counts": {
                 "total": 199,
@@ -1302,7 +1302,7 @@
             {
               "domain": "stats",
               "module": "m05_regression_corr_pca",
-              "wall_seconds": 0.36,
+              "wall_seconds": 0.3,
               "mod_err": "",
               "counts": {
                 "total": 154,
@@ -1333,14 +1333,14 @@
               "sample_failures": [
                 {
                   "key": "parcorr|A|default_pacf",
-                  "reason": "mismatch: y1[7]: expected 0.793850486006402, got 0.7857592295111984 (diff=8.091e-03, tol=1.0e-11); y1[8]: expected 0.8539035633832454, got 0.7919181138498164 (diff=6.199e-02, tol=1.0e-11)"
+                  "reason": "mismatch: y1[7]: expected 0.793850486006402, got 0.8689158048357672 (diff=7.507e-02, tol=1.0e-11); y1[8]: expected 0.8539035633832454, got 0.804621570084416 (diff=4.928e-02, tol=1.0e-11)"
                 }
               ]
             },
             {
               "domain": "stats",
               "module": "m06_clustering_distances_doe",
-              "wall_seconds": 0.36,
+              "wall_seconds": 0.27,
               "mod_err": "",
               "counts": {
                 "total": 125,
@@ -1373,7 +1373,7 @@
             {
               "domain": "stats",
               "module": "m07_splines_curvefit",
-              "wall_seconds": 0.33,
+              "wall_seconds": 0.24,
               "mod_err": "",
               "counts": {
                 "total": 85,
@@ -1436,7 +1436,7 @@
             {
               "domain": "image",
               "module": "m01_types_color_colmaps",
-              "wall_seconds": 0.65,
+              "wall_seconds": 0.43,
               "mod_err": "",
               "counts": {
                 "total": 283,
@@ -1482,7 +1482,7 @@
             {
               "domain": "image",
               "module": "m02_arithmetic_contrast_hist",
-              "wall_seconds": 0.52,
+              "wall_seconds": 0.34,
               "mod_err": "",
               "counts": {
                 "total": 117,
@@ -1536,7 +1536,7 @@
             {
               "domain": "image",
               "module": "m03_spatial_filtering_edges",
-              "wall_seconds": 1.43,
+              "wall_seconds": 0.93,
               "mod_err": "",
               "counts": {
                 "total": 177,
@@ -1582,7 +1582,7 @@
             {
               "domain": "image",
               "module": "m04_morphology_binary",
-              "wall_seconds": 0.47,
+              "wall_seconds": 0.31,
               "mod_err": "",
               "counts": {
                 "total": 116,
@@ -1615,7 +1615,7 @@
             {
               "domain": "image",
               "module": "m05_regions_masks_transforms",
-              "wall_seconds": 0.73,
+              "wall_seconds": 0.52,
               "mod_err": "",
               "counts": {
                 "total": 92,
@@ -1648,7 +1648,7 @@
             {
               "domain": "image",
               "module": "m06_geometry_metrics_io",
-              "wall_seconds": 0.46,
+              "wall_seconds": 0.33,
               "mod_err": "",
               "counts": {
                 "total": 82,
@@ -1711,7 +1711,7 @@
             {
               "domain": "comm",
               "module": "m01_digital_analog_modulation",
-              "wall_seconds": 1.23,
+              "wall_seconds": 0.85,
               "mod_err": "",
               "counts": {
                 "total": 337,
@@ -1744,7 +1744,7 @@
             {
               "domain": "comm",
               "module": "m02_coding_channels_bits_metrics",
-              "wall_seconds": 0.64,
+              "wall_seconds": 0.43,
               "mod_err": "",
               "counts": {
                 "total": 352,
@@ -1807,7 +1807,7 @@
             {
               "domain": "control",
               "module": "m01_models_conversions_interconnect",
-              "wall_seconds": 0.45,
+              "wall_seconds": 0.31,
               "mod_err": "",
               "counts": {
                 "total": 139,
@@ -1840,7 +1840,7 @@
             {
               "domain": "control",
               "module": "m02_analysis_responses_design",
-              "wall_seconds": 0.46,
+              "wall_seconds": 0.31,
               "mod_err": "",
               "counts": {
                 "total": 169,
@@ -1908,7 +1908,7 @@
             {
               "domain": "wavelet",
               "module": "m01_filters_1d_dwt_packets",
-              "wall_seconds": 0.41,
+              "wall_seconds": 0.34,
               "mod_err": "",
               "counts": {
                 "total": 196,
@@ -1941,7 +1941,7 @@
             {
               "domain": "wavelet",
               "module": "m02_2d_swt_modwt_cwt_denoise",
-              "wall_seconds": 1.98,
+              "wall_seconds": 1.88,
               "mod_err": "",
               "counts": {
                 "total": 93,
@@ -2004,7 +2004,7 @@
             {
               "domain": "audio",
               "module": "m01_scales_spectral_cepstral_io",
-              "wall_seconds": 1.08,
+              "wall_seconds": 0.91,
               "mod_err": "",
               "counts": {
                 "total": 336,
@@ -2076,7 +2076,7 @@
             {
               "domain": "optim",
               "module": "m01_solvers_options",
-              "wall_seconds": 0.31,
+              "wall_seconds": 0.25,
               "mod_err": "",
               "counts": {
                 "total": 56,
@@ -2139,7 +2139,7 @@
             {
               "domain": "cas",
               "module": "m01_sym_algebra_calculus",
-              "wall_seconds": 0.28,
+              "wall_seconds": 0.24,
               "mod_err": "",
               "counts": {
                 "total": 133,
@@ -2172,7 +2172,7 @@
             {
               "domain": "cas",
               "module": "m02_solvers_transforms_linalg_specfun",
-              "wall_seconds": 0.27,
+              "wall_seconds": 0.22,
               "mod_err": "",
               "counts": {
                 "total": 93,
