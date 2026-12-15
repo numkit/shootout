@@ -5,17 +5,17 @@ Compares `numkit` (VM + Stage-6 Tiered JIT), `numkit build` (standalone unboxed 
 
 | Kernel | `numkit` (VM+JIT) | `numkit build` Pure | `numkit build` Bin | `runmat-cpu` (JIT) | `runmat compile` | `matlab` R2025b | `numkit` vs `runmat` |
 |---|---:|---:|---:|---:|---|---:|---:|
-| `k01_scalar_harmonic` | 2.51 ms | 1.57 ms | 10.0 KB | 12.38 s | `compile_error` | 4.75 ms | **4930.6x** |
-| `k02_mandelbrot` | 1.96 ms | 1.41 ms | 10.5 KB | 17.15 s | `compile_error` | 2.68 ms | **8738.4x** |
-| `k03_fdtd_1d` | 6.02 ms | 5.92 ms | 17.5 KB | — | `compile_error` | 5.22 ms | — |
-| `k04_poisson_2d_sor` | 12.23 ms | 11.32 ms | 17.0 KB | — | `compile_error` | 4.47 ms | — |
-| `k05_nbody_symplectic` | 2.10 ms | 2.17 ms | 21.0 KB | 20.37 s | `compile_error` | 4.89 ms | **9722.0x** |
-| `k06_rk4_lorenz_ensemble` | 0.325 ms | 0.350 ms | 10.5 KB | 2.04 s | `compile_error` | 0.273 ms | **6278.5x** |
-| `k07_viterbi_dp` | 2.80 ms | 2.82 ms | 18.0 KB | 8.24 s | `compile_error` | 0.860 ms | **2938.0x** |
-| `k08_householder_qr_m` | 5.02 ms | 5.05 ms | 18.0 KB | — | `compile_error` | 1.34 ms | — |
+| `k01_scalar_harmonic` | 1.53 ms | 1.52 ms | 10.0 KB | 12.38 s | `compile_error` | 4.75 ms | **8108.7x** |
+| `k02_mandelbrot` | 1.42 ms | 1.43 ms | 10.5 KB | 17.15 s | `compile_error` | 2.68 ms | **12070.2x** |
+| `k03_fdtd_1d` | 0.772 ms | 1.88 ms | 15.5 KB | — | `compile_error` | 5.22 ms | — |
+| `k04_poisson_2d_sor` | 1.97 ms | 2.44 ms | 16.0 KB | — | `compile_error` | 4.47 ms | — |
+| `k05_nbody_symplectic` | 0.821 ms | 0.695 ms | 19.0 KB | 20.37 s | `compile_error` | 4.89 ms | **24830.5x** |
+| `k06_rk4_lorenz_ensemble` | 0.167 ms | 0.148 ms | 10.5 KB | 2.04 s | `compile_error` | 0.273 ms | **12248.4x** |
+| `k07_viterbi_dp` | 0.226 ms | 0.489 ms | 17.0 KB | 8.24 s | `compile_error` | 0.860 ms | **36440.7x** |
+| `k08_householder_qr_m` | 0.550 ms | 0.413 ms | 17.5 KB | — | `compile_error` | 1.34 ms | — |
 
-- **Geometric mean speedup (`numkit` VM+JIT vs `runmat-cpu`):** **5992.4x**
-- **Geometric mean speedup (`numkit build` pure C++17 AOT vs `runmat-cpu`):** **6877.3x**
+- **Geometric mean speedup (`numkit` VM+JIT vs `runmat-cpu`):** **16108.8x**
+- **Geometric mean speedup (`numkit build` pure C++17 AOT vs `runmat-cpu`):** **14607.5x**
 
 ## Diagnostics & Build Notes
 

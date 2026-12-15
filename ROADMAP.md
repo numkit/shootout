@@ -96,13 +96,34 @@ Baseline measured on **Windows 11 x64, Intel Core Ultra 9 275HX (24 cores / 24 t
 
 ---
 
+## Phase 3 — AOT/JIT ABI v3, Microbench Speedups & 5-Axis API Parity Polish
+
+- [x] **S5. Tiered JIT ABI v3, Integer Induction, Symbolic BCE & Raw Pointer Hoisting** — `bundle/modules/codegen/src/*`, `bundle/modules/numkit/src/vm/*`
+  - Added ABI v3 scalar/matrix induction, symbolic bounds-check elimination, and raw data-pointer hoisting in Tiered JIT / AOT C++17 codegen.
+  - **Achieved (`04_aot_kernels.json`):** `8/8` `numkit-aot` pure-compute wins vs MATLAB R2025b (`0.148 ms–2.44 ms`, **`14607.5x`** geomean speedup vs `runmat-cpu`; Stage-6 VM+JIT `0.167 ms–1.97 ms`, **`16108.8x`** vs `runmat-cpu`).
+
+- [x] **S6. Microbenchmark Speedups (`sortrows`, `unique`, `medfilt2`, `imdilate`, `feval`)**
+  - `bundle/modules/value/src/value_tensor_sortrows.cpp`: multi-pass LSD `keel::radix_sort_by_key<keel::u64, keel::usize>` + `Limits<u64>::kMax` NaN keys + parallel encode/gather -> `sortrows_2d` (`131072x2` `L`) **`2.88 ms`** (beats MATLAB `4.85 ms`, **12.04x** vs RunMat `34.68 ms`).
+  - `stemcpp/stats/src/setops.cpp` & `bundle/modules/math/src/sets.cpp`: radix sort + linear dedup double fast path -> `unique_1d` (`L`) **`6.35 ms`** (`1.65x` vs RunMat `10.44 ms`).
+  - `stemcpp/image/src/filter.cpp` (`med9` / `med9_u8`) & `stemcpp/image/src/morph.cpp` (`morph_van_herk_tiled`): L2-tiled multithreaded fast paths -> `medfilt2_3x3` (`768x768`) **`2.43 ms`** (beats MATLAB `5.26 ms`), `imdilate_disk` (`1024x1024`) **`4.32 ms`**.
+  - `bundle/modules/numkit/src/vm/{vm.hpp,vm_helpers_calls.cpp,vm_helpers_method.cpp}`: `CallCacheEntry::isFeval` inline cache for unshadowed `feval(fh, ...)` -> `feval_indirect` (`S/M/L`) `0.604 ms / 5.90 ms / 48.65 ms` -> **`0.075 ms / 0.584 ms / 4.96 ms`** (`~8x–10x` speedup).
+
+- [x] **S7. 5-Axis API Conformance Polish (`0` Runtime Errors across 10,404 Probes)**
+  - `bundle/modules/numkit/src/lang/env_process.cpp`: aligned `nargchk` struct error identifiers (`MATLAB:nargchk:*`), bringing `core/m20` to `250/250 (100.0%)`.
+  - `bundle/modules/image/src/contrast.cpp`: implemented indexed colormap `histeq(X, cmap, [hgram])` form (`0` runtime errors across all `10,404` probes).
+  - `bundle/modules/image/src/illum.cpp` & `stemcpp/image/src/features.cpp`: routed `illumpca` non-`SINGLE` inputs through `f64` and fixed `edge` `Vertical`/`Horizontal` directional thinning.
+  - `stemcpp/stats/src/robust_canon.cpp`: tightened `normal_range_*`, `studentized_range_*`, and `studentized_range_inv` (`16` Gauss-Legendre panels + `80`-step `1e-14` bisection) -> `multcompare` probes pass at `< 1e-11`.
+  - **Achieved (`02_api_parity.json`):** `10,340/10,404 (99.4%)`, `1,784/1,816` full-signature functions, **`error = 0`**.
+
+---
+
 ## Final Results Summary (NumKit vs RunMat v0.7.4 & MATLAB R2025b)
 
 | Metric | NumKit Before | NumKit After | RunMat v0.7.4 | MATLAB R2025b |
 |---|---:|---:|---:|---:|
 | Conformance (`168` cases) | `167/168 (99.4%)` | **`168/168 (100.0%)`** | `88/168 (52.4%)` | Reference |
-| 5-Axis API Parity (`10,404` probes) | `10,338/10,404 (99.4%)` | **`10,338/10,404 (99.4%)`** | `5,761/10,404 (55.4%)` | Reference |
-| Core Micro (`S/M/L` geomean vs RunMat) | `42/42` ops | **`69.66x / 25.12x / 20.05x`** (`7.3 s` wall vs MATLAB `10.41 s`) | `35/42` ops (`339.19 s`) | `42/42` ops (`10.41 s`) |
-| Toolbox Micro (`S/M/L` geomean vs RunMat) | `27/27` ops | **`19.41x / 10.11x / 8.77x`** (`6.9 s` wall) | `10/27` ops (`364.43 s`) | `27/27` ops (`20.94 s`) |
-| AOT Kernels (`numkit build`) | `6/8` kernels | **`8/8` (`6877.3x` vs RunMat; VM+JIT `5992.4x`)** | `compile_error` (`hdf5.lib`) | `8/8` JIT |
-| XL Workloads (`21` pts) | `—` | **`19/21` wins (`21/21` vs RunMat)** | `0/21` overall wins | `2/21` wins (`gemm_f32/N2048`, `linalg_chol/N1024`) |
+| 5-Axis API Parity (`10,404` probes) | `10,338/10,404 (99.4%)` | **`10,340/10,404 (99.4%)`** (`1,784/1,816` full, `error=0`) | `5,761/10,404 (55.4%)` | Reference |
+| Core Micro (`S/M/L` geomean vs RunMat) | `42/42` ops | **`73.82x / 29.37x / 29.49x`** (`6.29 s` wall vs MATLAB `10.41 s`) | `35/42` ops (`339.19 s`) | `42/42` ops (`10.41 s`) |
+| Toolbox Micro (`S/M/L` geomean vs RunMat) | `27/27` ops | **`12.98x / 7.07x / 6.38x`** (`7.23 s` wall) | `10/27` ops (`364.43 s`) | `27/27` ops (`20.94 s`) |
+| AOT Kernels (`numkit build`) | `6/8` kernels | **`8/8` (`14607.5x` vs RunMat; VM+JIT `16108.8x`; `8/8` vs MATLAB)** | `compile_error` (`hdf5.lib`) | `8/8` JIT |
+| XL Workloads (`21` pts) | `—` | **`18/21` median wins, `20/21` min wins (`21/21` vs RunMat)** | `0/21` overall wins | `3/21` median wins |

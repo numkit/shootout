@@ -11,17 +11,17 @@ Probes isolated MATLAB R2025b API contracts across 10 domains (50 modules, 1,755
 
 | Engine | Probes Passed | Pass % | Full-Parity Functions | Any-Pass Functions | Value Mismatches | Missing Fn | Other Errors / Not Run |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `numkit` | **10,338 / 10,404** | **99.4%** | 1782 / 1816 | 1816 / 1816 | 65 | 0 | 1 |
+| `numkit` | **10,340 / 10,404** | **99.4%** | 1784 / 1816 | 1816 / 1816 | 64 | 0 | 0 |
 | `runmat-cpu` | **5,761 / 10,404** | **55.4%** | 410 / 1816 | 1760 / 1816 | 308 | 3384 | 951 |
 
 ## Domain Breakdown
 
 | Domain | `numkit` Probes | `numkit` Full Fns | `runmat-cpu` Probes | `runmat-cpu` Full Fns |
 |---|---:|---:|---:|---:|
-| `core` | 4483/4486 (99.9%) | 753/756 | 3303/4486 (73.6%) | 325/756 |
+| `core` | 4484/4486 (100.0%) | 754/756 | 3303/4486 (73.6%) | 325/756 |
 | `signal` | 1163/1196 (97.2%) | 224/237 | 399/1196 (33.4%) | 24/237 |
 | `stats` | 1935/1951 (99.2%) | 297/304 | 1051/1951 (53.9%) | 41/304 |
-| `image` | 856/867 (98.7%) | 234/243 | 298/867 (34.4%) | 9/243 |
+| `image` | 857/867 (98.8%) | 235/243 | 298/867 (34.4%) | 9/243 |
 | `comm` | 689/689 (100.0%) | 74/74 | 295/689 (42.8%) | 3/74 |
 | `control` | 307/308 (99.7%) | 51/52 | 130/308 (42.2%) | 6/52 |
 | `wavelet` | 289/289 (100.0%) | 54/54 | 58/289 (20.1%) | 0/54 |
@@ -33,8 +33,8 @@ Probes isolated MATLAB R2025b API contracts across 10 domains (50 modules, 1,755
 
 | Axis | `numkit` | `runmat-cpu` |
 |---|---:|---:|
-| A: Overloads & Dims | 3,204/3,228 (99.3%) | 1,246/3,228 (38.6%) |
-| B: Flags, String & NV | 1,685/1,712 (98.4%) | 624/1,712 (36.4%) |
+| A: Overloads & Dims | 3,205/3,228 (99.3%) | 1,246/3,228 (38.6%) |
+| B: Flags, String & NV | 1,686/1,712 (98.5%) | 624/1,712 (36.4%) |
 | C: Output Arities (nargout) | 637/649 (98.2%) | 179/649 (27.6%) |
 | D: Type & Shape Polymorphism | 1,810/1,813 (99.8%) | 872/1,813 (48.1%) |
 | E: Negative Error Parity | 3,002/3,002 (100.0%) | 2,840/3,002 (94.6%) |

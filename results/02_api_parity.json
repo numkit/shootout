@@ -15,23 +15,23 @@
   "module_count": 50,
   "engines": {
     "numkit": {
-      "wall_seconds": 6.94,
+      "wall_seconds": 9.59,
       "totals": {
         "counts": {
           "total": 10404,
-          "pass": 10338,
-          "value_mismatch": 65,
+          "pass": 10340,
+          "value_mismatch": 64,
           "missing_fn": 0,
-          "error": 1,
+          "error": 0,
           "unexpected_ok": 0,
           "not_run": 0
         },
-        "full_fns": 1782,
+        "full_fns": 1784,
         "any_fns": 1816,
         "total_fns": 1816,
         "axis_pass": {
-          "A": 3204,
-          "B": 1685,
+          "A": 3205,
+          "B": 1686,
           "D": 1810,
           "E": 3002,
           "C": 637
@@ -48,8 +48,8 @@
         "core": {
           "counts": {
             "total": 4486,
-            "pass": 4483,
-            "value_mismatch": 3,
+            "pass": 4484,
+            "value_mismatch": 2,
             "missing_fn": 0,
             "error": 0,
             "unexpected_ok": 0,
@@ -57,7 +57,7 @@
           },
           "axis_pass": {
             "A": 1313,
-            "B": 646,
+            "B": 647,
             "D": 1011,
             "E": 1257,
             "C": 256
@@ -69,14 +69,14 @@
             "E": 1257,
             "C": 256
           },
-          "full_fns": 753,
+          "full_fns": 754,
           "any_fns": 756,
           "total_fns": 756,
           "modules": [
             {
               "domain": "core",
               "module": "m01_elmat_construct",
-              "wall_seconds": 0.33,
+              "wall_seconds": 0.44,
               "mod_err": "",
               "counts": {
                 "total": 316,
@@ -109,7 +109,7 @@
             {
               "domain": "core",
               "module": "m02_elmat_shape_manip",
-              "wall_seconds": 0.32,
+              "wall_seconds": 0.43,
               "mod_err": "",
               "counts": {
                 "total": 276,
@@ -140,7 +140,7 @@
             {
               "domain": "core",
               "module": "m03_types_cast_predicates",
-              "wall_seconds": 0.33,
+              "wall_seconds": 0.43,
               "mod_err": "",
               "counts": {
                 "total": 229,
@@ -171,7 +171,7 @@
             {
               "domain": "core",
               "module": "m04_ops_rel_bit_set",
-              "wall_seconds": 0.33,
+              "wall_seconds": 0.43,
               "mod_err": "",
               "counts": {
                 "total": 280,
@@ -204,7 +204,7 @@
             {
               "domain": "core",
               "module": "m05_datafun_reductions_stats",
-              "wall_seconds": 0.29,
+              "wall_seconds": 0.4,
               "mod_err": "",
               "counts": {
                 "total": 336,
@@ -237,7 +237,7 @@
             {
               "domain": "core",
               "module": "m06_datafun_sort_diff_group",
-              "wall_seconds": 0.31,
+              "wall_seconds": 0.37,
               "mod_err": "",
               "counts": {
                 "total": 253,
@@ -270,7 +270,7 @@
             {
               "domain": "core",
               "module": "m07_elfun_trig_exp_round",
-              "wall_seconds": 0.3,
+              "wall_seconds": 0.36,
               "mod_err": "",
               "counts": {
                 "total": 236,
@@ -308,7 +308,7 @@
             {
               "domain": "core",
               "module": "m08_specfun_discrete_poly",
-              "wall_seconds": 0.29,
+              "wall_seconds": 0.35,
               "mod_err": "",
               "counts": {
                 "total": 190,
@@ -341,7 +341,7 @@
             {
               "domain": "core",
               "module": "m09_matfun_factorizations",
-              "wall_seconds": 0.36,
+              "wall_seconds": 0.46,
               "mod_err": "",
               "counts": {
                 "total": 218,
@@ -374,7 +374,7 @@
             {
               "domain": "core",
               "module": "m10_matfun_props_funcs_sparse",
-              "wall_seconds": 0.27,
+              "wall_seconds": 0.36,
               "mod_err": "",
               "counts": {
                 "total": 223,
@@ -407,7 +407,7 @@
             {
               "domain": "core",
               "module": "m11_funfun_ode_optim_quad",
-              "wall_seconds": 0.33,
+              "wall_seconds": 0.43,
               "mod_err": "",
               "counts": {
                 "total": 123,
@@ -440,7 +440,7 @@
             {
               "domain": "core",
               "module": "m12_iofun_files_paths_env",
-              "wall_seconds": 0.36,
+              "wall_seconds": 0.45,
               "mod_err": "",
               "counts": {
                 "total": 132,
@@ -473,7 +473,7 @@
             {
               "domain": "core",
               "module": "m13_strfun_manip_convert",
-              "wall_seconds": 0.24,
+              "wall_seconds": 0.22,
               "mod_err": "",
               "counts": {
                 "total": 253,
@@ -572,7 +572,7 @@
             {
               "domain": "core",
               "module": "m16_datatypes_table_cat_time",
-              "wall_seconds": 0.26,
+              "wall_seconds": 0.25,
               "mod_err": "",
               "counts": {
                 "total": 175,
@@ -605,7 +605,7 @@
             {
               "domain": "core",
               "module": "m17_geometry_ndpage_sparse_eig",
-              "wall_seconds": 0.21,
+              "wall_seconds": 0.2,
               "mod_err": "",
               "counts": {
                 "total": 84,
@@ -638,7 +638,7 @@
             {
               "domain": "core",
               "module": "m18_lang_json_legacy_date_valid",
-              "wall_seconds": 0.22,
+              "wall_seconds": 0.2,
               "mod_err": "",
               "counts": {
                 "total": 78,
@@ -704,24 +704,24 @@
             {
               "domain": "core",
               "module": "m20_data_text_archive_sys_ext",
-              "wall_seconds": 0.44,
+              "wall_seconds": 0.45,
               "mod_err": "",
               "counts": {
                 "total": 250,
-                "pass": 249,
-                "value_mismatch": 1,
+                "pass": 250,
+                "value_mismatch": 0,
                 "missing_fn": 0,
                 "error": 0,
                 "unexpected_ok": 0,
                 "not_run": 0
               },
-              "full_fns": 56,
+              "full_fns": 57,
               "any_fns": 57,
               "total_fns": 57,
               "axis_pass": {
                 "A": 85,
                 "C": 14,
-                "B": 40,
+                "B": 41,
                 "D": 46,
                 "E": 64
               },
@@ -732,17 +732,12 @@
                 "D": 46,
                 "E": 64
               },
-              "sample_failures": [
-                {
-                  "key": "nargchk|B|struct_mode_ok_and_errs",
-                  "reason": "mismatch: y1{2}: char mismatch (expected 'MATLAB:nargchk:notEnoughInputs', got 'numkit:nargchk:notEnoughInputs'); y1{3}: char mismatch (expected 'MATLAB:nargchk:tooManyInputs', got 'numkit:nargchk:tooManyInputs')"
-                }
-              ]
+              "sample_failures": []
             },
             {
               "domain": "core",
               "module": "m21_deepen_shallow_5axis",
-              "wall_seconds": 0.3,
+              "wall_seconds": 0.31,
               "mod_err": "",
               "counts": {
                 "total": 261,
@@ -864,7 +859,7 @@
             {
               "domain": "signal",
               "module": "m02_filtering_conv_lti_rep",
-              "wall_seconds": 0.23,
+              "wall_seconds": 0.22,
               "mod_err": "",
               "counts": {
                 "total": 214,
@@ -946,7 +941,7 @@
             {
               "domain": "signal",
               "module": "m03_transforms_windows_cepstrum",
-              "wall_seconds": 0.23,
+              "wall_seconds": 0.22,
               "mod_err": "",
               "counts": {
                 "total": 284,
@@ -979,7 +974,7 @@
             {
               "domain": "signal",
               "module": "m04_spectral_freqresp_corr",
-              "wall_seconds": 0.27,
+              "wall_seconds": 0.26,
               "mod_err": "",
               "counts": {
                 "total": 182,
@@ -1025,7 +1020,7 @@
             {
               "domain": "signal",
               "module": "m05_multirate_waveforms_pulses",
-              "wall_seconds": 0.24,
+              "wall_seconds": 0.23,
               "mod_err": "",
               "counts": {
                 "total": 186,
@@ -1058,7 +1053,7 @@
             {
               "domain": "signal",
               "module": "m06_measurements_peaks_roi",
-              "wall_seconds": 0.24,
+              "wall_seconds": 0.23,
               "mod_err": "",
               "counts": {
                 "total": 175,
@@ -1121,7 +1116,7 @@
             {
               "domain": "stats",
               "module": "m01_descriptive_moving_missing",
-              "wall_seconds": 0.26,
+              "wall_seconds": 0.28,
               "mod_err": "",
               "counts": {
                 "total": 543,
@@ -1154,7 +1149,7 @@
             {
               "domain": "stats",
               "module": "m02_cont_distributions_1",
-              "wall_seconds": 0.26,
+              "wall_seconds": 0.25,
               "mod_err": "",
               "counts": {
                 "total": 375,
@@ -1187,7 +1182,7 @@
             {
               "domain": "stats",
               "module": "m03_cont_and_disc_distributions_2",
-              "wall_seconds": 0.28,
+              "wall_seconds": 0.29,
               "mod_err": "",
               "counts": {
                 "total": 470,
@@ -1220,7 +1215,7 @@
             {
               "domain": "stats",
               "module": "m04_hypothesis_tests_nonparam",
-              "wall_seconds": 0.3,
+              "wall_seconds": 0.61,
               "mod_err": "",
               "counts": {
                 "total": 199,
@@ -1302,7 +1297,7 @@
             {
               "domain": "stats",
               "module": "m05_regression_corr_pca",
-              "wall_seconds": 0.22,
+              "wall_seconds": 0.21,
               "mod_err": "",
               "counts": {
                 "total": 154,
@@ -1373,7 +1368,7 @@
             {
               "domain": "stats",
               "module": "m07_splines_curvefit",
-              "wall_seconds": 0.2,
+              "wall_seconds": 0.19,
               "mod_err": "",
               "counts": {
                 "total": 85,
@@ -1408,15 +1403,15 @@
         "image": {
           "counts": {
             "total": 867,
-            "pass": 856,
+            "pass": 857,
             "value_mismatch": 10,
             "missing_fn": 0,
-            "error": 1,
+            "error": 0,
             "unexpected_ok": 0,
             "not_run": 0
           },
           "axis_pass": {
-            "A": 322,
+            "A": 323,
             "B": 140,
             "D": 107,
             "E": 247,
@@ -1429,14 +1424,14 @@
             "E": 247,
             "C": 41
           },
-          "full_fns": 234,
+          "full_fns": 235,
           "any_fns": 243,
           "total_fns": 243,
           "modules": [
             {
               "domain": "image",
               "module": "m01_types_color_colmaps",
-              "wall_seconds": 0.27,
+              "wall_seconds": 0.26,
               "mod_err": "",
               "counts": {
                 "total": 283,
@@ -1471,33 +1466,33 @@
                 },
                 {
                   "key": "illumpca|A|rgb_u8_def",
-                  "reason": "mismatch: y1[2]: expected 0.4601549804210663, got 0.4601549506187439 (diff=2.980e-08, tol=1.0e-08); y1[3]: expected 0.6986563801765442, got 0.6986563205718994 (diff=5.960e-08, tol=1.0e-08)"
+                  "reason": "mismatch: y1[2]: expected 0.4601549804210663, got 0.460154938369491 (diff=4.205e-08, tol=1.0e-08); y1[3]: expected 0.6986563801765442, got 0.6986563347670042 (diff=4.541e-08, tol=1.0e-08)"
                 },
                 {
                   "key": "illumpca|B|masked_str",
-                  "reason": "mismatch: y1[1]: expected 0.6492165327072144, got 0.6492165923118591 (diff=5.960e-08, tol=1.0e-08); y1[2]: expected 0.31940957903862, got 0.3194095194339752 (diff=5.960e-08, tol=1.0e-08)"
+                  "reason": "mismatch: y1[1]: expected 0.6492165327072144, got 0.6492166025813141 (diff=6.987e-08, tol=1.0e-08); y1[2]: expected 0.31940957903862, got 0.3194095240329836 (diff=5.501e-08, tol=1.0e-08)"
                 }
               ]
             },
             {
               "domain": "image",
               "module": "m02_arithmetic_contrast_hist",
-              "wall_seconds": 0.25,
+              "wall_seconds": 0.24,
               "mod_err": "",
               "counts": {
                 "total": 117,
-                "pass": 112,
+                "pass": 113,
                 "value_mismatch": 4,
                 "missing_fn": 0,
-                "error": 1,
+                "error": 0,
                 "unexpected_ok": 0,
                 "not_run": 0
               },
-              "full_fns": 22,
+              "full_fns": 23,
               "any_fns": 26,
               "total_fns": 26,
               "axis_pass": {
-                "A": 49,
+                "A": 50,
                 "B": 15,
                 "D": 14,
                 "E": 26,
@@ -1511,10 +1506,6 @@
                 "C": 9
               },
               "sample_failures": [
-                {
-                  "key": "histeq|A|ind_cmap",
-                  "reason": "error: histeq: indexed colormap form not implemented in Wave 4B-2a"
-                },
                 {
                   "key": "adapthisteq|B|exp_str_nv",
                   "reason": "mismatch: y1{3}[1]: expected 0.06144706904888153, got 0.07295355945825577 (diff=1.151e-02, tol=1.0e-05); y1{3}[2]: expected 0.06144706904888153, got 0.1432759016752243 (diff=8.183e-02, tol=1.0e-05)"
@@ -1536,7 +1527,7 @@
             {
               "domain": "image",
               "module": "m03_spatial_filtering_edges",
-              "wall_seconds": 0.34,
+              "wall_seconds": 0.3,
               "mod_err": "",
               "counts": {
                 "total": 177,
@@ -1575,14 +1566,14 @@
                 },
                 {
                   "key": "edge|B|pre_rob_log",
-                  "reason": "mismatch: y1{1}[42]: expected False, got True; y1{1}[58]: expected True, got False"
+                  "reason": "mismatch: y1{1}[35]: expected False, got True; y1{1}[42]: expected False, got True"
                 }
               ]
             },
             {
               "domain": "image",
               "module": "m04_morphology_binary",
-              "wall_seconds": 0.25,
+              "wall_seconds": 0.26,
               "mod_err": "",
               "counts": {
                 "total": 116,
@@ -1648,7 +1639,7 @@
             {
               "domain": "image",
               "module": "m06_geometry_metrics_io",
-              "wall_seconds": 0.25,
+              "wall_seconds": 0.27,
               "mod_err": "",
               "counts": {
                 "total": 82,
@@ -1711,7 +1702,7 @@
             {
               "domain": "comm",
               "module": "m01_digital_analog_modulation",
-              "wall_seconds": 0.3,
+              "wall_seconds": 0.28,
               "mod_err": "",
               "counts": {
                 "total": 337,
@@ -1744,7 +1735,7 @@
             {
               "domain": "comm",
               "module": "m02_coding_channels_bits_metrics",
-              "wall_seconds": 0.28,
+              "wall_seconds": 0.3,
               "mod_err": "",
               "counts": {
                 "total": 352,
@@ -1807,7 +1798,7 @@
             {
               "domain": "control",
               "module": "m01_models_conversions_interconnect",
-              "wall_seconds": 0.25,
+              "wall_seconds": 0.27,
               "mod_err": "",
               "counts": {
                 "total": 139,
@@ -1840,7 +1831,7 @@
             {
               "domain": "control",
               "module": "m02_analysis_responses_design",
-              "wall_seconds": 0.27,
+              "wall_seconds": 0.25,
               "mod_err": "",
               "counts": {
                 "total": 169,
@@ -2004,7 +1995,7 @@
             {
               "domain": "audio",
               "module": "m01_scales_spectral_cepstral_io",
-              "wall_seconds": 0.41,
+              "wall_seconds": 0.47,
               "mod_err": "",
               "counts": {
                 "total": 336,
@@ -2076,7 +2067,7 @@
             {
               "domain": "optim",
               "module": "m01_solvers_options",
-              "wall_seconds": 3.82,
+              "wall_seconds": 6.17,
               "mod_err": "",
               "counts": {
                 "total": 56,
@@ -2139,7 +2130,7 @@
             {
               "domain": "cas",
               "module": "m01_sym_algebra_calculus",
-              "wall_seconds": 0.21,
+              "wall_seconds": 0.22,
               "mod_err": "",
               "counts": {
                 "total": 133,
@@ -2172,7 +2163,7 @@
             {
               "domain": "cas",
               "module": "m02_solvers_transforms_linalg_specfun",
-              "wall_seconds": 0.18,
+              "wall_seconds": 0.19,
               "mod_err": "",
               "counts": {
                 "total": 93,
