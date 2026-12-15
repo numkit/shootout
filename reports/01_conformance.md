@@ -6,7 +6,7 @@ Evaluated **168** end-to-end clean-room cases against committed **MATLAB R2025b*
 
 | Engine | Passed | Total | Pass % | Value/Shape Mismatch | Syntax/Compile Error | Runtime Error | Timeout/Crash | Wall (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `numkit` | **168** | 168 | **100.0%** | 0 | 0 | 0 | 0 | 9.65 |
+| `numkit` | **168** | 168 | **100.0%** | 0 | 0 | 0 | 0 | 14.47 |
 | `runmat-cpu` | **88** | 168 | **52.4%** | 18 | 6 | 56 | 0 | 42.84 |
 | `runmat-gpu` | **20** | 33 | **60.6%** | 3 | 0 | 10 | 0 | 47.12 |
 

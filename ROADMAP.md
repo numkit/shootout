@@ -67,13 +67,42 @@ Baseline measured on **Windows 11 x64, Intel Core Ultra 9 275HX (24 cores / 24 t
 
 ---
 
+## Phase 2 — Speed Squeeze vs MATLAB R2025b & Structural Refactoring
+
+- [x] **S1. Modular Split of `sparse_factor.cpp`** — `keelcpp/sparse/src/{sparse_factor_internal.h,sparse_amd.cpp,sparse_chol.cpp,sparse_lu_qr.cpp,sparse_factor.cpp}`
+  - Decomposed the 2,427-line monolithic direct sparse factorization file into 4 focused translation units plus an internal header while preserving all `keel_enforce_guidelines` checks and `test_sparse` green status.
+
+- [x] **S2. Dense `\`, `chol/N1024` Dynamic Stealing & `gemm_f32` `kKc` Tuning** — `keelcpp/linalg/src/{solve.cpp,symm_syrk_highway.cpp,cholesky_ldl.cpp,blas3_microkernels_inl.h}`, `keelcpp/linalg/include/keel/linalg/lapack_solve.h`, `bundle/modules/linalg/src/matrix_arith.cpp`
+  - Unified duplicate `squareSolve` / `la_solve_impl` paths behind `la_solve_square_common` / `la_solve_square_ieee`, switched general square dense `\` (`mldivide`) to blocked multithreaded `lu_factor` (with singular IEEE `dgesv` fallback), added atomic dynamic macro-tile stealing + tuned MT thresholds and `nb` in `symm_syrk_highway.cpp` / `cholesky_ldl.cpp`, and set `GemmBlocking<f32>::kKc = 512`.
+  - **Before -> Achieved (`XL`):**
+    - `linalg_backslash/N1024`: `101.24 ms` -> **`11.84 ms`** (beats MATLAB `25.95 ms` by **2.2x**, RunMat `1.04 s`).
+    - `linalg_chol/N1024`: `5.98 ms` -> **`5.30 ms`** (isolated `xl06`: `2.57 ms` / `min=2.38 ms`; MATLAB `2.32 ms`, RunMat `712.20 ms`).
+    - `gemm_f32/N2048`: `19.93 ms` (isolated `xl05`: `19.57 ms` / `min=15.51 ms`; MATLAB `17.21 ms`).
+
+- [x] **S3. Mixed-Precision `TreeFusion` & Straight-Line Elementwise Coalescing** — `bundle/src/fusion/{fused_ewise_tree.cpp,fused_rules_expr.hpp,fused_rules_stage3.cpp}`, `bundle/modules/numkit/src/compiler/compiler_control.cpp`
+  - Extended `TreeFusion` with `Mod`/`Rem`/`Floor`/`Ceil`/`Round`/`Fix`/`CastSingle`/`CastDouble` opcodes, `litIsSingle`, alias-safe in-place L1 writeback, and `executeTreeMixed` for single/double mixed expressions (`monte_carlo_gbm`), widened coalescing (`maxEnd = idx + 15u`, `budget = 320u`), and stripped trivial section banners.
+  - **Before -> Achieved (`monte_carlo_gbm`):**
+    - `M250k_T64`: `393.53 ms` -> **`35.31 ms`** (beats MATLAB `200.86 ms` by **5.7x**, RunMat `2.88 s`).
+    - `M1M_T64`: `573.70 ms` -> **`124.57 ms`** (beats MATLAB `549.53 ms` by **4.4x**, RunMat `17.13 s`).
+
+- [x] **S4. Zero-Allocation VM Call Frames, MRU Dispatch Caches & `O(1)` Tiered JIT** — `bundle/modules/numkit/src/compiler/{bytecode.hpp,bytecode.cpp,compiler_call_args.cpp}`, `bundle/modules/numkit/include/numkit/core/engine.hpp`, `bundle/modules/numkit/src/vm/{vm.hpp,vm.cpp,vm_frame.cpp,vm_frame_call.cpp,vm_helpers_calls.cpp,vm_helpers_method.cpp}`, `bundle/modules/codegen/src/jit.cpp`
+  - Added cached `BytecodeChunk::sourceFingerprint()` (`O(1)` atomic FNV-1a), `isAnonymous` bypass, `Engine::TieredJitFastHook`, stack `keyBuf[256]` + compact type signature + cached `aotAvailable` + `DispatchSlot::diskChecked` + `!v.isSparse()` dense guard (`isSupportedDenseConcreteValue`) in `jit.cpp`.
+  - Eliminated heap allocations in `pushCallFrame`, `dispatchFuncHandle_`, `execCallMethod(Multi)`, and `execCallNamedMultiSpan`; added `packCsl` + `callReentrant` Tiered JIT support, 1-entry `chunkCallCache_` pointer cache, and 4-slot MRU handle/method caches.
+  - **Before -> Achieved (`core_perf`):**
+    - `local_fn_call` (`S/M/L`): `13.98 ms / 82.56 ms / 932.43 ms` -> **`0.24 us / 2.64 us / 0.026 ms`** (**~5.6x–6.2x faster than MATLAB** `1.49 us / 0.015 ms / 0.145 ms`).
+    - `anon_closure_call` (`S/M/L`): `16.46 ms / 149.80 ms / 1.12 s` -> **`0.076 ms / 0.762 ms / 7.52 ms`** (**150x–216x speedup**).
+    - `feval_indirect` (`S/M/L`): `0.604 ms / 5.90 ms / 48.65 ms` -> **`0.286 ms / 2.79 ms / 22.30 ms`**.
+    - `classdef_handle_method` (`S/M/L`): `0.217 ms / 2.23 ms / 17.87 ms` -> **`0.134 ms / 1.46 ms / 11.09 ms`**.
+
+---
+
 ## Final Results Summary (NumKit vs RunMat v0.7.4 & MATLAB R2025b)
 
 | Metric | NumKit Before | NumKit After | RunMat v0.7.4 | MATLAB R2025b |
 |---|---:|---:|---:|---:|
 | Conformance (`168` cases) | `167/168 (99.4%)` | **`168/168 (100.0%)`** | `88/168 (52.4%)` | Reference |
 | 5-Axis API Parity (`10,404` probes) | `10,338/10,404 (99.4%)` | **`10,338/10,404 (99.4%)`** | `5,761/10,404 (55.4%)` | Reference |
-| Core Micro (`S/M/L` geomean vs RunMat) | `42/42` ops | **`96.23x / 29.50x / 40.31x`** | `35/42` ops | `42/42` ops |
-| Toolbox Micro (`S/M/L` geomean vs RunMat) | `27/27` ops | **`14.14x / 7.28x / 6.91x`** | `10/27` ops | `27/27` ops |
-| AOT Kernels (`numkit build`) | `6/8` kernels | **`8/8` (`8155.3x` vs RunMat)** | `compile_error` (`hdf5.lib`) | `8/8` JIT |
-| XL Workloads (`21` pts) | `—` | **`16/21` wins (`21/21` vs RunMat)** | `0/21` overall wins | `5/21` wins |
+| Core Micro (`S/M/L` geomean vs RunMat) | `42/42` ops | **`69.66x / 25.12x / 20.05x`** (`7.3 s` wall vs MATLAB `10.41 s`) | `35/42` ops (`339.19 s`) | `42/42` ops (`10.41 s`) |
+| Toolbox Micro (`S/M/L` geomean vs RunMat) | `27/27` ops | **`19.41x / 10.11x / 8.77x`** (`6.9 s` wall) | `10/27` ops (`364.43 s`) | `27/27` ops (`20.94 s`) |
+| AOT Kernels (`numkit build`) | `6/8` kernels | **`8/8` (`6877.3x` vs RunMat; VM+JIT `5992.4x`)** | `compile_error` (`hdf5.lib`) | `8/8` JIT |
+| XL Workloads (`21` pts) | `—` | **`19/21` wins (`21/21` vs RunMat)** | `0/21` overall wins | `2/21` wins (`gemm_f32/N2048`, `linalg_chol/N1024`) |

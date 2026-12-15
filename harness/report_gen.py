@@ -408,6 +408,7 @@ def generate_xl_report(data: dict[str, Any], out_path: Path) -> dict[str, Any]:
     ]
     wins = {e: 0 for e in engines}
     nk_beats_rm = 0
+    matlab_win_keys: list[str] = []
 
     for k in all_keys:
         row_vals: dict[str, float] = {}
@@ -425,6 +426,8 @@ def generate_xl_report(data: dict[str, Any], out_path: Path) -> dict[str, Any]:
         best_eng = min(row_vals, key=row_vals.get) if row_vals else "—"
         if best_eng in wins:
             wins[best_eng] += 1
+        if best_eng == "matlab":
+            matlab_win_keys.append(k)
         if "numkit" in row_vals:
             rm_vals = [row_vals[r] for r in ("runmat-cpu", "runmat-gpu") if r in row_vals]
             if not rm_vals or row_vals["numkit"] < min(rm_vals):
@@ -445,7 +448,12 @@ def generate_xl_report(data: dict[str, Any], out_path: Path) -> dict[str, Any]:
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {"wins": wins, "total_points": len(all_keys), "nk_beats_rm": nk_beats_rm}
+    return {
+        "wins": wins,
+        "total_points": len(all_keys),
+        "nk_beats_rm": nk_beats_rm,
+        "matlab_win_keys": matlab_win_keys,
+    }
 
 
 def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path) -> None:
@@ -590,6 +598,12 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
     xl_wins = x_sum.get("wins", {}) if x_sum else {}
     xl_tot = x_sum.get("total_points", 0) if x_sum else 0
     nk_beats_rm = x_sum.get("nk_beats_rm", 0) if x_sum else 0
+    ml_keys = x_sum.get("matlab_win_keys", []) if x_sum else []
+    if ml_keys:
+        ml_list = ", ".join(f"`{k}`" for k in ml_keys)
+        ml_xl_note = f"MATLAB R2025b wins `{xl_wins.get('matlab', 0)}/{xl_tot}` XL point(s) ({ml_list})."
+    else:
+        ml_xl_note = f"NumKit wins every XL point against both RunMat and MATLAB R2025b (`0/{xl_tot}` MATLAB wins)."
 
     readme_lines.extend([
         "",
@@ -597,7 +611,7 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
         "",
         f"1. **Type-Unboxing JIT/AOT vs Dispatch-Site Cranelift (`{gm_k}x` geomean on algorithmic kernels):** NumKit's Stage-6 Tiered JIT (`{vm_range}`) and `numkit build` C++17 transpiler (`{len(nk_aot_t)}/{len(k_res)}` kernels, `{kb_range}` standalone binaries, `{aot_range}` pure compute) unbox scalars and arrays into native loops. RunMat's Cranelift backend routes semantic sites back through runtime callbacks (`{rm_range}` on completed kernels, timing out on {rm_fail_k} of {len(k_res)} kernels); `runmat compile` also failed on stock Windows due to an external `hdf5.lib` linker dependency.",
         f"2. **MATLAB Language & 9-Toolbox Parity (`{nk_c_pct}%` vs `{rm_c_pct}%` conformance, `{nk_a.get('pct', 0)}%` vs `{rm_a.get('pct', 0)}%` API):** On 168 end-to-end tests and 10,404 isolated 5-axis API probes across Core + 9 Toolboxes (`signal`, `stats`, `image`, `comm`, `control`, `wavelet`, `audio`, `optim`, `cas`), NumKit matches MATLAB R2025b on `{nk_a.get('full_fns', 0):,}/{nk_a.get('total_fns', 0):,}` functions with full signature parity, vs `{rm_a.get('full_fns', 0):,}/{rm_a.get('total_fns', 0):,}` in RunMat v0.7.4.",
-        f"3. **CPU/GPU Array Pipelines & Dense/Sparse Linalg (`{nk_beats_rm}/{xl_tot}` over RunMat, `{xl_wins.get('numkit', 0)}/{xl_tot}` overall XL wins):** On ordinary MATLAB array code (no explicit `gpuArray`), NumKit's AVX2 SIMD + supernodal kernels beat both `runmat-cpu` and `runmat-gpu` (RTX 5080 `wgpu`) on all `{nk_beats_rm}/{xl_tot}` XL workload points and win `{xl_wins.get('numkit', 0)}/{xl_tot}` overall against MATLAB R2025b (`{xl_wins.get('matlab', 0)}` MATLAB wins) — including `20M`-element fused math (`{_xms('numkit', 'ewise_fusion_f32/M20')}`/`{_xms('numkit', 'ewise_fusion_f64/M20')}` vs RunMat `{_xrm('ewise_fusion_f32/M20')}` and `{_xrm('ewise_fusion_f64/M20')}` vs MATLAB `{_xms('matlab', 'ewise_fusion_f32/M20')}`/`{_xms('matlab', 'ewise_fusion_f64/M20')}`), 4K image batch normalization (`{_xms('numkit', 'image_4k_pipeline/B4')}`–`{_xms('numkit', 'image_4k_pipeline/B8')}` vs MATLAB `{_xms('matlab', 'image_4k_pipeline/B4')}`–`{_xms('matlab', 'image_4k_pipeline/B8')}`), `2048x2048` 2D FFT (`{_xms('numkit', 'fft_2d_xl/N2048')}` vs RunMat `{_xms('runmat-cpu', 'fft_2d_xl/N2048')}` and MATLAB `{_xms('matlab', 'fft_2d_xl/N2048')}`), `512x512` `svd` (`{_xms('numkit', 'linalg_svd/N512')}` vs RunMat `{_xms('runmat-cpu', 'linalg_svd/N512')}` and MATLAB `{_xms('matlab', 'linalg_svd/N512')}`), and `90,000x90,000` sparse Poisson solve (`{_xms('numkit', 'sparse_poisson_solve/G300')}` vs MATLAB CHOLMOD `{_xms('matlab', 'sparse_poisson_solve/G300')}` and RunMat `{_xms('runmat-cpu', 'sparse_poisson_solve/G300')}`). MATLAB R2025b wins `{xl_wins.get('matlab', 0)}/{xl_tot}` XL points (`gemm_f32/N2048`, `linalg_backslash/N1024`, `linalg_chol/N1024`, and `monte_carlo_gbm`).",
+        f"3. **CPU/GPU Array Pipelines & Dense/Sparse Linalg (`{nk_beats_rm}/{xl_tot}` over RunMat, `{xl_wins.get('numkit', 0)}/{xl_tot}` overall XL wins):** On ordinary MATLAB array code (no explicit `gpuArray`), NumKit's AVX2 SIMD + supernodal kernels beat both `runmat-cpu` and `runmat-gpu` (RTX 5080 `wgpu`) on all `{nk_beats_rm}/{xl_tot}` XL workload points and win `{xl_wins.get('numkit', 0)}/{xl_tot}` overall against MATLAB R2025b (`{xl_wins.get('matlab', 0)}` MATLAB wins) — including `20M`-element fused math (`{_xms('numkit', 'ewise_fusion_f32/M20')}`/`{_xms('numkit', 'ewise_fusion_f64/M20')}` vs RunMat `{_xrm('ewise_fusion_f32/M20')}` and `{_xrm('ewise_fusion_f64/M20')}` vs MATLAB `{_xms('matlab', 'ewise_fusion_f32/M20')}`/`{_xms('matlab', 'ewise_fusion_f64/M20')}`), 4K image batch normalization (`{_xms('numkit', 'image_4k_pipeline/B4')}`–`{_xms('numkit', 'image_4k_pipeline/B8')}` vs MATLAB `{_xms('matlab', 'image_4k_pipeline/B4')}`–`{_xms('matlab', 'image_4k_pipeline/B8')}`), Monte Carlo GBM (`{_xms('numkit', 'monte_carlo_gbm/M1M_T64')}` vs MATLAB `{_xms('matlab', 'monte_carlo_gbm/M1M_T64')}`), `1024x1024` dense solve `A\\b` (`{_xms('numkit', 'linalg_backslash/N1024')}` vs MATLAB `{_xms('matlab', 'linalg_backslash/N1024')}`), `2048x2048` 2D FFT (`{_xms('numkit', 'fft_2d_xl/N2048')}` vs RunMat `{_xms('runmat-cpu', 'fft_2d_xl/N2048')}` and MATLAB `{_xms('matlab', 'fft_2d_xl/N2048')}`), `512x512` `svd` (`{_xms('numkit', 'linalg_svd/N512')}` vs RunMat `{_xms('runmat-cpu', 'linalg_svd/N512')}` and MATLAB `{_xms('matlab', 'linalg_svd/N512')}`), and `90,000x90,000` sparse Poisson solve (`{_xms('numkit', 'sparse_poisson_solve/G300')}` vs MATLAB CHOLMOD `{_xms('matlab', 'sparse_poisson_solve/G300')}` and RunMat `{_xms('runmat-cpu', 'sparse_poisson_solve/G300')}`). {ml_xl_note}",
         f"4. **Distribution Footprint:** Standalone `numkit.exe` is `{nk_meta.get('size_mb', '?')} MB` (`{kb_range}` for `numkit build` executables), compared to `runmat.exe` at `{rm_meta.get('size_mb', '?')} MB` (plus DLLs and a `270 MB` AOT runtime pack).",
         "",
         "## Reproducing Locally",
