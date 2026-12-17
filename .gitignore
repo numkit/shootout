@@ -1,6 +1,5 @@
-# Isolated toolchains, downloaded binaries, caches, and optional external checkouts
+# Isolated toolchains and downloaded binaries/caches
 .tools/
-external/
 
 # Python caches
 __pycache__/

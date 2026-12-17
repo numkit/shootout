@@ -96,7 +96,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="NumKit vs RunMat Shootout Runner")
     ap.add_argument(
         "command",
-        choices=["all", "env", "conformance", "api", "microbench", "aot", "xl", "report"],
+        choices=["all", "env", "conformance", "api", "microbench", "aot", "xl", "repro", "report"],
         help="Which pillar(s) to execute",
     )
     ap.add_argument("--no-matlab", action="store_true", help="Skip live MATLAB execution")
@@ -111,11 +111,13 @@ def main() -> int:
     ap.add_argument("--conformance-dir", default=None)
     args = ap.parse_args()
 
+    need_conf = args.command in ("all", "conformance", "api", "microbench")
     inv = discover_engines(
         numkit_arg=args.numkit_exe,
         runmat_arg=args.runmat_exe,
         matlab_arg=args.matlab_exe,
         conformance_arg=args.conformance_dir,
+        require_conformance=need_conf,
     )
     if args.no_matlab:
         inv.matlab_exe = None
@@ -199,6 +201,13 @@ def main() -> int:
         if x_engines:
             res = run_xl_pillar(inv, engines=x_engines)
             _save_json(RESULTS_DIR / "05_xl_workloads.json", res, merge=args.merge, kind="xl")
+
+    if args.command == "repro":
+        from repros.run_repros import run_all_repros
+        return run_all_repros(
+            runmat_exe=inv.runmat_exe,
+            numkit_exe=inv.numkit_exe if (wanted is None or "numkit" in wanted) else None,
+        )
 
     if args.command in ("all", "report"):
         generate_all_reports(RESULTS_DIR, REPORTS_DIR, SHOOTOUT_ROOT / "README.md")

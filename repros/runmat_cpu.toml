@@ -1,0 +1,23 @@
+[package]
+name = "shootout-repro-cpu"
+version = "0.1.0"
+
+[sources]
+roots = ["."]
+
+[runtime.language]
+compat = "matlab"
+
+[runtime.jit]
+enabled = true
+optimization_level = "speed"
+
+[runtime.accelerate]
+enabled = false
+provider = "inprocess"
+allow_inprocess_fallback = true
+wgpu_power_preference = "high-performance"
+
+[runtime.plotting]
+mode = "headless"
+force_headless = true

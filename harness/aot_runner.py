@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import statistics
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -66,7 +67,8 @@ def _measure_numkit_aot(inv: EngineInventory, kernel_path: Path) -> dict[str, An
         td_path = Path(td)
         src_copy = td_path / kernel_path.name
         copy_m_clean(kernel_path, src_copy)
-        exe1 = td_path / f"{fn_name}.exe"
+        exe_ext = ".exe" if sys.platform == "win32" else ""
+        exe1 = td_path / f"{fn_name}{exe_ext}"
 
         t0 = time.perf_counter()
         p1 = subprocess.run(
@@ -108,7 +110,7 @@ def _measure_numkit_aot(inv: EngineInventory, kernel_path: Path) -> dict[str, An
         reps = 100 if min(times_1x) < 25.0 else 20
         xk_path = td_path / f"{fn_name}_x{reps}.m"
         write_m_clean(xk_path, _make_x_wrapper(kernel_path, fn_name, reps))
-        exek = td_path / f"{fn_name}_x{reps}.exe"
+        exek = td_path / f"{fn_name}_x{reps}{exe_ext}"
         pk = subprocess.run(
             [str(inv.numkit_exe), "build", str(xk_path), "-o", str(exek)],
             cwd=str(td_path),
@@ -151,7 +153,8 @@ def _probe_runmat_aot(inv: EngineInventory, kernel_path: Path) -> dict[str, Any]
         src_copy = td_path / kernel_path.name
         copy_m_clean(kernel_path, src_copy)
         write_runmat_toml(td_path, compat="matlab", gpu=False, source_roots=["."])
-        exe_out = td_path / f"{fn_name}_rm.exe"
+        exe_ext = ".exe" if sys.platform == "win32" else ""
+        exe_out = td_path / f"{fn_name}_rm{exe_ext}"
         env = runmat_env(inv)
         t0 = time.perf_counter()
         try:

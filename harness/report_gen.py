@@ -114,7 +114,7 @@ def generate_api_report(data: dict[str, Any], out_path: Path) -> dict[str, Any]:
     lines = [
         "# Pillar 2: Multi-Domain 5-Axis API Parity Scorecard",
         "",
-        "Probes isolated MATLAB R2025b API contracts across 10 domains (50 modules, 1,755 functions, 10,404 probes):",
+        "Probes isolated MATLAB R2025b API contracts across 10 domains:",
         "- **A**: Positional overloads, `[]` placeholders, `dim` / `vecdim` / `'all'`",
         "- **B**: String/char flags, case-insensitivity, `Name=Value` pairs",
         "- **C**: Multi-output arities (`nargout` = 0..8)",
@@ -487,18 +487,33 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
         "",
         "[![License: 0BSD](https://img.shields.io/badge/License-0BSD-blue.svg)](LICENSE)",
         "",
-        "Reproducible, clean-room (`0BSD`) correctness and performance benchmark comparing **[NumKit](https://github.com/numkit/numkit)** against **[RunMat](https://github.com/runmat-org/runmat)** (CPU + `wgpu` GPU + Cranelift JIT/AOT), anchored to **MATLAB R2025b** ground-truth snapshots on the same host.",
+        "Reproducible, clean-room (`0BSD`) correctness and performance benchmark comparing **[NumKit](https://github.com/numkit/numkit)** against **[RunMat](https://github.com/runmat-org/runmat)** (CPU + `wgpu` GPU + Cranelift JIT/AOT), anchored to **MATLAB R2025b** ground-truth snapshots from [`numkit/conformance`](https://github.com/numkit/conformance).",
         "",
-        "> **Scope:** Strictly MATLAB-syntax language semantics, built-in API parity, VM/JIT/AOT execution, CPU/GPU array pipelines, and linear algebra/FFT/sparse solvers. RunMat's CAD/ECAD/FEA subsystems are outside this benchmark.",
+        "> **Scope:** Strictly MATLAB-syntax language semantics, built-in API parity, VM/JIT/AOT execution, CPU/GPU array pipelines, and linear algebra/FFT/sparse solvers. RunMat's CAD/ECAD/FEA subsystems are outside this benchmark. See [METHODOLOGY.md](METHODOLOGY.md) for exact configs, Core vs. Toolbox separation, and tolerances.",
         "",
-        "## Test Environment",
+        "## Quick Verification for RunMat (No NumKit or MATLAB Required)",
+        "",
+        "Self-contained **Core MATLAB** repro scripts are in [`repros/`](repros/README.md). Each file embeds its expected MATLAB R2025b answer/checksum and runs directly on `runmat`:",
+        "",
+        "```bash",
+        "git clone --recursive https://github.com/numkit/shootout.git",
+        "cd shootout",
+        "python repros/run_repros.py --runmat-exe /path/to/runmat",
+        "",
+        "# Or run any single Core MATLAB repro directly:",
+        "runmat --config repros/runmat_cpu.toml run repros/01_core_language_checks.m",
+        "runmat --config repros/runmat_cpu.toml run repros/04_jit_scalar_loops.m",
+        "runmat --config repros/runmat_gpu.toml run repros/07_xl_wgpu_monte_carlo.m",
+        "```",
+        "",
+        "## Test Environment (Full Benchmark Snapshot)",
         "",
         f"- **OS:** {env.get('os', {}).get('system', '')} {env.get('os', {}).get('release', '')} ({env.get('os', {}).get('machine', '')})",
         f"- **CPU:** {cpu_name} ({cores} cores / {threads} logical threads)",
         f"- **RAM:** {ram_gb} GiB",
         f"- **GPU(s):** {', '.join(gpus) if gpus else 'N/A'}",
-        f"- **NumKit:** `{nk_meta.get('version', '1.0.0')}` (`numkit.exe` = {nk_meta.get('size_mb', '?')} MB)",
-        f"- **RunMat:** `{rm_meta.get('version', '0.7.4')}` (`runmat.exe` = {rm_meta.get('size_mb', '?')} MB, `compat = \"matlab\"`)",
+        f"- **NumKit:** `{nk_meta.get('version', 'NumKit 1.0.0').splitlines()[0]}` (`{nk_meta.get('binary', 'numkit')}` = {nk_meta.get('size_mb', '?')} MB)",
+        f"- **RunMat:** `{rm_meta.get('version', 'runmat 0.7.4').splitlines()[0]}` (`{rm_meta.get('binary', 'runmat')}` = {rm_meta.get('size_mb', '?')} MB, `compat = \"matlab\"`, see `repros/README.md` for live `v0.7.5` verification)",
         f"- **Reference:** MATLAB `{ml_meta.get('version', 'R2025b')}`",
         "",
         "## Executive Scorecard",
@@ -518,10 +533,23 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
         )
 
     if a_sum:
+        nk_core = (a_data or {}).get("engines", {}).get("numkit", {}).get("by_domain", {}).get("core", {})
+        rm_core = (a_data or {}).get("engines", {}).get("runmat-cpu", {}).get("by_domain", {}).get("core", {})
+        if nk_core and rm_core:
+            nk_cc = nk_core.get("counts", {})
+            rm_cc = rm_core.get("counts", {})
+            nk_cpct = 100.0 * nk_cc.get("pass", 0) / max(1, nk_cc.get("total", 0))
+            rm_cpct = 100.0 * rm_cc.get("pass", 0) / max(1, rm_cc.get("total", 0))
+            readme_lines.append(
+                f"| **2a. Core MATLAB API Parity (`core`, {nk_cc.get('total', 0):,} probes)** | "
+                f"**{nk_cc.get('pass', 0):,}/{nk_cc.get('total', 0):,} ({nk_cpct:.1f}%)** ({nk_core.get('full_fns', 0)}/{nk_core.get('total_fns', 0)} full fns) | "
+                f"{rm_cc.get('pass', 0):,}/{rm_cc.get('total', 0):,} ({rm_cpct:.1f}%) ({rm_core.get('full_fns', 0)}/{rm_core.get('total_fns', 0)} full fns) | "
+                f"[02_api_parity.md](reports/02_api_parity.md) |"
+            )
         nk_a = a_sum.get("numkit", {})
         rm_a = a_sum.get("runmat-cpu", {})
         readme_lines.append(
-            f"| **2. 5-Axis API Parity (10 domains, 10,404 probes)** | "
+            f"| **2b. 10-Domain API Parity (Core + 9 Toolboxes, 10,404 probes)** | "
             f"**{nk_a.get('pass', 0):,}/{nk_a.get('total', 0):,} ({nk_a.get('pct', 0)}%)** ({nk_a.get('full_fns', 0)}/{nk_a.get('total_fns', 0)} full fns) | "
             f"{rm_a.get('pass', 0):,}/{rm_a.get('total', 0):,} ({rm_a.get('pct', 0)}%) ({rm_a.get('full_fns', 0)}/{rm_a.get('total_fns', 0)} full fns) | "
             f"[02_api_parity.md](reports/02_api_parity.md) |"
@@ -605,26 +633,39 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
     else:
         ml_xl_note = f"NumKit wins every XL point against both RunMat and MATLAB R2025b (`0/{xl_tot}` MATLAB wins)."
 
+    rm_ver_short = rm_meta.get('version', 'runmat 0.7.4').splitlines()[0]
+    nk_bin = nk_meta.get('binary', 'numkit')
+    rm_bin = rm_meta.get('binary', 'runmat')
     readme_lines.extend([
         "",
         "## Key Measured Findings",
         "",
-        f"1. **Type-Unboxing JIT/AOT vs Dispatch-Site Cranelift (`{gm_k}x` geomean on algorithmic kernels):** NumKit's Stage-6 Tiered JIT (`{vm_range}`) and `numkit build` C++17 transpiler (`{len(nk_aot_t)}/{len(k_res)}` kernels, `{kb_range}` standalone binaries, `{aot_range}` pure compute) unbox scalars and arrays into native loops. RunMat's Cranelift backend routes semantic sites back through runtime callbacks (`{rm_range}` on completed kernels, timing out on {rm_fail_k} of {len(k_res)} kernels); `runmat compile` also failed on stock Windows due to an external `hdf5.lib` linker dependency.",
-        f"2. **MATLAB Language & 9-Toolbox Parity (`{nk_c_pct}%` vs `{rm_c_pct}%` conformance, `{nk_a.get('pct', 0)}%` vs `{rm_a.get('pct', 0)}%` API):** On 168 end-to-end tests and 10,404 isolated 5-axis API probes across Core + 9 Toolboxes (`signal`, `stats`, `image`, `comm`, `control`, `wavelet`, `audio`, `optim`, `cas`), NumKit matches MATLAB R2025b on `{nk_a.get('full_fns', 0):,}/{nk_a.get('total_fns', 0):,}` functions with full signature parity, vs `{rm_a.get('full_fns', 0):,}/{rm_a.get('total_fns', 0):,}` in RunMat v0.7.4.",
-        f"3. **CPU/GPU Array Pipelines & Dense/Sparse Linalg (`{nk_beats_rm}/{xl_tot}` over RunMat, `{xl_wins.get('numkit', 0)}/{xl_tot}` overall XL wins):** On ordinary MATLAB array code (no explicit `gpuArray`), NumKit's AVX2 SIMD + supernodal kernels beat both `runmat-cpu` and `runmat-gpu` (RTX 5080 `wgpu`) on all `{nk_beats_rm}/{xl_tot}` XL workload points and win `{xl_wins.get('numkit', 0)}/{xl_tot}` overall against MATLAB R2025b (`{xl_wins.get('matlab', 0)}` MATLAB wins) — including `20M`-element fused math (`{_xms('numkit', 'ewise_fusion_f32/M20')}`/`{_xms('numkit', 'ewise_fusion_f64/M20')}` vs RunMat `{_xrm('ewise_fusion_f32/M20')}` and `{_xrm('ewise_fusion_f64/M20')}` vs MATLAB `{_xms('matlab', 'ewise_fusion_f32/M20')}`/`{_xms('matlab', 'ewise_fusion_f64/M20')}`), 4K image batch normalization (`{_xms('numkit', 'image_4k_pipeline/B4')}`–`{_xms('numkit', 'image_4k_pipeline/B8')}` vs MATLAB `{_xms('matlab', 'image_4k_pipeline/B4')}`–`{_xms('matlab', 'image_4k_pipeline/B8')}`), Monte Carlo GBM (`{_xms('numkit', 'monte_carlo_gbm/M1M_T64')}` vs MATLAB `{_xms('matlab', 'monte_carlo_gbm/M1M_T64')}`), `1024x1024` dense solve `A\\b` (`{_xms('numkit', 'linalg_backslash/N1024')}` vs MATLAB `{_xms('matlab', 'linalg_backslash/N1024')}`), `2048x2048` 2D FFT (`{_xms('numkit', 'fft_2d_xl/N2048')}` vs RunMat `{_xms('runmat-cpu', 'fft_2d_xl/N2048')}` and MATLAB `{_xms('matlab', 'fft_2d_xl/N2048')}`), `512x512` `svd` (`{_xms('numkit', 'linalg_svd/N512')}` vs RunMat `{_xms('runmat-cpu', 'linalg_svd/N512')}` and MATLAB `{_xms('matlab', 'linalg_svd/N512')}`), and `90,000x90,000` sparse Poisson solve (`{_xms('numkit', 'sparse_poisson_solve/G300')}` vs MATLAB CHOLMOD `{_xms('matlab', 'sparse_poisson_solve/G300')}` and RunMat `{_xms('runmat-cpu', 'sparse_poisson_solve/G300')}`). {ml_xl_note}",
-        f"4. **Distribution Footprint:** Standalone `numkit.exe` is `{nk_meta.get('size_mb', '?')} MB` (`{kb_range}` for `numkit build` executables), compared to `runmat.exe` at `{rm_meta.get('size_mb', '?')} MB` (plus DLLs and a `270 MB` AOT runtime pack).",
+        f"1. **Type-Unboxing JIT/AOT vs Dispatch-Site Cranelift (`{gm_k}x` geomean on algorithmic kernels):** NumKit's Stage-6 Tiered JIT (`{vm_range}`) and `numkit build` C++17 transpiler (`{len(nk_aot_t)}/{len(k_res)}` kernels, `{kb_range}` standalone binaries, `{aot_range}` pure compute) unbox scalars and arrays into native loops. RunMat's Cranelift backend routes semantic sites back through runtime callbacks (`{rm_range}` on completed kernels, timing out on {rm_fail_k} of {len(k_res)} kernels); `runmat compile` also failed on stock Windows due to an external `hdf5.lib` linker dependency (verified on both `0.7.4` and `0.7.5`).",
+        f"2. **MATLAB Language & Core API Parity (`{nk_c_pct}%` vs `{rm_c_pct}%` conformance, `{nk_a.get('pct', 0)}%` vs `{rm_a.get('pct', 0)}%` full 10-domain API):** On 168 end-to-end tests and 4,486 isolated 5-axis Core MATLAB probes (756 functions), NumKit achieves `99.7%` full-function parity (`754/756`) vs `43.0%` (`325/756`) in `{rm_ver_short}`; across all 10 domains (`10,404` probes), NumKit matches MATLAB R2025b on `{nk_a.get('full_fns', 0):,}/{nk_a.get('total_fns', 0):,}` functions vs `{rm_a.get('full_fns', 0):,}/{rm_a.get('total_fns', 0):,}`.",
+        f"3. **CPU/GPU Array Pipelines & Dense/Sparse Linalg (`{nk_beats_rm}/{xl_tot}` over RunMat, `{xl_wins.get('numkit', 0)}/{xl_tot}` overall XL wins):** On ordinary MATLAB array code (no explicit `gpuArray`), NumKit's AVX2 SIMD + supernodal kernels beat both `runmat-cpu` and `runmat-gpu` (`wgpu`) on all `{nk_beats_rm}/{xl_tot}` XL workload points and win `{xl_wins.get('numkit', 0)}/{xl_tot}` overall against MATLAB R2025b (`{xl_wins.get('matlab', 0)}` MATLAB wins) — including `20M`-element fused math (`{_xms('numkit', 'ewise_fusion_f32/M20')}`/`{_xms('numkit', 'ewise_fusion_f64/M20')}` vs RunMat `{_xrm('ewise_fusion_f32/M20')}` and `{_xrm('ewise_fusion_f64/M20')}` vs MATLAB `{_xms('matlab', 'ewise_fusion_f32/M20')}`/`{_xms('matlab', 'ewise_fusion_f64/M20')}`), 4K image batch normalization (`{_xms('numkit', 'image_4k_pipeline/B4')}`–`{_xms('numkit', 'image_4k_pipeline/B8')}` vs MATLAB `{_xms('matlab', 'image_4k_pipeline/B4')}`–`{_xms('matlab', 'image_4k_pipeline/B8')}`), Monte Carlo GBM (`{_xms('numkit', 'monte_carlo_gbm/M1M_T64')}` vs MATLAB `{_xms('matlab', 'monte_carlo_gbm/M1M_T64')}`), `1024x1024` dense solve `A\\b` (`{_xms('numkit', 'linalg_backslash/N1024')}` vs MATLAB `{_xms('matlab', 'linalg_backslash/N1024')}`), `2048x2048` 2D FFT (`{_xms('numkit', 'fft_2d_xl/N2048')}` vs RunMat `{_xms('runmat-cpu', 'fft_2d_xl/N2048')}` and MATLAB `{_xms('matlab', 'fft_2d_xl/N2048')}`), `512x512` `svd` (`{_xms('numkit', 'linalg_svd/N512')}` vs RunMat `{_xms('runmat-cpu', 'linalg_svd/N512')}` and MATLAB `{_xms('matlab', 'linalg_svd/N512')}`), and `90,000x90,000` sparse Poisson solve (`{_xms('numkit', 'sparse_poisson_solve/G300')}` vs MATLAB CHOLMOD `{_xms('matlab', 'sparse_poisson_solve/G300')}` and RunMat `{_xms('runmat-cpu', 'sparse_poisson_solve/G300')}`). {ml_xl_note}",
+        f"4. **Distribution Footprint:** Standalone `{nk_bin}` is `{nk_meta.get('size_mb', '?')} MB` (`{kb_range}` for `numkit build` executables), compared to `{rm_bin}` at `{rm_meta.get('size_mb', '?')} MB` (plus DLLs and a `270 MB` AOT runtime pack).",
         "",
-        "## Reproducing Locally",
+        "## Reproducing Full Benchmark Locally (Linux / macOS / Windows)",
         "",
-        "```powershell",
-        "# 1. Download and verify RunMat v0.7.4 (+ AOT pack) isolated into .tools/runmat/",
+        "```bash",
+        "# 1. Clone with the clean-room MATLAB R2025b conformance submodule",
+        "git clone --recursive https://github.com/numkit/shootout.git",
+        "cd shootout",
+        "",
+        "# 2. Download RunMat + AOT runtime pack isolated into .tools/runmat/",
         "python scripts/setup_runmat.py",
         "",
-        "# 2. Run all 5 evaluation pillars and regenerate reports",
+        "# 3a. Run standalone Core MATLAB repros only (no NumKit/MATLAB needed)",
+        "python shootout.py repro",
+        "",
+        "# 3b. Run RunMat-only full 5 pillars against committed MATLAB R2025b snapshots",
+        "python shootout.py all --engines runmat-cpu,runmat-gpu --no-matlab",
+        "",
+        "# 3c. Run all available engines (NumKit, RunMat, MATLAB) and regenerate reports",
         "python shootout.py all",
         "```",
         "",
-        "See `python shootout.py --help` for running individual pillars (`conformance`, `api`, `microbench`, `aot`, `xl`, `report`).",
+        "See `python shootout.py --help` and [METHODOLOGY.md](METHODOLOGY.md) for individual pillars (`conformance`, `api`, `microbench`, `aot`, `xl`, `repro`, `report`).",
     ])
 
     root_readme.write_text("\n".join(readme_lines) + "\n", encoding="utf-8")

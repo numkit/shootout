@@ -1,6 +1,6 @@
 # Pillar 2: Multi-Domain 5-Axis API Parity Scorecard
 
-Probes isolated MATLAB R2025b API contracts across 10 domains (50 modules, 1,755 functions, 10,404 probes):
+Probes isolated MATLAB R2025b API contracts across 10 domains:
 - **A**: Positional overloads, `[]` placeholders, `dim` / `vecdim` / `'all'`
 - **B**: String/char flags, case-insensitivity, `Name=Value` pairs
 - **C**: Multi-output arities (`nargout` = 0..8)

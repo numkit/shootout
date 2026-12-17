@@ -1,0 +1,3 @@
+[submodule "external/conformance"]
+	path = external/conformance
+	url = https://github.com/numkit/conformance.git

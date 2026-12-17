@@ -10,6 +10,7 @@ import os
 import platform
 import shutil
 import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -17,7 +18,8 @@ from pathlib import Path
 from typing import Any
 
 SHOOTOUT_ROOT = Path(__file__).resolve().parent.parent
-TOOLS_RUNMAT_BIN = SHOOTOUT_ROOT / ".tools" / "runmat" / "bin" / "runmat.exe"
+_EXE = ".exe" if sys.platform == "win32" else ""
+TOOLS_RUNMAT_BIN = SHOOTOUT_ROOT / ".tools" / "runmat" / "bin" / f"runmat{_EXE}"
 TOOLS_RUNMAT_AOT_CACHE = SHOOTOUT_ROOT / ".tools" / "runmat" / "aot-cache"
 TOOLS_RUNMAT_USER_SETTINGS = SHOOTOUT_ROOT / ".tools" / "runmat" / "user-settings.json"
 
@@ -33,7 +35,7 @@ class EngineInventory:
     runmat_user_settings: Path
 
 
-def discover_conformance_dir(explicit: str | None = None) -> Path:
+def discover_conformance_dir(explicit: str | None = None, *, required: bool = True) -> Path | None:
     candidates: list[Path] = []
     if explicit:
         candidates.append(Path(explicit))
@@ -41,16 +43,18 @@ def discover_conformance_dir(explicit: str | None = None) -> Path:
     if env:
         candidates.append(Path(env))
     candidates.extend([
-        SHOOTOUT_ROOT.parent / "conformance",
         SHOOTOUT_ROOT / "external" / "conformance",
+        SHOOTOUT_ROOT.parent / "conformance",
     ])
     for c in candidates:
         c = c.resolve()
         if (c / "suite").is_dir() and (c / "snapshots").is_dir():
             return c
+    if not required:
+        return None
     raise FileNotFoundError(
-        "numkit/conformance directory not found. Clone it to ../conformance or external/conformance, "
-        "or set NUMKIT_CONFORMANCE_DIR."
+        "numkit/conformance directory not found. Run `git submodule update --init --recursive` "
+        "(external/conformance), clone it to ../conformance, or set NUMKIT_CONFORMANCE_DIR."
     )
 
 
@@ -67,6 +71,8 @@ def discover_engines(
     runmat_arg: str | None = None,
     matlab_arg: str | None = None,
     conformance_arg: str | None = None,
+    *,
+    require_conformance: bool = True,
 ) -> EngineInventory:
     home = Path.home()
     ws = SHOOTOUT_ROOT.parent
@@ -77,21 +83,20 @@ def discover_engines(
     if os.environ.get("NUMKIT_EXE"):
         nk_cands.append(Path(os.environ["NUMKIT_EXE"]))
     nk_cands.extend([
-        ws / "bundle" / "build" / "bin" / "Release" / "numkit.exe",
-        ws / "bundle" / "build" / "bin" / "numkit.exe",
-        ws / "bundle" / "build" / "bin" / "numkit",
-        ws / "numkit" / "build" / "Release" / "numkit.exe",
-        home / ".numkit" / "bin" / "numkit.exe",
+        ws / "bundle" / "build" / "bin" / "Release" / f"numkit{_EXE}",
+        ws / "bundle" / "build" / "bin" / f"numkit{_EXE}",
+        ws / "numkit" / "build" / "Release" / f"numkit{_EXE}",
+        home / ".numkit" / "bin" / f"numkit{_EXE}",
     ])
     numkit_exe = _find_first(nk_cands, "numkit")
 
     cg_cands: list[Path] = []
     if numkit_exe:
-        cg_cands.append(numkit_exe.parent / "numkit-codegen.exe")
-        cg_cands.append(numkit_exe.parent / "numkit-codegen")
+        cg_cands.append(numkit_exe.parent / f"numkit-codegen{_EXE}")
     cg_cands.extend([
-        ws / "bundle" / "build" / "bin" / "Release" / "numkit-codegen.exe",
-        home / ".numkit" / "bin" / "numkit-codegen.exe",
+        ws / "bundle" / "build" / "bin" / "Release" / f"numkit-codegen{_EXE}",
+        ws / "bundle" / "build" / "bin" / f"numkit-codegen{_EXE}",
+        home / ".numkit" / "bin" / f"numkit-codegen{_EXE}",
     ])
     numkit_codegen_exe = _find_first(cg_cands, "numkit-codegen")
 
@@ -102,8 +107,9 @@ def discover_engines(
         rm_cands.append(Path(os.environ["RUNMAT_EXE"]))
     rm_cands.extend([
         TOOLS_RUNMAT_BIN,
-        SHOOTOUT_ROOT / ".tools" / "runmat" / "bin" / "runmat",
-        home / ".runmat" / "bin" / "runmat.exe",
+        SHOOTOUT_ROOT / ".tools" / "runmat" / "bin" / f"runmat{_EXE}",
+        home / ".runmat" / "bin" / f"runmat{_EXE}",
+        home / ".cargo" / "bin" / f"runmat{_EXE}",
     ])
     runmat_exe = _find_first(rm_cands, "runmat")
 
@@ -112,18 +118,27 @@ def discover_engines(
         ml_cands.append(Path(matlab_arg))
     if os.environ.get("MATLAB_EXE"):
         ml_cands.append(Path(os.environ["MATLAB_EXE"]))
-    prog = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "MATLAB"
-    if prog.exists():
-        ml_cands.extend(sorted(prog.glob("R*/bin/matlab.exe"), reverse=True))
+    if sys.platform == "win32":
+        prog = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "MATLAB"
+        if prog.exists():
+            ml_cands.extend(sorted(prog.glob("R*/bin/matlab.exe"), reverse=True))
+    elif sys.platform == "darwin":
+        apps = Path("/Applications")
+        if apps.exists():
+            ml_cands.extend(sorted(apps.glob("MATLAB_R*.app/bin/matlab"), reverse=True))
+    else:
+        for base in (Path("/usr/local/MATLAB"), Path("/opt/MATLAB")):
+            if base.exists():
+                ml_cands.extend(sorted(base.glob("R*/bin/matlab"), reverse=True))
     matlab_exe = _find_first(ml_cands, "matlab")
 
-    conf_dir = discover_conformance_dir(conformance_arg)
+    conf_dir = discover_conformance_dir(conformance_arg, required=require_conformance)
     return EngineInventory(
         numkit_exe=numkit_exe,
         numkit_codegen_exe=numkit_codegen_exe,
         runmat_exe=runmat_exe,
         matlab_exe=matlab_exe,
-        conformance_dir=conf_dir,
+        conformance_dir=conf_dir if conf_dir is not None else SHOOTOUT_ROOT,
         runmat_aot_cache=TOOLS_RUNMAT_AOT_CACHE,
         runmat_user_settings=TOOLS_RUNMAT_USER_SETTINGS,
     )
@@ -198,51 +213,96 @@ def _safe_cmd_output(cmd: list[str], env: dict[str, str] | None = None, timeout:
         return f"error: {exc}"
 
 
-def _windows_hardware_info() -> dict[str, Any]:
+def _collect_hardware_info() -> dict[str, Any]:
     info: dict[str, Any] = {}
-    if platform.system() != "Windows":
-        return info
-    ps = (
-        "$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1 Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed; "
-        "$cs = Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory; "
-        "$gpu = Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion; "
-        "@{ cpu = $cpu; ram_bytes = $cs.TotalPhysicalMemory; gpus = @($gpu) } | ConvertTo-Json -Depth 4"
-    )
-    try:
-        p = subprocess.run(
-            ["powershell", "-NoProfile", "-Command", ps],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=15,
+    sys_name = platform.system()
+    if sys_name == "Windows":
+        ps = (
+            "$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1 Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed; "
+            "$cs = Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory; "
+            "$gpu = Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion; "
+            "@{ cpu = $cpu; ram_bytes = $cs.TotalPhysicalMemory; gpus = @($gpu) } | ConvertTo-Json -Depth 4"
         )
-        if p.returncode == 0 and p.stdout.strip():
-            info = json.loads(p.stdout)
-    except Exception:
-        pass
+        try:
+            p = subprocess.run(
+                ["powershell", "-NoProfile", "-Command", ps],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=15,
+            )
+            if p.returncode == 0 and p.stdout.strip():
+                info = json.loads(p.stdout)
+        except Exception:
+            pass
+    elif sys_name == "Linux":
+        try:
+            cpu_name = platform.processor() or "Unknown CPU"
+            cpuinfo = Path("/proc/cpuinfo")
+            if cpuinfo.is_file():
+                for ln in cpuinfo.read_text(encoding="utf-8", errors="replace").splitlines():
+                    if ln.startswith("model name") and ":" in ln:
+                        cpu_name = ln.split(":", 1)[1].strip()
+                        break
+            ram_bytes = 0
+            meminfo = Path("/proc/meminfo")
+            if meminfo.is_file():
+                for ln in meminfo.read_text(encoding="utf-8", errors="replace").splitlines():
+                    if ln.startswith("MemTotal:"):
+                        kb = int(ln.split()[1])
+                        ram_bytes = kb * 1024
+                        break
+            info = {
+                "cpu": {
+                    "Name": cpu_name,
+                    "NumberOfCores": os.cpu_count() or 0,
+                    "NumberOfLogicalProcessors": os.cpu_count() or 0,
+                },
+                "ram_bytes": ram_bytes,
+                "gpus": [],
+            }
+        except Exception:
+            pass
+    elif sys_name == "Darwin":
+        try:
+            cpu_name = _safe_cmd_output(["sysctl", "-n", "machdep.cpu.brand_string"])
+            mem_raw = _safe_cmd_output(["sysctl", "-n", "hw.memsize"])
+            phys = _safe_cmd_output(["sysctl", "-n", "hw.physicalcpu"])
+            logi = _safe_cmd_output(["sysctl", "-n", "hw.logicalcpu"])
+            info = {
+                "cpu": {
+                    "Name": cpu_name,
+                    "NumberOfCores": int(phys) if phys.isdigit() else (os.cpu_count() or 0),
+                    "NumberOfLogicalProcessors": int(logi) if logi.isdigit() else (os.cpu_count() or 0),
+                },
+                "ram_bytes": int(mem_raw) if mem_raw.isdigit() else 0,
+                "gpus": [],
+            }
+        except Exception:
+            pass
     return info
 
 
 def collect_environment_info(inv: EngineInventory) -> dict[str, Any]:
-    hw = _windows_hardware_info()
+    hw = _collect_hardware_info()
     engines_meta: dict[str, Any] = {}
 
     if inv.numkit_exe:
         engines_meta["numkit"] = {
-            "path": str(inv.numkit_exe),
+            "binary": inv.numkit_exe.name,
             "version": _safe_cmd_output([str(inv.numkit_exe), "--version"]),
             "size_mb": round(inv.numkit_exe.stat().st_size / (1024 * 1024), 2),
         }
     if inv.numkit_codegen_exe:
         engines_meta["numkit_codegen"] = {
-            "path": str(inv.numkit_codegen_exe),
+            "binary": inv.numkit_codegen_exe.name,
             "size_mb": round(inv.numkit_codegen_exe.stat().st_size / (1024 * 1024), 2),
         }
     if inv.runmat_exe:
         env = runmat_env(inv)
         engines_meta["runmat"] = {
-            "path": str(inv.runmat_exe),
+            "binary": inv.runmat_exe.name,
             "version": _safe_cmd_output([str(inv.runmat_exe), "--version"], env=env),
             "size_mb": round(inv.runmat_exe.stat().st_size / (1024 * 1024), 2),
         }
@@ -264,7 +324,7 @@ def collect_environment_info(inv: EngineInventory) -> dict[str, Any]:
         except Exception:
             ver_str = "R2025b"
         engines_meta["matlab"] = {
-            "path": str(inv.matlab_exe),
+            "binary": inv.matlab_exe.name,
             "version": ver_str,
         }
 
