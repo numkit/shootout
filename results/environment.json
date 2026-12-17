@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_utc": "2026-12-17T11:45:35Z",
+  "recorded_utc": "2026-12-17T12:48:03Z",
   "os": {
     "system": "Windows",
     "release": "11",
@@ -40,9 +40,9 @@
       "size_mb": 2.32
     },
     "runmat": {
-      "version": "runmat 0.7.4",
-      "size_mb": 849.41,
-      "binary": "runmat.exe"
+      "binary": "runmat.exe",
+      "version": "runmat 0.7.5",
+      "size_mb": 852.22
     },
     "matlab": {
       "binary": "matlab.exe",

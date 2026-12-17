@@ -113,8 +113,12 @@ def _run_xl_file(inv: EngineInventory, engine: str, xl_path: Path) -> tuple[dict
 def run_xl_pillar(
     inv: EngineInventory,
     engines: list[str] | None = None,
+    xl_filter: str | None = None,
 ) -> dict[str, Any]:
     xl_files = sorted(XL_DIR.glob("xl*.m"))
+    if xl_filter:
+        tokens = [tok.strip().lower() for tok in xl_filter.split(",") if tok.strip()]
+        xl_files = [p for p in xl_files if any(t in p.stem.lower() for t in tokens)]
     if engines is None:
         engines = []
         if inv.numkit_exe:

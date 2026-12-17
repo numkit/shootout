@@ -55,6 +55,8 @@ def generate_conformance_report(data: dict[str, Any], out_path: Path) -> dict[st
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     summary_rows: dict[str, Any] = {}
+    core_summary: dict[str, Any] = {}
+    core_totals_by_eng: dict[str, dict[str, int]] = {}
     for eng in engines:
         ed = data["engines"][eng]
         t = ed["totals"]
@@ -65,6 +67,32 @@ def generate_conformance_report(data: dict[str, Any], out_path: Path) -> dict[st
             f"{t['timeout_or_crash']} | {ed['wall_seconds']} |"
         )
         summary_rows[eng] = {"pass": t["pass"], "total": t["total"], "pct": round(pct, 1)}
+
+        ct = {"total": 0, "pass": 0, "mismatch": 0, "syntax_or_compile_error": 0, "runtime_error": 0, "timeout_or_crash": 0}
+        for sname, sb in ed.get("by_suite", {}).items():
+            if sname == "09_workflows":
+                continue
+            for ck in ct:
+                ct[ck] += sb.get(ck, 0)
+        core_totals_by_eng[eng] = ct
+        cpct = 100.0 * ct["pass"] / max(1, ct["total"])
+        core_summary[eng] = {"pass": ct["pass"], "total": ct["total"], "pct": round(cpct, 1)}
+
+    lines.extend([
+        "",
+        "## Core MATLAB Only Subtotal (Suites `01`–`08` + `10_core_workflows`, Zero Domain Toolboxes)",
+        "",
+        "| Engine | Passed | Total | Pass % | Value/Shape Mismatch | Syntax/Compile Error | Runtime Error | Timeout/Crash |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ])
+    for eng in engines:
+        ct = core_totals_by_eng[eng]
+        cpct = 100.0 * ct["pass"] / max(1, ct["total"])
+        lines.append(
+            f"| `{eng}` | **{ct['pass']}** | {ct['total']} | **{cpct:.1f}%** | "
+            f"{ct['mismatch']} | {ct['syntax_or_compile_error']} | {ct['runtime_error']} | {ct['timeout_or_crash']} |"
+        )
+    summary_rows["_core_only"] = core_summary
 
     # Suite breakdown table for primary engines (numkit vs runmat-cpu)
     primary = [e for e in ("numkit", "runmat-cpu", "runmat-gpu") if e in engines]
@@ -456,6 +484,75 @@ def generate_xl_report(data: dict[str, Any], out_path: Path) -> dict[str, Any]:
     }
 
 
+def generate_footprint_report(data: dict[str, Any], out_path: Path) -> dict[str, Any]:
+    engines = [e for e in ("numkit", "numkit-aot", "runmat-cpu", "runmat-gpu", "matlab") if e in data.get("engines", {})]
+    dist = data.get("distribution", {})
+    workloads = data.get("workloads", {})
+
+    lines = [
+        "# Pillar 6: Startup Latency, Peak Memory (RSS) & Distribution Footprint",
+        "",
+        "Measures end-to-end process latency (`cold` first invocation vs `warm` median) and OS-level Peak Working Set / RSS (including child worker process trees such as `matlab -batch`).",
+        "",
+        "## Distribution Size on Disk",
+        "",
+        "| Component | Size |",
+        "|---|---:|",
+    ]
+    if "numkit_bin_mb" in dist:
+        lines.append(f"| `numkit` standalone executable | **{dist['numkit_bin_mb']} MB** |")
+    if "numkit_aot_sample_kb" in dist:
+        lines.append(f"| `numkit build` standalone AOT binary (`cli_startup`) | **{dist['numkit_aot_sample_kb']} KB** |")
+    if "runmat_bin_mb" in dist:
+        lines.append(f"| `runmat` executable | **{dist['runmat_bin_mb']} MB** |")
+    if "runmat_install_mb" in dist:
+        lines.append(f"| `runmat` full runtime + AOT toolchain directory | **{dist['runmat_install_mb']} MB** |")
+
+    lines.extend([
+        "",
+        "## Latency & Peak RSS by Workload",
+        "",
+        "| Workload | Engine | Cold Wall | Warm Wall (Med) | Peak RSS | Note |",
+        "|---|---|---:|---:|---:|---|",
+    ])
+    for wname, wdesc in workloads.items():
+        for eng in engines:
+            wd = data["engines"][eng].get("workloads", {}).get(wname, {})
+            st = wd.get("status", "—")
+            if st == "ok":
+                note = f"bin={wd['binary_kb']} KB" if "binary_kb" in wd else f"n={wd.get('runs', 1)}"
+                lines.append(
+                    f"| `{wname}` | `{eng}` | {_fmt_ms(wd.get('cold_ms'))} | "
+                    f"{_fmt_ms(wd.get('warm_median_ms'))} | {wd.get('peak_rss_mb', '—')} MB | {note} |"
+                )
+            elif st == "n/a":
+                lines.append(f"| `{wname}` | `{eng}` | — | — | — | `{wd.get('note', 'n/a')}` |")
+            else:
+                err = wd.get("error", "").replace("|", "/").replace("\n", " ")[:100]
+                lines.append(f"| `{wname}` | `{eng}` | `{st}` | — | — | {err} |")
+        lines.append(f"| *Scope* | *{wdesc}* | | | | |")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    nk_cli = data.get("engines", {}).get("numkit", {}).get("workloads", {}).get("cli_startup", {})
+    nka_cli = data.get("engines", {}).get("numkit-aot", {}).get("workloads", {}).get("cli_startup", {})
+    rm_cli = data.get("engines", {}).get("runmat-cpu", {}).get("workloads", {}).get("cli_startup", {})
+    nk_20m = data.get("engines", {}).get("numkit", {}).get("workloads", {}).get("tensor_f32_20m", {})
+    rm_20m = data.get("engines", {}).get("runmat-cpu", {}).get("workloads", {}).get("tensor_f32_20m", {})
+    return {
+        "distribution": dist,
+        "nk_cli_ms": nk_cli.get("warm_median_ms"),
+        "nk_cli_rss": nk_cli.get("peak_rss_mb"),
+        "nka_cli_ms": nka_cli.get("warm_median_ms"),
+        "nka_cli_rss": nka_cli.get("peak_rss_mb"),
+        "rm_cli_ms": rm_cli.get("warm_median_ms"),
+        "rm_cli_rss": rm_cli.get("peak_rss_mb"),
+        "nk_20m_rss": nk_20m.get("peak_rss_mb"),
+        "rm_20m_rss": rm_20m.get("peak_rss_mb"),
+    }
+
+
 def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path) -> None:
     env = _load_json(results_dir / "environment.json") or {}
     c_data = _load_json(results_dir / "01_conformance.json")
@@ -463,12 +560,14 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
     m_data = _load_json(results_dir / "03_microbenchmarks.json")
     k_data = _load_json(results_dir / "04_aot_kernels.json")
     x_data = _load_json(results_dir / "05_xl_workloads.json")
+    f_data = _load_json(results_dir / "06_footprint.json")
 
     c_sum = generate_conformance_report(c_data, reports_dir / "01_conformance.md") if c_data else {}
     a_sum = generate_api_report(a_data, reports_dir / "02_api_parity.md") if a_data else {}
     m_sum = generate_microbench_report(m_data, reports_dir / "03_microbenchmarks.md") if m_data else {}
     k_sum = generate_aot_report(k_data, reports_dir / "04_aot_and_kernels.md") if k_data else {}
     x_sum = generate_xl_report(x_data, reports_dir / "05_xl_and_gpu.md") if x_data else {}
+    f_sum = generate_footprint_report(f_data, reports_dir / "06_footprint.md") if f_data else {}
 
     hw = env.get("hardware", {})
     cpu_name = (hw.get("cpu") or {}).get("Name", "x86_64 CPU")
@@ -523,10 +622,20 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
     ]
 
     if c_sum:
+        c_core = c_sum.get("_core_only", {})
+        nk_cc = c_core.get("numkit", {})
+        rm_cc = c_core.get("runmat-cpu", {})
+        if nk_cc and rm_cc:
+            readme_lines.append(
+                f"| **1a. Core MATLAB Conformance ({nk_cc.get('total', 0)} cases, 0 toolboxes)** | "
+                f"**{nk_cc.get('pass', 0)}/{nk_cc.get('total', 0)} ({nk_cc.get('pct', 0)}%)** | "
+                f"{rm_cc.get('pass', 0)}/{rm_cc.get('total', 0)} ({rm_cc.get('pct', 0)}%) | "
+                f"[01_conformance.md](reports/01_conformance.md) |"
+            )
         nk_c = c_sum.get("numkit", {})
         rm_c = c_sum.get("runmat-cpu", {})
         readme_lines.append(
-            f"| **1. Language, VM, OOP & Workflows (168 cases)** | "
+            f"| **1b. Full Conformance incl. 9-Toolbox Workflows ({nk_c.get('total', 0)} cases)** | "
             f"**{nk_c.get('pass', 0)}/{nk_c.get('total', 0)} ({nk_c.get('pct', 0)}%)** | "
             f"{rm_c.get('pass', 0)}/{rm_c.get('total', 0)} ({rm_c.get('pct', 0)}%) | "
             f"[01_conformance.md](reports/01_conformance.md) |"
@@ -590,8 +699,31 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
             f"[05_xl_and_gpu.md](reports/05_xl_and_gpu.md) |"
         )
 
+    if f_sum:
+        dist = f_sum.get("distribution", {})
+        rm_sz = dist.get("runmat_install_mb") or dist.get("runmat_bin_mb") or "?"
+        readme_lines.append(
+            f"| **6. Startup Latency, Peak RSS & Distribution** | "
+            f"**{dist.get('numkit_bin_mb', '?')} MB** bin; CLI {_fmt_ms(f_sum.get('nk_cli_ms'))} / {f_sum.get('nk_cli_rss', '?')} MB RSS (AOT: {dist.get('numkit_aot_sample_kb', '?')} KB, {_fmt_ms(f_sum.get('nka_cli_ms'))}) | "
+            f"**{rm_sz} MB** dir; CLI {_fmt_ms(f_sum.get('rm_cli_ms'))} / {f_sum.get('rm_cli_rss', '?')} MB RSS | "
+            f"[06_footprint.md](reports/06_footprint.md) |"
+        )
+
+    c_tot = c_sum.get("numkit", {}).get("total", 0)
+    c_core_sum = c_sum.get("_core_only", {})
+    nk_core_c_pct = c_core_sum.get("numkit", {}).get("pct", 0)
+    rm_core_c_pct = c_core_sum.get("runmat-cpu", {}).get("pct", 0)
+    nk_core_c_tot = c_core_sum.get("numkit", {}).get("total", 0)
     nk_c_pct = c_sum.get("numkit", {}).get("pct", 0)
     rm_c_pct = c_sum.get("runmat-cpu", {}).get("pct", 0)
+    nk_core_api = (a_data or {}).get("engines", {}).get("numkit", {}).get("by_domain", {}).get("core", {})
+    rm_core_api = (a_data or {}).get("engines", {}).get("runmat-cpu", {}).get("by_domain", {}).get("core", {})
+    nk_core_api_tot = nk_core_api.get("counts", {}).get("total", 0)
+    nk_core_api_fns = nk_core_api.get("total_fns", 0)
+    nk_core_full_fns = nk_core_api.get("full_fns", 0)
+    rm_core_full_fns = rm_core_api.get("full_fns", 0)
+    nk_core_fn_pct = 100.0 * nk_core_full_fns / max(1, nk_core_api_fns)
+    rm_core_fn_pct = 100.0 * rm_core_full_fns / max(1, nk_core_api_fns)
     nk_a = a_sum.get("numkit", {})
     rm_a = a_sum.get("runmat-cpu", {})
     gm_k = k_sum.get("geomean_nk_vs_rm", 0)
@@ -633,17 +765,40 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
     else:
         ml_xl_note = f"NumKit wins every XL point against both RunMat and MATLAB R2025b (`0/{xl_tot}` MATLAB wins)."
 
-    rm_ver_short = rm_meta.get('version', 'runmat 0.7.4').splitlines()[0]
+    rm_ver_short = rm_meta.get('version', 'runmat 0.7.5').splitlines()[0]
     nk_bin = nk_meta.get('binary', 'numkit')
     rm_bin = rm_meta.get('binary', 'runmat')
+    rm_dir_mb = (f_sum or {}).get("distribution", {}).get("runmat_install_mb", "1198")
+    mlp_note = ""
+    if x_eng.get("runmat-gpu", {}).get("rows", {}).get("mlp_forward_f32/B2048_D512"):
+        mlp_note = (
+            f" On pure-`single` (`f32`) 8-layer MLP inference (`mlp_forward_f32/B2048_D512`, proving `wgpu` GPU activation), "
+            f"`runmat-gpu` drops from `{_xms('runmat-cpu', 'mlp_forward_f32/B2048_D512')}` CPU to `{_xms('runmat-gpu', 'mlp_forward_f32/B2048_D512')}`, "
+            f"while NumKit CPU finishes in `{_xms('numkit', 'mlp_forward_f32/B2048_D512')}`."
+        )
+    fp_note = ""
+    if f_sum:
+        fp_note = (
+            f" Standalone `{nk_bin}` is `{nk_meta.get('size_mb', '?')} MB` (`{kb_range}` for `numkit build` binaries), "
+            f"cold-starting in `{_fmt_ms(f_sum.get('nk_cli_ms'))}` at `{f_sum.get('nk_cli_rss', '?')} MB` Peak RSS "
+            f"(`{f_sum.get('nk_20m_rss', '?')} MB` on 20M `f32` array math), compared to `{rm_bin}` at `{rm_meta.get('size_mb', '?')} MB` "
+            f"(`{rm_dir_mb} MB` full runtime+AOT pack), `{_fmt_ms(f_sum.get('rm_cli_ms'))}` CLI / `{f_sum.get('rm_cli_rss', '?')} MB` RSS "
+            f"(`{f_sum.get('rm_20m_rss', '?')} MB` on 20M `f32`)."
+        )
+    else:
+        fp_note = (
+            f" Standalone `{nk_bin}` is `{nk_meta.get('size_mb', '?')} MB` (`{kb_range}` for `numkit build` executables), "
+            f"compared to `{rm_bin}` at `{rm_meta.get('size_mb', '?')} MB`."
+        )
+
     readme_lines.extend([
         "",
         "## Key Measured Findings",
         "",
         f"1. **Type-Unboxing JIT/AOT vs Dispatch-Site Cranelift (`{gm_k}x` geomean on algorithmic kernels):** NumKit's Stage-6 Tiered JIT (`{vm_range}`) and `numkit build` C++17 transpiler (`{len(nk_aot_t)}/{len(k_res)}` kernels, `{kb_range}` standalone binaries, `{aot_range}` pure compute) unbox scalars and arrays into native loops. RunMat's Cranelift backend routes semantic sites back through runtime callbacks (`{rm_range}` on completed kernels, timing out on {rm_fail_k} of {len(k_res)} kernels); `runmat compile` also failed on stock Windows due to an external `hdf5.lib` linker dependency (verified on both `0.7.4` and `0.7.5`).",
-        f"2. **MATLAB Language & Core API Parity (`{nk_c_pct}%` vs `{rm_c_pct}%` conformance, `{nk_a.get('pct', 0)}%` vs `{rm_a.get('pct', 0)}%` full 10-domain API):** On 168 end-to-end tests and 4,486 isolated 5-axis Core MATLAB probes (756 functions), NumKit achieves `99.7%` full-function parity (`754/756`) vs `43.0%` (`325/756`) in `{rm_ver_short}`; across all 10 domains (`10,404` probes), NumKit matches MATLAB R2025b on `{nk_a.get('full_fns', 0):,}/{nk_a.get('total_fns', 0):,}` functions vs `{rm_a.get('full_fns', 0):,}/{rm_a.get('total_fns', 0):,}`.",
-        f"3. **CPU/GPU Array Pipelines & Dense/Sparse Linalg (`{nk_beats_rm}/{xl_tot}` over RunMat, `{xl_wins.get('numkit', 0)}/{xl_tot}` overall XL wins):** On ordinary MATLAB array code (no explicit `gpuArray`), NumKit's AVX2 SIMD + supernodal kernels beat both `runmat-cpu` and `runmat-gpu` (`wgpu`) on all `{nk_beats_rm}/{xl_tot}` XL workload points and win `{xl_wins.get('numkit', 0)}/{xl_tot}` overall against MATLAB R2025b (`{xl_wins.get('matlab', 0)}` MATLAB wins) — including `20M`-element fused math (`{_xms('numkit', 'ewise_fusion_f32/M20')}`/`{_xms('numkit', 'ewise_fusion_f64/M20')}` vs RunMat `{_xrm('ewise_fusion_f32/M20')}` and `{_xrm('ewise_fusion_f64/M20')}` vs MATLAB `{_xms('matlab', 'ewise_fusion_f32/M20')}`/`{_xms('matlab', 'ewise_fusion_f64/M20')}`), 4K image batch normalization (`{_xms('numkit', 'image_4k_pipeline/B4')}`–`{_xms('numkit', 'image_4k_pipeline/B8')}` vs MATLAB `{_xms('matlab', 'image_4k_pipeline/B4')}`–`{_xms('matlab', 'image_4k_pipeline/B8')}`), Monte Carlo GBM (`{_xms('numkit', 'monte_carlo_gbm/M1M_T64')}` vs MATLAB `{_xms('matlab', 'monte_carlo_gbm/M1M_T64')}`), `1024x1024` dense solve `A\\b` (`{_xms('numkit', 'linalg_backslash/N1024')}` vs MATLAB `{_xms('matlab', 'linalg_backslash/N1024')}`), `2048x2048` 2D FFT (`{_xms('numkit', 'fft_2d_xl/N2048')}` vs RunMat `{_xms('runmat-cpu', 'fft_2d_xl/N2048')}` and MATLAB `{_xms('matlab', 'fft_2d_xl/N2048')}`), `512x512` `svd` (`{_xms('numkit', 'linalg_svd/N512')}` vs RunMat `{_xms('runmat-cpu', 'linalg_svd/N512')}` and MATLAB `{_xms('matlab', 'linalg_svd/N512')}`), and `90,000x90,000` sparse Poisson solve (`{_xms('numkit', 'sparse_poisson_solve/G300')}` vs MATLAB CHOLMOD `{_xms('matlab', 'sparse_poisson_solve/G300')}` and RunMat `{_xms('runmat-cpu', 'sparse_poisson_solve/G300')}`). {ml_xl_note}",
-        f"4. **Distribution Footprint:** Standalone `{nk_bin}` is `{nk_meta.get('size_mb', '?')} MB` (`{kb_range}` for `numkit build` executables), compared to `{rm_bin}` at `{rm_meta.get('size_mb', '?')} MB` (plus DLLs and a `270 MB` AOT runtime pack).",
+        f"2. **Core MATLAB Conformance & API Parity (`{nk_core_c_pct}%` vs `{rm_core_c_pct}%` Core E2E, `{nk_core_fn_pct:.1f}%` vs `{rm_core_fn_pct:.1f}%` Core API):** On `{nk_core_c_tot}` toolbox-free Core MATLAB tests (`01`–`08` + `10_core_workflows`) and `{nk_core_api_tot:,}` isolated Core API probes (`{nk_core_api_fns}` functions), NumKit passes `{nk_core_c_pct}%` E2E and `{nk_core_full_fns}/{nk_core_api_fns}` full Core functions vs `{rm_core_c_pct}%` E2E and `{rm_core_full_fns}/{nk_core_api_fns}` in `{rm_ver_short}`. Including all 9 domain toolboxes (`{c_tot}` E2E cases, `{nk_a.get('total', 0):,}` probes), NumKit achieves `{nk_c_pct}%` E2E and `{nk_a.get('full_fns', 0):,}/{nk_a.get('total_fns', 0):,}` full functions vs `{rm_c_pct}%` and `{rm_a.get('full_fns', 0):,}/{rm_a.get('total_fns', 0):,}`.",
+        f"3. **CPU/GPU Array Pipelines & Dense/Sparse Linalg (`{nk_beats_rm}/{xl_tot}` over RunMat, `{xl_wins.get('numkit', 0)}/{xl_tot}` overall XL wins):** On ordinary MATLAB array code (no explicit `gpuArray`), NumKit's AVX2 SIMD + supernodal kernels beat both `runmat-cpu` and `runmat-gpu` (`wgpu`) on all `{nk_beats_rm}/{xl_tot}` XL workload points and win `{xl_wins.get('numkit', 0)}/{xl_tot}` overall against MATLAB R2025b (`{xl_wins.get('matlab', 0)}` MATLAB wins) — including `20M`-element fused math (`{_xms('numkit', 'ewise_fusion_f32/M20')}`/`{_xms('numkit', 'ewise_fusion_f64/M20')}` vs RunMat `{_xrm('ewise_fusion_f32/M20')}` and `{_xrm('ewise_fusion_f64/M20')}` vs MATLAB `{_xms('matlab', 'ewise_fusion_f32/M20')}`/`{_xms('matlab', 'ewise_fusion_f64/M20')}`), 4K image batch normalization (`{_xms('numkit', 'image_4k_pipeline/B4')}`–`{_xms('numkit', 'image_4k_pipeline/B8')}` vs MATLAB `{_xms('matlab', 'image_4k_pipeline/B4')}`–`{_xms('matlab', 'image_4k_pipeline/B8')}`), Monte Carlo GBM (`{_xms('numkit', 'monte_carlo_gbm/M1M_T64')}` vs MATLAB `{_xms('matlab', 'monte_carlo_gbm/M1M_T64')}`), `1024x1024` dense solve `A\\b` (`{_xms('numkit', 'linalg_backslash/N1024')}` vs MATLAB `{_xms('matlab', 'linalg_backslash/N1024')}`), `2048x2048` 2D FFT (`{_xms('numkit', 'fft_2d_xl/N2048')}` vs RunMat `{_xms('runmat-cpu', 'fft_2d_xl/N2048')}` and MATLAB `{_xms('matlab', 'fft_2d_xl/N2048')}`), `512x512` `svd` (`{_xms('numkit', 'linalg_svd/N512')}` vs RunMat `{_xms('runmat-cpu', 'linalg_svd/N512')}` and MATLAB `{_xms('matlab', 'linalg_svd/N512')}`), and `90,000x90,000` sparse Poisson solve (`{_xms('numkit', 'sparse_poisson_solve/G300')}` vs MATLAB CHOLMOD `{_xms('matlab', 'sparse_poisson_solve/G300')}` and RunMat `{_xms('runmat-cpu', 'sparse_poisson_solve/G300')}`).{mlp_note} {ml_xl_note}",
+        f"4. **Distribution, Startup Latency & Memory Footprint:**{fp_note}",
         "",
         "## Reproducing Full Benchmark Locally (Linux / macOS / Windows)",
         "",
@@ -665,7 +820,7 @@ def generate_all_reports(results_dir: Path, reports_dir: Path, root_readme: Path
         "python shootout.py all",
         "```",
         "",
-        "See `python shootout.py --help` and [METHODOLOGY.md](METHODOLOGY.md) for individual pillars (`conformance`, `api`, `microbench`, `aot`, `xl`, `repro`, `report`).",
+        "See `python shootout.py --help` and [METHODOLOGY.md](METHODOLOGY.md) for individual pillars (`conformance`, `api`, `microbench`, `aot`, `xl`, `footprint`, `repro`, `report`).",
     ])
 
     root_readme.write_text("\n".join(readme_lines) + "\n", encoding="utf-8")

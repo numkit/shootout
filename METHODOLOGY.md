@@ -9,12 +9,12 @@ This repository provides a clean-room (`0BSD`), reproducible test and benchmark 
 A key methodological principle of this suite is separating **Core MATLAB language/library behavior** from domain toolboxes:
 
 - **Core MATLAB (`conformance/` + `api/core`):**
-  - `conformance` covers 168 end-to-end language, syntax, indexing, type, OOP (`classdef`), linear algebra, loop kernel, file I/O, and workflow scenarios. Note: `09_workflows/` (18 cases) exercises cross-toolbox pipelines; suites `01`–`08` (150 cases) test Core MATLAB.
+  - `conformance` covers **174** end-to-end language, syntax, indexing, type, OOP (`classdef`), linear algebra, loop kernel, file I/O, and workflow scenarios: suites `01`–`08` + `10_core_workflows` (**156 cases**) strictly use Core MATLAB with zero domain toolboxes, while `09_workflows/` (**18 cases**) exercises cross-toolbox pipelines.
   - `api` domain `core` tests 4,486 isolated 5-axis probes across 756 Core MATLAB functions.
 - **9 Domain Toolboxes (`api/signal, stats, image, comm, control, wavelet, audio, optim, cas`):**
-  - 5,918 probes across 1,060 toolbox functions. RunMat does **not** claim full MATLAB toolbox coverage, so scoreboard tables report **Core MATLAB** (`4,486` probes) separately from the **10-domain total** (`10,404` probes).
+  - 5,918 probes across 1,060 toolbox functions. RunMat does **not** claim full MATLAB toolbox coverage, so scoreboard tables report **Core MATLAB** (`156` conformance cases, `4,486` API probes) separately from the **10-domain / toolbox-inclusive totals** (`174` conformance cases, `10,404` API probes).
 
-The standalone `repros/` directory strictly restricts itself to **Core MATLAB R2025b** (syntax, `classdef`, scalar/stencil loops, dense linalg/FFT, elementwise fusion, and `runmat compile`) — zero toolbox functions are used in `repros/`.
+The standalone `repros/` directory (15 scripts) strictly restricts itself to **Core MATLAB R2025b** (syntax, parser/compiler diagnostics, VM scoping/`onCleanup`, `classdef`, scalar/stencil loops, dense linalg/FFT, pure-`single` GPU/CPU fusion, and `runmat compile`) — zero toolbox functions are used in `repros/`.
 
 ---
 
@@ -72,13 +72,15 @@ wgpu_power_preference = "high-performance"
 
 ---
 
-## 4. Benchmark Timing & Timeouts
+## 4. Benchmark Timing, Memory Footprint & Timeouts
 
-- **Warm-up:** Every microbenchmark, XL workload, and AOT kernel performs an untimed warm-up invocation before collecting `tic`/`toc` timing samples (3–5 trials, reporting median and min).
+- **Warm-up:** Every microbenchmark, XL workload (25 measurement points across `xl01`–`xl09`, including zero-`double` pure-`f32` `xl08_stencil2d_f32` and `xl09_mlp_forward_f32`), and AOT kernel performs an untimed warm-up invocation before collecting `tic`/`toc` timing samples (3–5 trials, reporting median and min).
 - **AOT pure-compute isolation:** `aot_runner.py` compiles both a `1x` executable and a `Nx` looped wrapper to subtract OS `CreateProcess`/`exec` spawn overhead from native binary runtime.
+- **Pillar 6 Startup & Peak Memory (RSS) Footprint:** `footprint_runner.py` executes 4 standardized scripts (`cli_startup`, `jit_loop_rss`, `tensor_f32_20m`, `linalg_lu_1024`) as fresh OS child processes, recording cold first-run wall latency, warm process-invocation median latency, and OS-level Peak Working Set / RSS across the entire child process tree (capturing worker subprocesses such as `MATLAB.exe` under `matlab -batch`).
 - **Timeouts:**
   - Microbenchmark scripts: `120s` per suite/tier (`core_perf` / `toolbox_perf`).
   - AOT kernels (`runmat-cpu` / `runmat compile`): `90s` per kernel.
   - XL workloads: `90s` per sub-tier, `120s` per file.
-  - Standalone `repros/run_repros.py`: `45s` per script (`--timeout N` configurable).
+  - Footprint runs: `60s` per invocation.
+  - Standalone `repros/run_repros.py`: `60s` per script (`--timeout N` configurable).
 - **Openness to fixes & PRs:** PRs tuning RunMat CLI flags/`runmat.toml` options or contributing new neutral workloads are welcome.

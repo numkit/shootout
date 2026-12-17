@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "total_cases": 168,
+  "total_cases": 174,
   "suites": [
     "01_syntax",
     "02_types",
@@ -10,14 +10,15 @@
     "06_linalg_num",
     "07_kernels",
     "08_io_text_data",
-    "09_workflows"
+    "09_workflows",
+    "10_core_workflows"
   ],
   "engines": {
     "numkit": {
-      "wall_seconds": 13.92,
+      "wall_seconds": 15.95,
       "totals": {
-        "total": 168,
-        "pass": 168,
+        "total": 174,
+        "pass": 174,
         "mismatch": 0,
         "syntax_or_compile_error": 0,
         "runtime_error": 0,
@@ -95,6 +96,14 @@
           "syntax_or_compile_error": 0,
           "runtime_error": 0,
           "timeout_or_crash": 0
+        },
+        "10_core_workflows": {
+          "total": 6,
+          "pass": 6,
+          "mismatch": 0,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 0,
+          "timeout_or_crash": 0
         }
       },
       "cases": [
@@ -104,7 +113,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 330.05,
+          "wall_ms": 378.7,
           "detail": ""
         },
         {
@@ -113,7 +122,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 338.54,
+          "wall_ms": 378.05,
           "detail": ""
         },
         {
@@ -122,7 +131,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 338.94,
+          "wall_ms": 376.43,
           "detail": ""
         },
         {
@@ -131,7 +140,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 333.25,
+          "wall_ms": 377.93,
           "detail": ""
         },
         {
@@ -140,7 +149,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 312.99,
+          "wall_ms": 300.77,
           "detail": ""
         },
         {
@@ -149,7 +158,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 307.96,
+          "wall_ms": 298.87,
           "detail": ""
         },
         {
@@ -158,7 +167,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 308.24,
+          "wall_ms": 299.1,
           "detail": ""
         },
         {
@@ -167,7 +176,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 315.1,
+          "wall_ms": 300.55,
           "detail": ""
         },
         {
@@ -176,7 +185,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 170.06,
+          "wall_ms": 229.25,
           "detail": ""
         },
         {
@@ -185,7 +194,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 181.02,
+          "wall_ms": 227.52,
           "detail": ""
         },
         {
@@ -194,7 +203,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 185.87,
+          "wall_ms": 228.76,
           "detail": ""
         },
         {
@@ -203,8 +212,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 20.32,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_qu4w1s9r/arguments_after_executable_stmt.m: An arguments block must precede all executable statements in a function (at line 9 col 5)"
+          "wall_ms": 18.75,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_8_n6iqem/arguments_after_executable_stmt.m: An arguments block must precede all executable statements in a function (at line 9 col 5)"
         },
         {
           "case_id": "01_syntax/negative/brace_on_lhs_multi_assign",
@@ -212,8 +221,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 21.82,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_13rw0f20/brace_on_lhs_multi_assign.m: Unexpected token ';' at line 5 col 10"
+          "wall_ms": 17.96,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_2lbbqw48/brace_on_lhs_multi_assign.m: Unexpected token ';' at line 5 col 10"
         },
         {
           "case_id": "01_syntax/negative/case_after_otherwise_in_switch",
@@ -221,8 +230,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 23.43,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_cp1xwiez/case_after_otherwise_in_switch.m: Unexpected token 'case' at line 11 col 5"
+          "wall_ms": 19.56,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_gyi4vrw4/case_after_otherwise_in_switch.m: Unexpected token 'case' at line 11 col 5"
         },
         {
           "case_id": "01_syntax/negative/chained_assignment",
@@ -230,8 +239,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 23.11,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_4_ej09rl/chained_assignment.m: Unexpected token '=' at line 5 col 7"
+          "wall_ms": 18.49,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_b_teetlm/chained_assignment.m: Unexpected token '=' at line 5 col 7"
         },
         {
           "case_id": "01_syntax/negative/classdef_after_stmt",
@@ -239,8 +248,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 16.26,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_yo1jge6y/classdef_after_stmt.m: Illegal use of reserved keyword \"classdef\" at line 6 col 1"
+          "wall_ms": 16.93,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_w_muxtsd/classdef_after_stmt.m: Illegal use of reserved keyword \"classdef\" at line 6 col 1"
         },
         {
           "case_id": "01_syntax/negative/extra_stray_end",
@@ -248,8 +257,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 22.71,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_b9hj5bwm/extra_stray_end.m: line 6, column 1: 'end' used outside of indexing context | in <script> (C:/Users/User/AppData/Local/Temp/nk_so_c_b9hj5bwm/extra_stray_end.m:6)"
+          "wall_ms": 16.76,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_01uzcx60/extra_stray_end.m: line 6, column 1: 'end' used outside of indexing context | in <script> (C:/Users/User/AppData/Local/Temp/nk_so_c_01uzcx60/extra_stray_end.m:6)"
         },
         {
           "case_id": "01_syntax/negative/increment_operator_unsupported",
@@ -257,8 +266,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 20.69,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_4s37yiyy/increment_operator_unsupported.m: Unexpected token ';' at line 6 col 4"
+          "wall_ms": 16.66,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_r5rhneww/increment_operator_unsupported.m: Unexpected token ';' at line 6 col 4"
         },
         {
           "case_id": "01_syntax/negative/invalid_lhs_expr_assign",
@@ -266,8 +275,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 20.7,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_u_b_77dr/invalid_lhs_expr_assign.m: Compiler: unsupported assignment target"
+          "wall_ms": 16.51,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_se_kdkng/invalid_lhs_expr_assign.m: Compiler: unsupported assignment target"
         },
         {
           "case_id": "01_syntax/negative/malformed_hex_literal",
@@ -275,7 +284,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 179.35,
+          "wall_ms": 174.99,
           "detail": "x = | 1"
         },
         {
@@ -284,8 +293,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 19.58,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_xc_2es3i/unclosed_block_comment.m: Unterminated block comment at line 9 col 1"
+          "wall_ms": 17.91,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_ximag5iw/unclosed_block_comment.m: Unterminated block comment at line 9 col 1"
         },
         {
           "case_id": "01_syntax/negative/unclosed_double_quote_string",
@@ -293,8 +302,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 13.01,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_7agcigiu/unclosed_double_quote_string.m: Unterminated string literal at line 5 col 5"
+          "wall_ms": 16.59,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_5hzwnec8/unclosed_double_quote_string.m: Unterminated string literal at line 5 col 5"
         },
         {
           "case_id": "01_syntax/negative/unclosed_if_block",
@@ -302,8 +311,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 13.1,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_1fh58skz/unclosed_if_block.m: Parse error at line 8 col 1: expected end, got ''"
+          "wall_ms": 16.09,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_gmb7scrh/unclosed_if_block.m: Parse error at line 8 col 1: expected end, got ''"
         },
         {
           "case_id": "01_syntax/negative/unmatched_brackets",
@@ -311,8 +320,8 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 23.27,
-          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_se3yhxae/unmatched_brackets.m: Mismatched bracket: expected ']' but found ')' at line 5 col 16"
+          "wall_ms": 18.5,
+          "detail": "C:/Users/User/AppData/Local/Temp/nk_so_c_mc5c_ww1/unmatched_brackets.m: Mismatched bracket: expected ']' but found ')' at line 5 col 16"
         },
         {
           "case_id": "01_syntax/numeric_literal_forms_and_leading_dot",
@@ -320,7 +329,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 205.24,
+          "wall_ms": 241.3,
           "detail": ""
         },
         {
@@ -329,7 +338,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 204.44,
+          "wall_ms": 244.68,
           "detail": ""
         },
         {
@@ -338,7 +347,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 195.59,
+          "wall_ms": 234.88,
           "detail": ""
         },
         {
@@ -347,7 +356,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 201.11,
+          "wall_ms": 231.01,
           "detail": ""
         },
         {
@@ -356,7 +365,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 206.55,
+          "wall_ms": 264.74,
           "detail": ""
         },
         {
@@ -365,7 +374,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 210.73,
+          "wall_ms": 267.61,
           "detail": ""
         },
         {
@@ -374,7 +383,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 203.7,
+          "wall_ms": 251.66,
           "detail": ""
         },
         {
@@ -383,7 +392,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 182.1,
+          "wall_ms": 237.48,
           "detail": ""
         },
         {
@@ -392,7 +401,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 210.74,
+          "wall_ms": 260.07,
           "detail": ""
         },
         {
@@ -401,7 +410,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 212.08,
+          "wall_ms": 257.72,
           "detail": ""
         },
         {
@@ -410,7 +419,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 201.85,
+          "wall_ms": 253.2,
           "detail": ""
         },
         {
@@ -419,7 +428,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 203.83,
+          "wall_ms": 238.34,
           "detail": ""
         },
         {
@@ -428,7 +437,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 245.51,
+          "wall_ms": 251.02,
           "detail": ""
         },
         {
@@ -437,7 +446,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 245.01,
+          "wall_ms": 253.67,
           "detail": ""
         },
         {
@@ -446,7 +455,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 247.73,
+          "wall_ms": 255.34,
           "detail": ""
         },
         {
@@ -455,7 +464,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 211.26,
+          "wall_ms": 230.07,
           "detail": ""
         },
         {
@@ -464,7 +473,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 262.76,
+          "wall_ms": 308.14,
           "detail": ""
         },
         {
@@ -473,7 +482,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 260.43,
+          "wall_ms": 306.65,
           "detail": ""
         },
         {
@@ -482,7 +491,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 258.5,
+          "wall_ms": 305.46,
           "detail": ""
         },
         {
@@ -491,7 +500,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 233.48,
+          "wall_ms": 299.26,
           "detail": ""
         },
         {
@@ -500,7 +509,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 256.65,
+          "wall_ms": 295.01,
           "detail": ""
         },
         {
@@ -509,7 +518,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 252.6,
+          "wall_ms": 292.14,
           "detail": ""
         },
         {
@@ -518,7 +527,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 250.54,
+          "wall_ms": 289.22,
           "detail": ""
         },
         {
@@ -527,7 +536,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 219.69,
+          "wall_ms": 290.66,
           "detail": ""
         },
         {
@@ -536,7 +545,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 254.08,
+          "wall_ms": 318.36,
           "detail": ""
         },
         {
@@ -545,7 +554,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 247.28,
+          "wall_ms": 320.81,
           "detail": ""
         },
         {
@@ -554,7 +563,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 249.67,
+          "wall_ms": 317.17,
           "detail": ""
         },
         {
@@ -563,7 +572,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 245.38,
+          "wall_ms": 316.02,
           "detail": ""
         },
         {
@@ -572,7 +581,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 232.2,
+          "wall_ms": 307.73,
           "detail": ""
         },
         {
@@ -581,7 +590,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 226.95,
+          "wall_ms": 305.92,
           "detail": ""
         },
         {
@@ -590,7 +599,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 236.52,
+          "wall_ms": 305.76,
           "detail": ""
         },
         {
@@ -599,7 +608,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 229.79,
+          "wall_ms": 305.2,
           "detail": ""
         },
         {
@@ -608,7 +617,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 274.21,
+          "wall_ms": 301.74,
           "detail": ""
         },
         {
@@ -617,7 +626,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 273.89,
+          "wall_ms": 298.66,
           "detail": ""
         },
         {
@@ -626,7 +635,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 278.71,
+          "wall_ms": 299.48,
           "detail": ""
         },
         {
@@ -635,7 +644,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 276.08,
+          "wall_ms": 299.18,
           "detail": ""
         },
         {
@@ -644,7 +653,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1855.54,
+          "wall_ms": 295.96,
           "detail": ""
         },
         {
@@ -653,7 +662,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 281.9,
+          "wall_ms": 280.19,
           "detail": ""
         },
         {
@@ -662,7 +671,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 282.89,
+          "wall_ms": 281.47,
           "detail": ""
         },
         {
@@ -671,7 +680,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 278.39,
+          "wall_ms": 267.22,
           "detail": ""
         },
         {
@@ -680,7 +689,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 199.7,
+          "wall_ms": 277.27,
           "detail": ""
         },
         {
@@ -689,7 +698,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 200.78,
+          "wall_ms": 274.45,
           "detail": ""
         },
         {
@@ -698,7 +707,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 194.91,
+          "wall_ms": 279.52,
           "detail": ""
         },
         {
@@ -707,7 +716,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 195.95,
+          "wall_ms": 262.25,
           "detail": ""
         },
         {
@@ -716,7 +725,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 190.38,
+          "wall_ms": 295.86,
           "detail": ""
         },
         {
@@ -725,7 +734,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 205.02,
+          "wall_ms": 311.25,
           "detail": ""
         },
         {
@@ -734,7 +743,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 214.07,
+          "wall_ms": 307.96,
           "detail": ""
         },
         {
@@ -743,7 +752,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 213.88,
+          "wall_ms": 305.02,
           "detail": ""
         },
         {
@@ -752,7 +761,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 214.87,
+          "wall_ms": 271.55,
           "detail": ""
         },
         {
@@ -761,7 +770,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1749.93,
+          "wall_ms": 293.29,
           "detail": ""
         },
         {
@@ -770,7 +779,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 180.37,
+          "wall_ms": 274.15,
           "detail": ""
         },
         {
@@ -779,7 +788,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 173.53,
+          "wall_ms": 273.19,
           "detail": ""
         },
         {
@@ -788,7 +797,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 168.37,
+          "wall_ms": 258.45,
           "detail": ""
         },
         {
@@ -797,7 +806,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 3345.93,
+          "wall_ms": 298.63,
           "detail": ""
         },
         {
@@ -806,7 +815,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 159.52,
+          "wall_ms": 264.92,
           "detail": ""
         },
         {
@@ -815,7 +824,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 156.84,
+          "wall_ms": 251.8,
           "detail": ""
         },
         {
@@ -824,7 +833,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 148.28,
+          "wall_ms": 301.67,
           "detail": ""
         },
         {
@@ -833,7 +842,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 170.53,
+          "wall_ms": 291.4,
           "detail": ""
         },
         {
@@ -842,7 +851,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 167.26,
+          "wall_ms": 291.37,
           "detail": ""
         },
         {
@@ -851,7 +860,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 169.49,
+          "wall_ms": 269.59,
           "detail": ""
         },
         {
@@ -860,7 +869,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 179.63,
+          "wall_ms": 293.95,
           "detail": ""
         },
         {
@@ -869,7 +878,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 180.8,
+          "wall_ms": 289.79,
           "detail": ""
         },
         {
@@ -878,7 +887,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 191.41,
+          "wall_ms": 291.28,
           "detail": ""
         },
         {
@@ -887,7 +896,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 193.34,
+          "wall_ms": 293.77,
           "detail": ""
         },
         {
@@ -896,7 +905,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 166.22,
+          "wall_ms": 281.0,
           "detail": ""
         },
         {
@@ -905,7 +914,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 164.98,
+          "wall_ms": 286.99,
           "detail": ""
         },
         {
@@ -914,7 +923,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 191.03,
+          "wall_ms": 271.08,
           "detail": ""
         },
         {
@@ -923,7 +932,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 177.15,
+          "wall_ms": 286.92,
           "detail": ""
         },
         {
@@ -932,7 +941,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 192.98,
+          "wall_ms": 301.99,
           "detail": ""
         },
         {
@@ -941,7 +950,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 182.47,
+          "wall_ms": 316.95,
           "detail": ""
         },
         {
@@ -950,7 +959,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 179.23,
+          "wall_ms": 302.71,
           "detail": ""
         },
         {
@@ -959,7 +968,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 183.41,
+          "wall_ms": 300.89,
           "detail": ""
         },
         {
@@ -968,7 +977,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 189.53,
+          "wall_ms": 213.79,
           "detail": ""
         },
         {
@@ -977,7 +986,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 188.07,
+          "wall_ms": 219.5,
           "detail": ""
         },
         {
@@ -986,7 +995,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 177.05,
+          "wall_ms": 221.52,
           "detail": ""
         },
         {
@@ -995,7 +1004,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 181.33,
+          "wall_ms": 224.16,
           "detail": ""
         },
         {
@@ -1004,7 +1013,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 172.97,
+          "wall_ms": 258.71,
           "detail": ""
         },
         {
@@ -1013,7 +1022,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 191.08,
+          "wall_ms": 246.87,
           "detail": ""
         },
         {
@@ -1022,7 +1031,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 163.57,
+          "wall_ms": 256.25,
           "detail": ""
         },
         {
@@ -1031,7 +1040,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 170.76,
+          "wall_ms": 241.77,
           "detail": ""
         },
         {
@@ -1040,7 +1049,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 187.86,
+          "wall_ms": 269.41,
           "detail": ""
         },
         {
@@ -1049,7 +1058,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 174.47,
+          "wall_ms": 276.31,
           "detail": ""
         },
         {
@@ -1058,7 +1067,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 170.17,
+          "wall_ms": 275.29,
           "detail": ""
         },
         {
@@ -1067,7 +1076,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 181.46,
+          "wall_ms": 256.04,
           "detail": ""
         },
         {
@@ -1076,7 +1085,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 181.54,
+          "wall_ms": 208.42,
           "detail": ""
         },
         {
@@ -1085,7 +1094,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 176.7,
+          "wall_ms": 240.13,
           "detail": ""
         },
         {
@@ -1094,7 +1103,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 170.33,
+          "wall_ms": 240.75,
           "detail": ""
         },
         {
@@ -1103,7 +1112,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 173.72,
+          "wall_ms": 239.38,
           "detail": ""
         },
         {
@@ -1112,7 +1121,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 171.27,
+          "wall_ms": 205.18,
           "detail": ""
         },
         {
@@ -1121,7 +1130,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 190.01,
+          "wall_ms": 244.57,
           "detail": ""
         },
         {
@@ -1130,7 +1139,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 185.91,
+          "wall_ms": 243.45,
           "detail": ""
         },
         {
@@ -1139,7 +1148,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 184.95,
+          "wall_ms": 240.97,
           "detail": ""
         },
         {
@@ -1148,7 +1157,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 178.97,
+          "wall_ms": 195.18,
           "detail": ""
         },
         {
@@ -1157,7 +1166,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 180.37,
+          "wall_ms": 273.45,
           "detail": ""
         },
         {
@@ -1166,7 +1175,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 173.28,
+          "wall_ms": 264.97,
           "detail": ""
         },
         {
@@ -1175,7 +1184,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 193.78,
+          "wall_ms": 268.38,
           "detail": ""
         },
         {
@@ -1184,7 +1193,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 225.95,
+          "wall_ms": 234.26,
           "detail": ""
         },
         {
@@ -1193,7 +1202,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 226.06,
+          "wall_ms": 258.25,
           "detail": ""
         },
         {
@@ -1202,7 +1211,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 199.63,
+          "wall_ms": 257.36,
           "detail": ""
         },
         {
@@ -1211,7 +1220,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 211.8,
+          "wall_ms": 254.91,
           "detail": ""
         },
         {
@@ -1220,7 +1229,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 232.79,
+          "wall_ms": 226.75,
           "detail": ""
         },
         {
@@ -1229,7 +1238,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 238.66,
+          "wall_ms": 257.34,
           "detail": ""
         },
         {
@@ -1238,7 +1247,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 231.76,
+          "wall_ms": 258.0,
           "detail": ""
         },
         {
@@ -1247,7 +1256,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 201.09,
+          "wall_ms": 255.61,
           "detail": ""
         },
         {
@@ -1256,7 +1265,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 236.96,
+          "wall_ms": 247.51,
           "detail": ""
         },
         {
@@ -1265,7 +1274,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 215.0,
+          "wall_ms": 274.98,
           "detail": ""
         },
         {
@@ -1274,7 +1283,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 220.54,
+          "wall_ms": 287.02,
           "detail": ""
         },
         {
@@ -1283,7 +1292,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 183.25,
+          "wall_ms": 274.36,
           "detail": ""
         },
         {
@@ -1292,7 +1301,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 215.17,
+          "wall_ms": 270.41,
           "detail": ""
         },
         {
@@ -1301,7 +1310,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 203.62,
+          "wall_ms": 245.7,
           "detail": ""
         },
         {
@@ -1310,7 +1319,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 209.71,
+          "wall_ms": 246.68,
           "detail": ""
         },
         {
@@ -1319,7 +1328,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 193.72,
+          "wall_ms": 236.54,
           "detail": ""
         },
         {
@@ -1328,7 +1337,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 253.12,
+          "wall_ms": 231.91,
           "detail": ""
         },
         {
@@ -1337,7 +1346,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 256.08,
+          "wall_ms": 334.83,
           "detail": ""
         },
         {
@@ -1346,7 +1355,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 256.83,
+          "wall_ms": 330.74,
           "detail": ""
         },
         {
@@ -1355,7 +1364,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 224.25,
+          "wall_ms": 332.66,
           "detail": ""
         },
         {
@@ -1364,7 +1373,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 269.46,
+          "wall_ms": 332.52,
           "detail": ""
         },
         {
@@ -1373,7 +1382,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 269.31,
+          "wall_ms": 307.86,
           "detail": ""
         },
         {
@@ -1382,7 +1391,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 280.56,
+          "wall_ms": 319.47,
           "detail": ""
         },
         {
@@ -1391,7 +1400,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 249.11,
+          "wall_ms": 310.26,
           "detail": ""
         },
         {
@@ -1400,7 +1409,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 232.06,
+          "wall_ms": 304.89,
           "detail": ""
         },
         {
@@ -1409,7 +1418,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 250.22,
+          "wall_ms": 289.58,
           "detail": ""
         },
         {
@@ -1418,7 +1427,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 242.81,
+          "wall_ms": 282.89,
           "detail": ""
         },
         {
@@ -1427,7 +1436,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 230.8,
+          "wall_ms": 282.18,
           "detail": ""
         },
         {
@@ -1436,7 +1445,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 219.35,
+          "wall_ms": 276.48,
           "detail": ""
         },
         {
@@ -1445,7 +1454,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 263.69,
+          "wall_ms": 293.75,
           "detail": ""
         },
         {
@@ -1454,7 +1463,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 261.15,
+          "wall_ms": 289.66,
           "detail": ""
         },
         {
@@ -1463,7 +1472,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 251.51,
+          "wall_ms": 291.4,
           "detail": ""
         },
         {
@@ -1472,7 +1481,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 198.01,
+          "wall_ms": 285.56,
           "detail": ""
         },
         {
@@ -1481,7 +1490,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 235.44,
+          "wall_ms": 318.34,
           "detail": ""
         },
         {
@@ -1490,7 +1499,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 242.73,
+          "wall_ms": 318.96,
           "detail": ""
         },
         {
@@ -1499,7 +1508,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 235.34,
+          "wall_ms": 319.26,
           "detail": ""
         },
         {
@@ -1508,7 +1517,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 204.58,
+          "wall_ms": 317.97,
           "detail": ""
         },
         {
@@ -1517,7 +1526,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 252.13,
+          "wall_ms": 312.13,
           "detail": ""
         },
         {
@@ -1526,7 +1535,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 259.93,
+          "wall_ms": 316.83,
           "detail": ""
         },
         {
@@ -1535,7 +1544,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 248.33,
+          "wall_ms": 312.69,
           "detail": ""
         },
         {
@@ -1544,7 +1553,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 214.43,
+          "wall_ms": 316.72,
           "detail": ""
         },
         {
@@ -1553,7 +1562,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 207.78,
+          "wall_ms": 342.9,
           "detail": ""
         },
         {
@@ -1562,7 +1571,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 231.48,
+          "wall_ms": 360.25,
           "detail": ""
         },
         {
@@ -1571,7 +1580,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 209.1,
+          "wall_ms": 339.08,
           "detail": ""
         },
         {
@@ -1580,7 +1589,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 3713.41,
+          "wall_ms": 5215.79,
           "detail": ""
         },
         {
@@ -1589,7 +1598,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 193.85,
+          "wall_ms": 210.07,
           "detail": ""
         },
         {
@@ -1598,7 +1607,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 201.33,
+          "wall_ms": 209.38,
           "detail": ""
         },
         {
@@ -1607,19 +1616,73 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 195.86,
+          "wall_ms": 196.92,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf01_ode45_bouncing_ball_events",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 217.88,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf02_sparse_heat_crank_nicolson",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 227.61,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf03_gauss_newton_exp_decay_fit",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 219.56,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf04_tabular_log_etl_analytics",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 191.14,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf05_pagerank_and_spectral_graph",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 194.02,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf06_oop_event_sim_raii_pipeline",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 190.86,
           "detail": ""
         }
       ]
     },
     "runmat-cpu": {
-      "wall_seconds": 42.84,
+      "wall_seconds": 40.44,
       "totals": {
-        "total": 168,
-        "pass": 88,
-        "mismatch": 18,
+        "total": 174,
+        "pass": 90,
+        "mismatch": 19,
         "syntax_or_compile_error": 6,
-        "runtime_error": 56,
+        "runtime_error": 59,
         "timeout_or_crash": 0
       },
       "by_suite": {
@@ -1694,6 +1757,14 @@
           "syntax_or_compile_error": 0,
           "runtime_error": 17,
           "timeout_or_crash": 0
+        },
+        "10_core_workflows": {
+          "total": 6,
+          "pass": 2,
+          "mismatch": 1,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 3,
+          "timeout_or_crash": 0
         }
       },
       "cases": [
@@ -1703,7 +1774,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 697.61,
+          "wall_ms": 694.11,
           "detail": ""
         },
         {
@@ -1712,7 +1783,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 579.96,
+          "wall_ms": 573.09,
           "detail": "exit=0"
         },
         {
@@ -1721,7 +1792,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 698.73,
+          "wall_ms": 702.26,
           "detail": ""
         },
         {
@@ -1730,7 +1801,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 682.57,
+          "wall_ms": 654.62,
           "detail": "6 | out_cmd_args = ans; | | ^^^^^^^^^^^^^^^^^^ | callstack: | command_vs_expr_syntax.m @ command_vs_expr_syntax.m:6:1"
         },
         {
@@ -1739,7 +1810,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 605.92,
+          "wall_ms": 543.78,
           "detail": "out_zero_imag_isreal[1]: expected True, got False; out_zero_imag_val: serialization error (malformed complex pair at 0: '__SO_VARS_OK__')"
         },
         {
@@ -1748,7 +1819,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "syntax_or_compile_error",
-          "wall_ms": 285.01,
+          "wall_ms": 212.14,
           "detail": "id: RunMat:SyntaxError | --> contextual_keywords_as_vars.m:9:1 | 9 | arguments = properties(end) - events; | | ^"
         },
         {
@@ -1757,7 +1828,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 586.49,
+          "wall_ms": 506.37,
           "detail": ""
         },
         {
@@ -1766,7 +1837,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 591.6,
+          "wall_ms": 523.3,
           "detail": ""
         },
         {
@@ -1775,7 +1846,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 620.77,
+          "wall_ms": 525.44,
           "detail": ""
         },
         {
@@ -1784,7 +1855,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 622.8,
+          "wall_ms": 528.42,
           "detail": ""
         },
         {
@@ -1793,7 +1864,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 687.43,
+          "wall_ms": 596.54,
           "detail": "out_matches_classic[1]: expected True, got False"
         },
         {
@@ -1802,7 +1873,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 270.36,
+          "wall_ms": 215.39,
           "detail": "id: RunMat:SyntaxError | --> arguments_after_executable_stmt.m:9:5 | 9 |     arguments | |     ^"
         },
         {
@@ -1811,7 +1882,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 271.1,
+          "wall_ms": 213.3,
           "detail": "id: RunMat:SyntaxError | --> brace_on_lhs_multi_assign.m:5:10 | 5 | [a, b] = ; | |          ^"
         },
         {
@@ -1820,7 +1891,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 239.65,
+          "wall_ms": 214.08,
           "detail": "id: RunMat:SyntaxError | --> case_after_otherwise_in_switch.m:11:5 | 11 |     case 2 | |     ^"
         },
         {
@@ -1829,7 +1900,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 291.08,
+          "wall_ms": 216.79,
           "detail": "id: RunMat:SyntaxError | --> chained_assignment.m:5:7 | 5 | a = b = 1; | |       ^"
         },
         {
@@ -1838,7 +1909,7 @@
           "expect": "parse-error",
           "status": "fail",
           "category": "syntax_or_compile_error",
-          "wall_ms": 565.57,
+          "wall_ms": 481.29,
           "detail": "expected parse-error, but engine exited 0"
         },
         {
@@ -1847,7 +1918,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 332.19,
+          "wall_ms": 266.37,
           "detail": "error: invalid MIR expression region: MIR end expression is not enclosed by a contextual index component | id: RunMat:CompileError"
         },
         {
@@ -1856,7 +1927,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 269.0,
+          "wall_ms": 213.61,
           "detail": "id: RunMat:SyntaxError | --> increment_operator_unsupported.m:6:4 | 6 | x++; | |    ^"
         },
         {
@@ -1865,7 +1936,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 280.72,
+          "wall_ms": 214.14,
           "detail": "id: RunMat:SyntaxError | --> invalid_lhs_expr_assign.m:5:9 | 5 | (a + b) = 5; | |         ^"
         },
         {
@@ -1874,7 +1945,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 288.85,
+          "wall_ms": 211.35,
           "detail": "id: RunMat:SyntaxError | --> malformed_hex_literal.m:5:5 | 5 | x = 0x1G; | |     ^"
         },
         {
@@ -1883,7 +1954,7 @@
           "expect": "parse-error",
           "status": "fail",
           "category": "syntax_or_compile_error",
-          "wall_ms": 550.24,
+          "wall_ms": 479.07,
           "detail": "expected parse-error, but engine exited 0"
         },
         {
@@ -1892,7 +1963,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 273.04,
+          "wall_ms": 213.98,
           "detail": "id: RunMat:SyntaxError | --> unclosed_double_quote_string.m:5:27 | 5 | s = \"unterminated string; | |                           ^"
         },
         {
@@ -1901,7 +1972,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 256.94,
+          "wall_ms": 214.36,
           "detail": "id: RunMat:SyntaxError | --> unclosed_if_block.m:8:1 | 8 | | | ^"
         },
         {
@@ -1910,7 +1981,7 @@
           "expect": "parse-error",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 270.03,
+          "wall_ms": 213.4,
           "detail": "id: RunMat:SyntaxError | --> unmatched_brackets.m:5:16 | 5 | A = [1, 2; 3, 4); | |                ^"
         },
         {
@@ -1919,7 +1990,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 620.23,
+          "wall_ms": 528.42,
           "detail": ""
         },
         {
@@ -1928,7 +1999,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 699.84,
+          "wall_ms": 614.55,
           "detail": "19 | out_colon_rel   = (1:4 == 2);             % [false, true, false, false] | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | operator_precedence_matrix.m @ operator_precedence_matrix.m:19:1"
         },
         {
@@ -1937,7 +2008,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 589.57,
+          "wall_ms": 494.25,
           "detail": ""
         },
         {
@@ -1946,7 +2017,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 609.86,
+          "wall_ms": 513.18,
           "detail": ""
         },
         {
@@ -1955,7 +2026,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "syntax_or_compile_error",
-          "wall_ms": 279.3,
+          "wall_ms": 211.81,
           "detail": "id: RunMat:SyntaxError | --> transpose_and_quote_chains.m:8:20 | 8 | out_real_dbl_t = R''; | |                    ^"
         },
         {
@@ -1964,7 +2035,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 727.62,
+          "wall_ms": 639.48,
           "detail": ""
         },
         {
@@ -1973,7 +2044,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 650.65,
+          "wall_ms": 534.97,
           "detail": ""
         },
         {
@@ -1982,7 +2053,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 636.64,
+          "wall_ms": 581.97,
           "detail": "out_isreal_cancelled[1]: expected True, got False; out_log_neg1: complex flag mismatch (expected True, got False); missing var 'out_pow_half'; missing var 'out_real_cancelled'"
         },
         {
@@ -1991,7 +2062,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 757.43,
+          "wall_ms": 644.5,
           "detail": "41 | out_counts     = countcats(c); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | datetime_duration_categorical_core.m @ datetime_duration_categorical_core.m:41:1"
         },
         {
@@ -2000,7 +2071,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 635.66,
+          "wall_ms": 554.12,
           "detail": ""
         },
         {
@@ -2009,7 +2080,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 666.72,
+          "wall_ms": 619.87,
           "detail": ""
         },
         {
@@ -2018,7 +2089,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 744.29,
+          "wall_ms": 692.31,
           "detail": ""
         },
         {
@@ -2027,7 +2098,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 612.85,
+          "wall_ms": 544.89,
           "detail": ""
         },
         {
@@ -2036,7 +2107,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 612.1,
+          "wall_ms": 563.88,
           "detail": "out_err_elem_and_nan[1]: expected True, got False; out_err_empty_sc_and[1]: expected True, got False; out_err_nonscalar_sc_and[1]: expected True, got False; out_err_nonscalar_sc_or[1]: expected True, got False"
         },
         {
@@ -2045,7 +2116,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 751.0,
+          "wall_ms": 597.88,
           "detail": "out_cplx_prod: complex flag mismatch (expected True, got False); missing var 'out_eps_single'"
         },
         {
@@ -2054,7 +2125,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 647.02,
+          "wall_ms": 564.39,
           "detail": "38 | out_spfun = spfun(@(x) x + 100, S); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | sparse_creation_and_ops.m @ sparse_creation_and_ops.m:38:1"
         },
         {
@@ -2063,7 +2134,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 613.4,
+          "wall_ms": 531.18,
           "detail": ""
         },
         {
@@ -2072,7 +2143,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 590.62,
+          "wall_ms": 511.68,
           "detail": ""
         },
         {
@@ -2081,7 +2152,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 653.84,
+          "wall_ms": 558.93,
           "detail": "7 | S = struct('a', {10, 20; 30, 40}, 'b', 99, 'tag', {{'x', 'y'}}); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | struct_arrays_and_operations.m @ struct_arrays_and_operations.m:7:1"
         },
         {
@@ -2090,7 +2161,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 642.08,
+          "wall_ms": 561.61,
           "detail": "24 | out_brace_all_num = T{:, {'Age', 'Score'}}; | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | table_core_operations.m @ table_core_operations.m:24:1"
         },
         {
@@ -2099,7 +2170,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 705.81,
+          "wall_ms": 610.2,
           "detail": "29 | lg(5) = true; | | ^^^^^^^^^^^^ | callstack: | auto_growth_and_fill_values.m @ auto_growth_and_fill_values.m:29:1"
         },
         {
@@ -2108,7 +2179,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 664.53,
+          "wall_ms": 574.48,
           "detail": ""
         },
         {
@@ -2117,7 +2188,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 690.89,
+          "wall_ms": 579.49,
           "detail": "39 | r_nan1 = 1:NaN; | | ^^^^^^^^^^^^^^ | callstack: | colon_operator_edge_cases.m @ colon_operator_edge_cases.m:39:1"
         },
         {
@@ -2126,7 +2197,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 723.39,
+          "wall_ms": 609.63,
           "detail": ""
         },
         {
@@ -2135,7 +2206,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 684.79,
+          "wall_ms": 545.39,
           "detail": ""
         },
         {
@@ -2144,7 +2215,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 370.02,
+          "wall_ms": 297.44,
           "detail": "error: bytecode operand-stack depth disagrees at control-flow join instruction 296: 1 versus 2 | id: RunMat:CompileError"
         },
         {
@@ -2153,7 +2224,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 640.64,
+          "wall_ms": 543.32,
           "detail": ""
         },
         {
@@ -2162,7 +2233,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 683.97,
+          "wall_ms": 613.33,
           "detail": ""
         },
         {
@@ -2171,7 +2242,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 726.78,
+          "wall_ms": 626.41,
           "detail": ""
         },
         {
@@ -2180,7 +2251,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 686.96,
+          "wall_ms": 581.6,
           "detail": ""
         },
         {
@@ -2189,7 +2260,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 608.33,
+          "wall_ms": 531.58,
           "detail": "38 | g([false, false, false, false, true]) = 99; | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | logical_indexing_growth_and_errors.m @ logical_indexing_growth_and_errors.m:38:1"
         },
         {
@@ -2198,7 +2269,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 878.74,
+          "wall_ms": 812.59,
           "detail": ""
         },
         {
@@ -2207,7 +2278,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1407.19,
+          "wall_ms": 1258.65,
           "detail": ""
         },
         {
@@ -2216,7 +2287,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 582.21,
+          "wall_ms": 494.17,
           "detail": ""
         },
         {
@@ -2225,7 +2296,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 664.82,
+          "wall_ms": 596.13,
           "detail": ""
         },
         {
@@ -2234,7 +2305,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 644.82,
+          "wall_ms": 579.45,
           "detail": ""
         },
         {
@@ -2243,7 +2314,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 694.52,
+          "wall_ms": 612.39,
           "detail": ""
         },
         {
@@ -2252,7 +2323,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 270.26,
+          "wall_ms": 212.97,
           "detail": "id: RunMat:FunctionArgumentDefaultUnsupported | --> arguments_block_positional_defaults.m:47:1 | 47 | function vec = dep_defaults(a, b, c) | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
         },
         {
@@ -2261,7 +2332,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 266.26,
+          "wall_ms": 210.89,
           "detail": "id: RunMat:FunctionArgumentValidationUnsupported | --> arguments_block_repeating_and_namevalue.m:63:1 | 63 | function [total, count, vec] = collect_repeating(x) | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
         },
         {
@@ -2270,7 +2341,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 659.52,
+          "wall_ms": 585.98,
           "detail": ""
         },
         {
@@ -2279,7 +2350,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 567.83,
+          "wall_ms": 547.73,
           "detail": ""
         },
         {
@@ -2288,7 +2359,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 844.34,
+          "wall_ms": 740.46,
           "detail": "out_err_if_nan[1]: expected True, got False; out_nested_loop_trace: size mismatch (expected [1, 3], got [1, 2])"
         },
         {
@@ -2297,7 +2368,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 686.36,
+          "wall_ms": 629.8,
           "detail": ""
         },
         {
@@ -2306,7 +2377,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 550.44,
+          "wall_ms": 529.59,
           "detail": ""
         },
         {
@@ -2315,7 +2386,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 596.31,
+          "wall_ms": 572.77,
           "detail": ""
         },
         {
@@ -2324,7 +2395,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1188.96,
+          "wall_ms": 1112.2,
           "detail": ""
         },
         {
@@ -2333,7 +2404,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 533.2,
+          "wall_ms": 500.74,
           "detail": "20 | out_str2func_anon  = fh_anon([1, 3, 5], [2, 4, 12]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | feval_str2func_func2str.m @ feval_str2func_func2str.m:20:1"
         },
         {
@@ -2342,7 +2413,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 567.07,
+          "wall_ms": 525.33,
           "detail": ""
         },
         {
@@ -2351,7 +2422,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 785.28,
+          "wall_ms": 745.23,
           "detail": ""
         },
         {
@@ -2360,7 +2431,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 646.62,
+          "wall_ms": 605.44,
           "detail": "out_dep_arr[1]: expected 0, got 77 (diff=7.700e+01, tol=1.0e-11); out_dep_arr[3]: expected 77, got 0 (diff=7.700e+01, tol=1.0e-11); out_repeated_lhs[1]: expected 25, got 5 (diff=2.000e+01, tol=1.0e-11)"
         },
         {
@@ -2369,7 +2440,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 627.68,
+          "wall_ms": 717.8,
           "detail": ""
         },
         {
@@ -2378,7 +2449,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 646.44,
+          "wall_ms": 611.77,
           "detail": "missing var 'out_caught_id'; missing var 'out_log'; missing var 'out_normal_val'"
         },
         {
@@ -2387,7 +2458,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 539.27,
+          "wall_ms": 529.72,
           "detail": "missing var 'out_global_sum'; missing var 'out_global_vec'; missing var 'out_persistent_seq'; missing var 'out_shadow_local'"
         },
         {
@@ -2396,7 +2467,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2220.77,
+          "wall_ms": 2092.63,
           "detail": ""
         },
         {
@@ -2405,7 +2476,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 652.68,
+          "wall_ms": 610.67,
           "detail": "|     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | shortcircuit_if_vs_expr.m @ shortcircuit_if_vs_expr.m:38:13 | must_not_execute @ shortcircuit_if_vs_expr.m:94:5"
         },
         {
@@ -2414,7 +2485,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 726.2,
+          "wall_ms": 659.55,
           "detail": ""
         },
         {
@@ -2423,7 +2494,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 288.38,
+          "wall_ms": 262.26,
           "detail": "id: RunMat:CompileError | --> varargin_varargout_forwarding.m:43:9 | 43 |         [varargout{1:nargout}] = inner_stats(varargin{:}); | |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
         },
         {
@@ -2432,7 +2503,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 567.58,
+          "wall_ms": 529.78,
           "detail": "1 | % @tags: classdef, abstract-class, abstract-properties, abstract-methods, sealed-methods | | ^ | callstack: | main.m @ main.m:1:1"
         },
         {
@@ -2441,8 +2512,8 @@
           "expect": "ok",
           "status": "fail",
           "category": "syntax_or_compile_error",
-          "wall_ms": 219.47,
-          "detail": "error: project composition failed: failed to parse graph-declared source \\\\?\\C:\\Users\\User\\AppData\\Local\\Temp\\nk_so_c_lj0sitmk\\RingBuf.m: Syntax error at position 420: expected identifier (found: 'end') (expected: identifier) | id: RunMat:ProjectComposition"
+          "wall_ms": 204.75,
+          "detail": "error: project composition failed: failed to parse graph-declared source \\\\?\\C:\\Users\\User\\AppData\\Local\\Temp\\nk_so_c_6vlkkqir\\RingBuf.m: Syntax error at position 420: expected identifier (found: 'end') (expected: identifier) | id: RunMat:ProjectComposition"
         },
         {
           "case_id": "05_oop_modules/enumeration_class_methods",
@@ -2450,8 +2521,8 @@
           "expect": "ok",
           "status": "fail",
           "category": "syntax_or_compile_error",
-          "wall_ms": 226.97,
-          "detail": "error: project composition failed: failed to parse graph-declared source \\\\?\\C:\\Users\\User\\AppData\\Local\\Temp\\nk_so_c_52x_p79h\\SeverityLevel.m: Syntax error at position 220: expected 'end' after enumeration (found: '(') | id: RunMat:ProjectComposition"
+          "wall_ms": 214.4,
+          "detail": "error: project composition failed: failed to parse graph-declared source \\\\?\\C:\\Users\\User\\AppData\\Local\\Temp\\nk_so_c_z_g8q6wl\\SeverityLevel.m: Syntax error at position 220: expected 'end' after enumeration (found: '(') | id: RunMat:ProjectComposition"
         },
         {
           "case_id": "05_oop_modules/events_listeners_and_notify",
@@ -2459,7 +2530,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 595.11,
+          "wall_ms": 561.88,
           "detail": ""
         },
         {
@@ -2468,7 +2539,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 660.51,
+          "wall_ms": 560.27,
           "detail": ""
         },
         {
@@ -2477,7 +2548,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 563.97,
+          "wall_ms": 560.56,
           "detail": "16 | out_vec_valid = isvalid([r1, r2]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:16:1"
         },
         {
@@ -2486,7 +2557,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 636.78,
+          "wall_ms": 610.08,
           "detail": ""
         },
         {
@@ -2495,7 +2566,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 576.06,
+          "wall_ms": 657.73,
           "detail": "27 |     isprop(c, 'Radius'), ... | |     ^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:27:5"
         },
         {
@@ -2504,7 +2575,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 759.91,
+          "wall_ms": 726.35,
           "detail": "out_value_objs[1]: expected True, got False; out_value_objs[4]: expected True, got False; out_value_objs[5]: expected True, got False"
         },
         {
@@ -2513,7 +2584,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 572.64,
+          "wall_ms": 557.8,
           "detail": "5 | p0 = LegacyPoly(); | | ^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:5:1"
         },
         {
@@ -2522,7 +2593,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 728.08,
+          "wall_ms": 712.52,
           "detail": ""
         },
         {
@@ -2531,7 +2602,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 564.45,
+          "wall_ms": 546.1,
           "detail": ""
         },
         {
@@ -2540,7 +2611,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 569.41,
+          "wall_ms": 577.47,
           "detail": "26 | grown(3) = SensorSample(30, 9.75, 'tail'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:26:1"
         },
         {
@@ -2549,7 +2620,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 742.49,
+          "wall_ms": 712.58,
           "detail": "24 | gx = ((3 - DualNum(xv, 1)) * (DualNum(yv, 0) ^ 2)) / (DualNum(xv, 1) + 2) + (2 ^ DualNum(xv, 1)); | |                                                                             ^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:24:77"
         },
         {
@@ -2558,7 +2629,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 587.39,
+          "wall_ms": 577.31,
           "detail": ""
         },
         {
@@ -2567,7 +2638,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 539.52,
+          "wall_ms": 522.05,
           "detail": ""
         },
         {
@@ -2576,7 +2647,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 569.17,
+          "wall_ms": 543.34,
           "detail": ""
         },
         {
@@ -2585,7 +2656,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 567.76,
+          "wall_ms": 545.67,
           "detail": "6 | out_const = [VaultItem.SCHEMA_VER, VaultItem.FEE_BP, v_def.SCHEMA_VER]; | |                                                      ^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:6:54"
         },
         {
@@ -2594,7 +2665,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 582.27,
+          "wall_ms": 577.53,
           "detail": "7 | I_inst = R.identity(); | | ^^^^^^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:7:1"
         },
         {
@@ -2603,7 +2674,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 636.97,
+          "wall_ms": 629.15,
           "detail": ""
         },
         {
@@ -2612,7 +2683,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 566.24,
+          "wall_ms": 527.26,
           "detail": "|                                                                    ^^^^^^^ | callstack: | main.m @ main.m:5:1 | SubVal.SubVal @ SubVal.m:7:13"
         },
         {
@@ -2621,7 +2692,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 960.28,
+          "wall_ms": 925.82,
           "detail": "45 | yt = bt' / Ts'; | | ^^^^^^^^^^^^^^ | callstack: | backslash_special_structures.m @ backslash_special_structures.m:45:1"
         },
         {
@@ -2630,7 +2701,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 595.53,
+          "wall_ms": 576.53,
           "detail": "out_chol_diag: complex flag mismatch (expected False, got True)"
         },
         {
@@ -2639,7 +2710,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1330.73,
+          "wall_ms": 1262.69,
           "detail": ""
         },
         {
@@ -2648,7 +2719,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 827.07,
+          "wall_ms": 764.86,
           "detail": ""
         },
         {
@@ -2657,7 +2728,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 632.07,
+          "wall_ms": 592.4,
           "detail": ""
         },
         {
@@ -2666,7 +2737,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 709.43,
+          "wall_ms": 665.46,
           "detail": ""
         },
         {
@@ -2675,7 +2746,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 657.73,
+          "wall_ms": 626.02,
           "detail": "19 | sigma = gsvd(A, B); | | ^^^^^^^^^^^^^^^^^^ | callstack: | gsvd_reconstruction_identities.m @ gsvd_reconstruction_identities.m:19:1"
         },
         {
@@ -2684,7 +2755,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 691.13,
+          "wall_ms": 671.14,
           "detail": ""
         },
         {
@@ -2693,7 +2764,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 740.33,
+          "wall_ms": 695.27,
           "detail": ""
         },
         {
@@ -2702,7 +2773,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 860.58,
+          "wall_ms": 810.15,
           "detail": "38 | Q = orth(M); | | ^^^^^^^^^^^ | callstack: | kron_null_orth_and_norms.m @ kron_null_orth_and_norms.m:38:1"
         },
         {
@@ -2711,7 +2782,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 645.92,
+          "wall_ms": 627.13,
           "detail": "14 | EA = expm(A); | | ^^^^^^^^^^^^ | callstack: | matrix_expm_logm_sqrtm.m @ matrix_expm_logm_sqrtm.m:14:1"
         },
         {
@@ -2720,7 +2791,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 1167.75,
+          "wall_ms": 991.71,
           "detail": "22 |     Y23_exact_g(k, :) = (expm(A * t_grid(k)) * y0_lin)'; | |                          ^^^^^^^^^^^^^^^^^^^ | callstack: | ode23_and_ode15s_stiff_decay.m @ ode23_and_ode15s_stiff_decay.m:22:26"
         },
         {
@@ -2729,7 +2800,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 712.47,
+          "wall_ms": 679.27,
           "detail": "11 | opts_nonterm = odeset('RelTol', 1e-9, 'AbsTol', 1e-12, 'Events', @zero_cross_nonterm); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | ode45_harmonic_and_events.m @ ode45_harmonic_and_events.m:11:1"
         },
         {
@@ -2738,7 +2809,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 615.7,
+          "wall_ms": 583.32,
           "detail": ""
         },
         {
@@ -2747,7 +2818,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 708.84,
+          "wall_ms": 665.48,
           "detail": ""
         },
         {
@@ -2756,7 +2827,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 1073.59,
+          "wall_ms": 1028.28,
           "detail": "80 |     norm(R_bad' * R_bad - IndefMat(1:flag_bad-1, 1:flag_bad-1), 'fro') < 1e-14 ... | |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | qr_pivoting_and_chol_two_output.m @ qr_pivoting_and_chol_two_output.m:80:10"
         },
         {
@@ -2765,7 +2836,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 561.8,
+          "wall_ms": 538.01,
           "detail": "out_inv_ok[4]: expected True, got False; out_xmin[1]: expected 1.249997498966665, got 1.250034668418233 (diff=3.717e-05, tol=1.0e-08)"
         },
         {
@@ -2774,7 +2845,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1020.94,
+          "wall_ms": 977.39,
           "detail": ""
         },
         {
@@ -2783,7 +2854,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 870.05,
+          "wall_ms": 829.16,
           "detail": "17 | beta_ab = beta(a, b); | | ^^^^^^^^^^^^^^^^^^^^ | callstack: | special_functions_identities.m @ special_functions_identities.m:17:1"
         },
         {
@@ -2792,7 +2863,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 671.32,
+          "wall_ms": 629.51,
           "detail": "11 | V = vander(x); | | ^^^^^^^^^^^^^ | callstack: | vandermonde_and_companion_roots.m @ vandermonde_and_companion_roots.m:11:1"
         },
         {
@@ -2801,7 +2872,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 693.31,
+          "wall_ms": 679.65,
           "detail": "out_inv_ok[3]: expected True, got False; out_inv_ok[6]: expected True, got False"
         },
         {
@@ -2810,7 +2881,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 988.21,
+          "wall_ms": 930.46,
           "detail": ""
         },
         {
@@ -2819,7 +2890,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1218.47,
+          "wall_ms": 1146.95,
           "detail": ""
         },
         {
@@ -2828,7 +2899,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 16383.84,
+          "wall_ms": 15841.12,
           "detail": ""
         },
         {
@@ -2837,7 +2908,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 825.41,
+          "wall_ms": 786.18,
           "detail": ""
         },
         {
@@ -2846,7 +2917,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 973.25,
+          "wall_ms": 894.13,
           "detail": ""
         },
         {
@@ -2855,7 +2926,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 7355.96,
+          "wall_ms": 6763.94,
           "detail": ""
         },
         {
@@ -2864,7 +2935,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1287.27,
+          "wall_ms": 1209.54,
           "detail": ""
         },
         {
@@ -2873,7 +2944,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 6853.39,
+          "wall_ms": 6361.41,
           "detail": ""
         },
         {
@@ -2882,7 +2953,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 667.7,
+          "wall_ms": 609.41,
           "detail": "26 | deg = full(sum(A, 1)); | |            ^^^^^^^^^ | callstack: | pagerank_power_iter.m @ pagerank_power_iter.m:26:12"
         },
         {
@@ -2891,7 +2962,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 19780.68,
+          "wall_ms": 19370.27,
           "detail": ""
         },
         {
@@ -2900,7 +2971,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2039.25,
+          "wall_ms": 1823.3,
           "detail": ""
         },
         {
@@ -2909,7 +2980,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 1869.78,
+          "wall_ms": 1760.52,
           "detail": ""
         },
         {
@@ -2918,7 +2989,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 687.42,
+          "wall_ms": 632.5,
           "detail": ""
         },
         {
@@ -2927,7 +2998,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 565.7,
+          "wall_ms": 518.48,
           "detail": "error: save: unsupported option '-ascii' | id: MATLAB:save:InvalidOption | callstack: | ascii_save_load_roundtrip.m @ ascii_save_load_roundtrip.m:13:5"
         },
         {
@@ -2936,7 +3007,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 660.88,
+          "wall_ms": 636.82,
           "detail": "16 | out_d2base36 = dec2base(1295, 36); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | base_conversions_swapbytes_typecast.m @ base_conversions_swapbytes_typecast.m:16:1"
         },
         {
@@ -2945,7 +3016,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 663.93,
+          "wall_ms": 622.45,
           "detail": "error: Undefined function: ftell | id: MATLAB:UndefinedFunction | callstack: | binary_file_io_fseek_ftell.m @ binary_file_io_fseek_ftell.m:18:5"
         },
         {
@@ -2954,7 +3025,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 817.1,
+          "wall_ms": 780.14,
           "detail": ""
         },
         {
@@ -2963,7 +3034,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 667.11,
+          "wall_ms": 634.25,
           "detail": "out_row_c: size mismatch (expected [1, 3], got [3, 1]); out_row_r: size mismatch (expected [1, 3], got [3, 1]); out_row_v: size mismatch (expected [1, 3], got [3, 1])"
         },
         {
@@ -2972,7 +3043,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 650.71,
+          "wall_ms": 577.12,
           "detail": "out_cdf[1]: expected 0.2727272727272727, got 0.375 (diff=1.023e-01, tol=1.0e-11); out_cdf[2]: expected 0.4545454545454545, got 0.625 (diff=1.705e-01, tol=1.0e-11); out_cdf[3]: expected 0.7272727272727273, got 1 (diff=2.727e-01, tol=1.0e-11); out_prob[1]: expected 0.2727272727272727, got 0.375 (diff=1.023e-01, tol=1.0e-11)"
         },
         {
@@ -2981,7 +3052,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 768.86,
+          "wall_ms": 713.35,
           "detail": ""
         },
         {
@@ -2990,7 +3061,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 630.83,
+          "wall_ms": 579.05,
           "detail": "out_icase_matches{1}: class mismatch (expected char, got string); out_icase_matches{2}: class mismatch (expected char, got string); out_icase_matches{3}: class mismatch (expected char, got string); out_icase_matches{4}: class mismatch (expected char, got string)"
         },
         {
@@ -2999,7 +3070,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 552.13,
+          "wall_ms": 525.27,
           "detail": "out_cellstr{1}: class mismatch (expected char, got string); out_cellstr{2}: class mismatch (expected char, got string); out_cellstr{3}: class mismatch (expected char, got string); out_named_ref: size mismatch (expected [1, 10], got [1, 20])"
         },
         {
@@ -3008,7 +3079,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 899.52,
+          "wall_ms": 843.24,
           "detail": ""
         },
         {
@@ -3017,7 +3088,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 706.99,
+          "wall_ms": 686.18,
           "detail": ""
         },
         {
@@ -3026,7 +3097,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 557.45,
+          "wall_ms": 547.59,
           "detail": "9 | out_cyc_partial = sprintf('(%d,%d)', [1, 2, 3]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | sprintf_cyclic_and_formatting.m @ sprintf_cyclic_and_formatting.m:9:1"
         },
         {
@@ -3035,7 +3106,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 580.8,
+          "wall_ms": 580.12,
           "detail": "out_ts_names{1}: class mismatch (expected char, got string); out_ts_names{2}: class mismatch (expected char, got string); out_ts_names{3}: class mismatch (expected char, got string)"
         },
         {
@@ -3044,7 +3115,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 655.96,
+          "wall_ms": 610.07,
           "detail": ""
         },
         {
@@ -3053,7 +3124,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 661.15,
+          "wall_ms": 630.52,
           "detail": "21 | [n_ord, Wn] = ellipord(Wp, Ws, 0.5, 55); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf01_signal_multirate_iir_spectral.m @ wf01_signal_multirate_iir_spectral.m:21:1"
         },
         {
@@ -3062,7 +3133,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 856.88,
+          "wall_ms": 732.43,
           "detail": "28 | out_cola_ok = iscola(win, noverlap); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf02_signal_stft_hilbert_ar_envelope.m @ wf02_signal_stft_hilbert_ar_envelope.m:28:1"
         },
         {
@@ -3071,7 +3142,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 808.09,
+          "wall_ms": 775.97,
           "detail": "15 | [Xz, mu_x, sig_x] = zscore([x1, x2, x3]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf03_stats_glm_ridge_hypothesis_pipeline.m @ wf03_stats_glm_ridge_hypothesis_pipeline.m:15:1"
         },
         {
@@ -3080,7 +3151,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 833.63,
+          "wall_ms": 768.53,
           "detail": "32 | out_cophenet = cophenet(Z_tree, D_vec); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf04_stats_pca_clustering_spline_fit.m @ wf04_stats_pca_clustering_spline_fit.m:32:1"
         },
         {
@@ -3089,7 +3160,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 649.78,
+          "wall_ms": 619.44,
           "detail": "26 | img_med = medfilt2(img_u8, [3, 3], 'symmetric'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf05_image_morphology_watershed_props.m @ wf05_image_morphology_watershed_props.m:26:1"
         },
         {
@@ -3098,7 +3169,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 694.45,
+          "wall_ms": 672.93,
           "detail": "29 | smooth = imgaussfilt(gray, 0.8); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf06_image_color_edges_hough_radon.m @ wf06_image_color_edges_hough_radon.m:29:1"
         },
         {
@@ -3107,7 +3178,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 612.76,
+          "wall_ms": 582.59,
           "detail": "14 | trellis = poly2trellis(7, [171, 133]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf07_comm_qam_conv_viterbi_link.m @ wf07_comm_qam_conv_viterbi_link.m:14:1"
         },
         {
@@ -3116,7 +3187,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 696.27,
+          "wall_ms": 636.39,
           "detail": "12 | [dict, avglen] = huffmandict(1:4, p_sym); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf08_comm_ofdm_hamming_huffman.m @ wf08_comm_ofdm_hamming_huffman.m:12:1"
         },
         {
@@ -3125,7 +3196,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 749.36,
+          "wall_ms": 701.96,
           "detail": "19 | out_ol_stable = isstable(sys_ol); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf09_control_lqr_observer_closedloop.m @ wf09_control_lqr_observer_closedloop.m:19:1"
         },
         {
@@ -3134,7 +3205,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 718.64,
+          "wall_ms": 664.07,
           "detail": "13 | C_comp  = zpk(-1.5, -6.0, 3.0); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf10_control_c2d_dlqr_kalman_margins.m @ wf10_control_c2d_dlqr_kalman_margins.m:13:1"
         },
         {
@@ -3143,7 +3214,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 724.77,
+          "wall_ms": 713.94,
           "detail": "16 | [C, L] = wavedec(x_noisy, 4, 'sym4'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf11_wavelet_multilevel_1d_2d_denoise.m @ wf11_wavelet_multilevel_1d_2d_denoise.m:16:1"
         },
         {
@@ -3152,7 +3223,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 625.63,
+          "wall_ms": 594.65,
           "detail": "20 | T_wp = wpdec(x_chirp, 3, 'db4'); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf12_wavelet_packets_cwt_ridge.m @ wf12_wavelet_packets_cwt_ridge.m:20:1"
         },
         {
@@ -3161,7 +3232,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 779.37,
+          "wall_ms": 728.65,
           "detail": "19 | out_mel_rt_err  = max(abs(mel2hz(hz2mel(f_grid)) - f_grid)); | |                                  ^^^^^^^^^^^^^^ | callstack: | wf13_audio_mfcc_mel_pitch_pipeline.m @ wf13_audio_mfcc_mel_pitch_pipeline.m:19:34"
         },
         {
@@ -3170,7 +3241,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 996.21,
+          "wall_ms": 930.68,
           "detail": ""
         },
         {
@@ -3179,7 +3250,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 857.96,
+          "wall_ms": 782.37,
           "detail": "34 | kkt_stationarity = grad_f_star + lam_sqp.ineqnonlin(1) * (2.0 * x_sqp); | |                                  ^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf15_optim_fmincon_rosenbrock_kkt.m @ wf15_optim_fmincon_rosenbrock_kkt.m:34:34"
         },
         {
@@ -3188,7 +3259,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 811.6,
+          "wall_ms": 794.3,
           "detail": "14 | pf = partfrac(rat_f, x); | | ^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf16_cas_calculus_transforms_ode.m @ wf16_cas_calculus_transforms_ode.m:14:1"
         },
         {
@@ -3197,7 +3268,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 930.35,
+          "wall_ms": 912.3,
           "detail": "14 | G_phi = gradient(phi, [x, y, z]); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf17_cas_vector_calc_codegen_optim.m @ wf17_cas_vector_calc_codegen_optim.m:14:1"
         },
         {
@@ -3206,19 +3277,73 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 658.36,
+          "wall_ms": 596.59,
           "detail": "17 | code_up     = rectpulse(barker_sym, 10); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | wf18_cross_toolbox_radar_sonar_chain.m @ wf18_cross_toolbox_radar_sonar_chain.m:17:1"
+        },
+        {
+          "case_id": "10_core_workflows/cwf01_ode45_bouncing_ball_events",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 613.8,
+          "detail": "9 | opts = odeset('RelTol', 1e-9, 'AbsTol', 1e-11, 'MaxStep', 0.02, 'Events', @ground_event); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | cwf01_ode45_bouncing_ball_events.m @ cwf01_ode45_bouncing_ball_events.m:9:1"
+        },
+        {
+          "case_id": "10_core_workflows/cwf02_sparse_heat_crank_nicolson",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 860.97,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf03_gauss_newton_exp_decay_fit",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 977.87,
+          "detail": "out_fminbnd_diff[1]: expected 2.359757701242415e-06, got 4.398535233551826e-05 (diff=4.163e-05, tol=1.0e-07)"
+        },
+        {
+          "case_id": "10_core_workflows/cwf04_tabular_log_etl_analytics",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 610.1,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf05_pagerank_and_spectral_graph",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 650.04,
+          "detail": "26 | deg = full(sum(A, 1)); | |            ^^^^^^^^^ | callstack: | cwf05_pagerank_and_spectral_graph.m @ cwf05_pagerank_and_spectral_graph.m:26:12"
+        },
+        {
+          "case_id": "10_core_workflows/cwf06_oop_event_sim_raii_pipeline",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 601.68,
+          "detail": "11 | out_proto_vers = [SimChannel.PROTOCOL_VER, ch1.PROTOCOL_VER, pair(1).Id, pair(2).Id]; | |                                            ^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:11:44"
         }
       ]
     },
     "runmat-gpu": {
-      "wall_seconds": 47.12,
+      "wall_seconds": 49.85,
       "totals": {
-        "total": 33,
-        "pass": 20,
-        "mismatch": 3,
+        "total": 39,
+        "pass": 22,
+        "mismatch": 4,
         "syntax_or_compile_error": 0,
-        "runtime_error": 10,
+        "runtime_error": 13,
         "timeout_or_crash": 0
       },
       "by_suite": {
@@ -3237,6 +3362,14 @@
           "syntax_or_compile_error": 0,
           "runtime_error": 1,
           "timeout_or_crash": 0
+        },
+        "10_core_workflows": {
+          "total": 6,
+          "pass": 2,
+          "mismatch": 1,
+          "syntax_or_compile_error": 0,
+          "runtime_error": 3,
+          "timeout_or_crash": 0
         }
       },
       "cases": [
@@ -3246,7 +3379,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 4948.91,
+          "wall_ms": 5036.7,
           "detail": "45 | yt = bt' / Ts'; | | ^^^^^^^^^^^^^^ | callstack: | backslash_special_structures.m @ backslash_special_structures.m:45:1"
         },
         {
@@ -3255,7 +3388,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 4773.87,
+          "wall_ms": 5014.45,
           "detail": "out_chol_diag: complex flag mismatch (expected False, got True)"
         },
         {
@@ -3264,7 +3397,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 5382.07,
+          "wall_ms": 5650.62,
           "detail": ""
         },
         {
@@ -3273,7 +3406,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 4869.16,
+          "wall_ms": 5118.28,
           "detail": ""
         },
         {
@@ -3282,7 +3415,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2291.57,
+          "wall_ms": 2389.88,
           "detail": ""
         },
         {
@@ -3291,7 +3424,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2233.48,
+          "wall_ms": 2500.07,
           "detail": ""
         },
         {
@@ -3300,7 +3433,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2186.73,
+          "wall_ms": 2329.91,
           "detail": "19 | sigma = gsvd(A, B); | | ^^^^^^^^^^^^^^^^^^ | callstack: | gsvd_reconstruction_identities.m @ gsvd_reconstruction_identities.m:19:1"
         },
         {
@@ -3309,7 +3442,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2247.7,
+          "wall_ms": 2410.4,
           "detail": ""
         },
         {
@@ -3318,7 +3451,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2358.02,
+          "wall_ms": 2421.9,
           "detail": ""
         },
         {
@@ -3327,7 +3460,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2438.82,
+          "wall_ms": 2519.78,
           "detail": "38 | Q = orth(M); | | ^^^^^^^^^^^ | callstack: | kron_null_orth_and_norms.m @ kron_null_orth_and_norms.m:38:1"
         },
         {
@@ -3336,7 +3469,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2266.06,
+          "wall_ms": 2337.7,
           "detail": "14 | EA = expm(A); | | ^^^^^^^^^^^^ | callstack: | matrix_expm_logm_sqrtm.m @ matrix_expm_logm_sqrtm.m:14:1"
         },
         {
@@ -3345,7 +3478,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2693.6,
+          "wall_ms": 2775.58,
           "detail": "22 |     Y23_exact_g(k, :) = (expm(A * t_grid(k)) * y0_lin)'; | |                          ^^^^^^^^^^^^^^^^^^^ | callstack: | ode23_and_ode15s_stiff_decay.m @ ode23_and_ode15s_stiff_decay.m:22:26"
         },
         {
@@ -3354,7 +3487,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2487.74,
+          "wall_ms": 2443.33,
           "detail": "11 | opts_nonterm = odeset('RelTol', 1e-9, 'AbsTol', 1e-12, 'Events', @zero_cross_nonterm); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | ode45_harmonic_and_events.m @ ode45_harmonic_and_events.m:11:1"
         },
         {
@@ -3363,7 +3496,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2300.22,
+          "wall_ms": 2346.36,
           "detail": ""
         },
         {
@@ -3372,7 +3505,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2286.3,
+          "wall_ms": 2414.46,
           "detail": ""
         },
         {
@@ -3381,7 +3514,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2782.17,
+          "wall_ms": 2771.22,
           "detail": "80 |     norm(R_bad' * R_bad - IndefMat(1:flag_bad-1, 1:flag_bad-1), 'fro') < 1e-14 ... | |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | qr_pivoting_and_chol_two_output.m @ qr_pivoting_and_chol_two_output.m:80:10"
         },
         {
@@ -3390,7 +3523,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 2378.3,
+          "wall_ms": 2391.3,
           "detail": "out_inv_ok[4]: expected True, got False; out_xmin[1]: expected 1.249997498966665, got 1.250034668418233 (diff=3.717e-05, tol=1.0e-08)"
         },
         {
@@ -3399,7 +3532,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 3066.33,
+          "wall_ms": 2726.72,
           "detail": ""
         },
         {
@@ -3408,7 +3541,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2668.13,
+          "wall_ms": 2527.73,
           "detail": "17 | beta_ab = beta(a, b); | | ^^^^^^^^^^^^^^^^^^^^ | callstack: | special_functions_identities.m @ special_functions_identities.m:17:1"
         },
         {
@@ -3417,7 +3550,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2604.87,
+          "wall_ms": 2391.82,
           "detail": "11 | V = vander(x); | | ^^^^^^^^^^^^^ | callstack: | vandermonde_and_companion_roots.m @ vandermonde_and_companion_roots.m:11:1"
         },
         {
@@ -3426,7 +3559,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "mismatch",
-          "wall_ms": 2427.03,
+          "wall_ms": 2448.23,
           "detail": "out_inv_ok[3]: expected True, got False; out_inv_ok[6]: expected True, got False"
         },
         {
@@ -3435,7 +3568,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2693.13,
+          "wall_ms": 2786.54,
           "detail": ""
         },
         {
@@ -3444,7 +3577,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2929.68,
+          "wall_ms": 3079.12,
           "detail": ""
         },
         {
@@ -3453,7 +3586,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 20792.69,
+          "wall_ms": 20476.95,
           "detail": ""
         },
         {
@@ -3462,7 +3595,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2683.41,
+          "wall_ms": 2624.09,
           "detail": ""
         },
         {
@@ -3471,7 +3604,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 2800.82,
+          "wall_ms": 2726.24,
           "detail": ""
         },
         {
@@ -3480,7 +3613,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 11014.76,
+          "wall_ms": 9727.4,
           "detail": ""
         },
         {
@@ -3489,7 +3622,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 3360.09,
+          "wall_ms": 3133.03,
           "detail": ""
         },
         {
@@ -3498,7 +3631,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 11306.23,
+          "wall_ms": 10124.78,
           "detail": ""
         },
         {
@@ -3507,7 +3640,7 @@
           "expect": "ok",
           "status": "fail",
           "category": "runtime_error",
-          "wall_ms": 2597.01,
+          "wall_ms": 2377.65,
           "detail": "26 | deg = full(sum(A, 1)); | |            ^^^^^^^^^ | callstack: | pagerank_power_iter.m @ pagerank_power_iter.m:26:12"
         },
         {
@@ -3516,7 +3649,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 21884.23,
+          "wall_ms": 24602.25,
           "detail": ""
         },
         {
@@ -3525,7 +3658,7 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 5137.97,
+          "wall_ms": 4789.94,
           "detail": ""
         },
         {
@@ -3534,8 +3667,62 @@
           "expect": "ok",
           "status": "pass",
           "category": "pass",
-          "wall_ms": 3541.02,
+          "wall_ms": 3627.27,
           "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf01_ode45_bouncing_ball_events",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2456.18,
+          "detail": "9 | opts = odeset('RelTol', 1e-9, 'AbsTol', 1e-11, 'MaxStep', 0.02, 'Events', @ground_event); | | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | callstack: | cwf01_ode45_bouncing_ball_events.m @ cwf01_ode45_bouncing_ball_events.m:9:1"
+        },
+        {
+          "case_id": "10_core_workflows/cwf02_sparse_heat_crank_nicolson",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2680.66,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf03_gauss_newton_exp_decay_fit",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "mismatch",
+          "wall_ms": 2806.33,
+          "detail": "out_fminbnd_diff[1]: expected 2.359757701242415e-06, got 4.398535233551826e-05 (diff=4.163e-05, tol=1.0e-07)"
+        },
+        {
+          "case_id": "10_core_workflows/cwf04_tabular_log_etl_analytics",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "pass",
+          "category": "pass",
+          "wall_ms": 2421.97,
+          "detail": ""
+        },
+        {
+          "case_id": "10_core_workflows/cwf05_pagerank_and_spectral_graph",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2427.2,
+          "detail": "26 | deg = full(sum(A, 1)); | |            ^^^^^^^^^ | callstack: | cwf05_pagerank_and_spectral_graph.m @ cwf05_pagerank_and_spectral_graph.m:26:12"
+        },
+        {
+          "case_id": "10_core_workflows/cwf06_oop_event_sim_raii_pipeline",
+          "suite": "10_core_workflows",
+          "expect": "ok",
+          "status": "fail",
+          "category": "runtime_error",
+          "wall_ms": 2401.5,
+          "detail": "11 | out_proto_vers = [SimChannel.PROTOCOL_VER, ch1.PROTOCOL_VER, pair(1).Id, pair(2).Id]; | |                                            ^^^^^^^^^^^^^^^^ | callstack: | main.m @ main.m:11:44"
         }
       ]
     }

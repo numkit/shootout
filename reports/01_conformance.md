@@ -1,14 +1,22 @@
 # Pillar 1: Language, VM, OOP, Numerical & Workflow Conformance
 
-Evaluated **168** end-to-end clean-room cases against committed **MATLAB R2025b** ground-truth snapshots.
+Evaluated **174** end-to-end clean-room cases against committed **MATLAB R2025b** ground-truth snapshots.
 
 ## Summary by Engine
 
 | Engine | Passed | Total | Pass % | Value/Shape Mismatch | Syntax/Compile Error | Runtime Error | Timeout/Crash | Wall (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `numkit` | **168** | 168 | **100.0%** | 0 | 0 | 0 | 0 | 13.92 |
-| `runmat-cpu` | **88** | 168 | **52.4%** | 18 | 6 | 56 | 0 | 42.84 |
-| `runmat-gpu` | **20** | 33 | **60.6%** | 3 | 0 | 10 | 0 | 47.12 |
+| `numkit` | **174** | 174 | **100.0%** | 0 | 0 | 0 | 0 | 15.95 |
+| `runmat-cpu` | **90** | 174 | **51.7%** | 19 | 6 | 59 | 0 | 40.44 |
+| `runmat-gpu` | **22** | 39 | **56.4%** | 4 | 0 | 13 | 0 | 49.85 |
+
+## Core MATLAB Only Subtotal (Suites `01`–`08` + `10_core_workflows`, Zero Domain Toolboxes)
+
+| Engine | Passed | Total | Pass % | Value/Shape Mismatch | Syntax/Compile Error | Runtime Error | Timeout/Crash |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `numkit` | **156** | 156 | **100.0%** | 0 | 0 | 0 | 0 |
+| `runmat-cpu` | **89** | 156 | **57.1%** | 19 | 6 | 42 | 0 |
+| `runmat-gpu` | **22** | 39 | **56.4%** | 4 | 0 | 13 | 0 |
 
 ## Breakdown by Suite
 
@@ -23,12 +31,13 @@ Evaluated **168** end-to-end clean-room cases against committed **MATLAB R2025b*
 | `07_kernels` | 12 | 12/12 (100%) | 11/12 (92%) | 11/12 (92%) |
 | `08_io_text_data` | 15 | 15/15 (100%) | 6/15 (40%) | — |
 | `09_workflows` | 18 | 18/18 (100%) | 1/18 (6%) | — |
+| `10_core_workflows` | 6 | 6/6 (100%) | 2/6 (33%) | 2/6 (33%) |
 
 ## Non-Passing Cases: `numkit` (0)
 
 All cases passed!
 
-## Non-Passing Cases: `runmat-cpu` (80)
+## Non-Passing Cases: `runmat-cpu` (84)
 
 | Case | Expect | Category | Detail |
 |---|---|---|---|
@@ -62,8 +71,8 @@ All cases passed!
 | `04_functions_vm/shortcircuit_if_vs_expr` | `ok` | `runtime_error` | /     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / callstack: / shortcircuit_if_vs_expr.m @ shortcircuit_if_ |
 | `04_functions_vm/varargin_varargout_forwarding` | `ok` | `runtime_error` | id: RunMat:CompileError / --> varargin_varargout_forwarding.m:43:9 / 43 /         [varargout{1:nargout}] = inner_stats(varargin{:}); / /     |
 | `05_oop_modules/abstract_and_sealed_classes` | `ok` | `runtime_error` | 1 / % @tags: classdef, abstract-class, abstract-properties, abstract-methods, sealed-methods / / ^ / callstack: / main.m @ main.m:1:1 |
-| `05_oop_modules/custom_subsref_subsasgn_end` | `ok` | `syntax_or_compile_error` | error: project composition failed: failed to parse graph-declared source \\?\C:\Users\User\AppData\Local\Temp\nk_so_c_lj0sitmk\RingBuf.m: Sy |
-| `05_oop_modules/enumeration_class_methods` | `ok` | `syntax_or_compile_error` | error: project composition failed: failed to parse graph-declared source \\?\C:\Users\User\AppData\Local\Temp\nk_so_c_52x_p79h\SeverityLevel |
+| `05_oop_modules/custom_subsref_subsasgn_end` | `ok` | `syntax_or_compile_error` | error: project composition failed: failed to parse graph-declared source \\?\C:\Users\User\AppData\Local\Temp\nk_so_c_6vlkkqir\RingBuf.m: Sy |
+| `05_oop_modules/enumeration_class_methods` | `ok` | `syntax_or_compile_error` | error: project composition failed: failed to parse graph-declared source \\?\C:\Users\User\AppData\Local\Temp\nk_so_c_z_g8q6wl\SeverityLevel |
 | `05_oop_modules/handle_destructor_delete_isvalid` | `ok` | `runtime_error` | 16 / out_vec_valid = isvalid([r1, r2]); / / ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / callstack: / main.m @ main.m:16:1 |
 | `05_oop_modules/introspection_isa_metaclass` | `ok` | `runtime_error` | 27 /     isprop(c, 'Radius'), ... / /     ^^^^^^^^^^^^^^^^^^^ / callstack: / main.m @ main.m:27:5 |
 | `05_oop_modules/isequal_isequaln_deep_containers` | `ok` | `mismatch` | out_value_objs[1]: expected True, got False; out_value_objs[4]: expected True, got False; out_value_objs[5]: expected True, got False |
@@ -112,8 +121,9 @@ All cases passed!
 | `09_workflows/wf16_cas_calculus_transforms_ode` | `ok` | `runtime_error` | 14 / pf = partfrac(rat_f, x); / / ^^^^^^^^^^^^^^^^^^^^^^^ / callstack: / wf16_cas_calculus_transforms_ode.m @ wf16_cas_calculus_transforms_o |
 | `09_workflows/wf17_cas_vector_calc_codegen_optim` | `ok` | `runtime_error` | 14 / G_phi = gradient(phi, [x, y, z]); / / ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / callstack: / wf17_cas_vector_calc_codegen_optim.m @ wf17_cas_v |
 | `09_workflows/wf18_cross_toolbox_radar_sonar_chain` | `ok` | `runtime_error` | 17 / code_up     = rectpulse(barker_sym, 10); / / ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / callstack: / wf18_cross_toolbox_radar_sonar_chai |
+| ... | ... | ... | (4 more omitted; see `results/01_conformance.json`) |
 
-## Non-Passing Cases: `runmat-gpu` (13)
+## Non-Passing Cases: `runmat-gpu` (17)
 
 | Case | Expect | Category | Detail |
 |---|---|---|---|
@@ -130,3 +140,7 @@ All cases passed!
 | `06_linalg_num/vandermonde_and_companion_roots` | `ok` | `runtime_error` | 11 / V = vander(x); / / ^^^^^^^^^^^^^ / callstack: / vandermonde_and_companion_roots.m @ vandermonde_and_companion_roots.m:11:1 |
 | `06_linalg_num/wilkinson_and_rosser_symmetric_eig` | `ok` | `mismatch` | out_inv_ok[3]: expected True, got False; out_inv_ok[6]: expected True, got False |
 | `07_kernels/pagerank_power_iter` | `ok` | `runtime_error` | 26 / deg = full(sum(A, 1)); / /            ^^^^^^^^^ / callstack: / pagerank_power_iter.m @ pagerank_power_iter.m:26:12 |
+| `10_core_workflows/cwf01_ode45_bouncing_ball_events` | `ok` | `runtime_error` | 9 / opts = odeset('RelTol', 1e-9, 'AbsTol', 1e-11, 'MaxStep', 0.02, 'Events', @ground_event); / / ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ |
+| `10_core_workflows/cwf03_gauss_newton_exp_decay_fit` | `ok` | `mismatch` | out_fminbnd_diff[1]: expected 2.359757701242415e-06, got 4.398535233551826e-05 (diff=4.163e-05, tol=1.0e-07) |
+| `10_core_workflows/cwf05_pagerank_and_spectral_graph` | `ok` | `runtime_error` | 26 / deg = full(sum(A, 1)); / /            ^^^^^^^^^ / callstack: / cwf05_pagerank_and_spectral_graph.m @ cwf05_pagerank_and_spectral_graph. |
+| `10_core_workflows/cwf06_oop_event_sim_raii_pipeline` | `ok` | `runtime_error` | 11 / out_proto_vers = [SimChannel.PROTOCOL_VER, ch1.PROTOCOL_VER, pair(1).Id, pair(2).Id]; / /                                            ^^ |

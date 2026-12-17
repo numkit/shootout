@@ -365,7 +365,7 @@ def run_conformance_pillar(
     for eng in engines:
         target_cases = cases
         if eng == "runmat-gpu":
-            target_cases = [c for c in cases if c.suite in ("06_linalg_num", "07_kernels")]
+            target_cases = [c for c in cases if c.suite in ("06_linalg_num", "07_kernels", "10_core_workflows")]
 
         print(f"[pillar1:conformance] Running {len(target_cases)} case(s) on {eng} (workers={workers})...", flush=True)
         t0 = time.perf_counter()

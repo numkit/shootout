@@ -18,6 +18,7 @@ from harness.engines import (
     collect_environment_info,
     discover_engines,
 )
+from harness.footprint_runner import run_footprint_pillar
 from harness.microbench_runner import run_microbench_pillar
 from harness.report_gen import generate_all_reports
 from harness.xl_runner import run_xl_pillar
@@ -44,10 +45,48 @@ def _merge_json(path: Path, new_data: dict, kind: str) -> dict:
         old_eng = dict(old_data.get("engines", {}))
         old_eng.update(new_data.get("engines", {}))
         merged["engines"] = old_eng
-    elif kind in ("conformance", "api", "xl"):
+    elif kind == "conformance":
         for k, v in new_data.items():
             if k != "engines":
                 merged[k] = v
+        old_eng = dict(old_data.get("engines", {}))
+        old_eng.update(new_data.get("engines", {}))
+        merged["engines"] = old_eng
+    elif kind == "api":
+        for k, v in new_data.items():
+            if k != "engines":
+                merged[k] = v
+        old_eng = dict(old_data.get("engines", {}))
+        old_eng.update(new_data.get("engines", {}))
+        merged["engines"] = old_eng
+    elif kind == "xl":
+        merged["schema_version"] = new_data.get("schema_version", merged.get("schema_version", 1))
+        old_wl = list(old_data.get("workloads", []))
+        for w in new_data.get("workloads", []):
+            if w not in old_wl:
+                old_wl.append(w)
+        merged["workloads"] = sorted(old_wl)
+        old_eng = {k: dict(v) for k, v in old_data.get("engines", {}).items()}
+        for eng, ed in new_data.get("engines", {}).items():
+            prev = dict(old_eng.get(eng, {}))
+            prev_rows = dict(prev.get("rows", {}))
+            prev_rows.update(ed.get("rows", {}))
+            prev_errs = dict(prev.get("errors", {}))
+            prev_errs.update(ed.get("errors", {}))
+            old_eng[eng] = {
+                "wall_seconds": round(prev.get("wall_seconds", 0.0) + ed.get("wall_seconds", 0.0), 2),
+                "points_completed": len(prev_rows),
+                "rows": prev_rows,
+                "errors": prev_errs,
+            }
+        merged["engines"] = old_eng
+    elif kind == "footprint":
+        merged["schema_version"] = new_data.get("schema_version", merged.get("schema_version", 1))
+        if "workloads" in new_data:
+            merged["workloads"] = new_data["workloads"]
+        old_dist = dict(old_data.get("distribution", {}))
+        old_dist.update(new_data.get("distribution", {}))
+        merged["distribution"] = old_dist
         old_eng = dict(old_data.get("engines", {}))
         old_eng.update(new_data.get("engines", {}))
         merged["engines"] = old_eng
@@ -96,7 +135,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="NumKit vs RunMat Shootout Runner")
     ap.add_argument(
         "command",
-        choices=["all", "env", "conformance", "api", "microbench", "aot", "xl", "repro", "report"],
+        choices=["all", "env", "conformance", "api", "microbench", "aot", "xl", "footprint", "repro", "report"],
         help="Which pillar(s) to execute",
     )
     ap.add_argument("--no-matlab", action="store_true", help="Skip live MATLAB execution")
@@ -105,6 +144,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4, help="Parallel workers for correctness suites (default: 4)")
     ap.add_argument("--suite-filter", default=None, help="Filter conformance suite name")
     ap.add_argument("--domains", default=None, help="Comma-separated API domains (default: all 10)")
+    ap.add_argument("--xl-filter", default=None, help="Comma-separated XL workload name filter (e.g. xl08,xl09)")
     ap.add_argument("--numkit-exe", default=None)
     ap.add_argument("--runmat-exe", default=None)
     ap.add_argument("--matlab-exe", default=None)
@@ -199,8 +239,22 @@ def main() -> int:
             ] if ok
         ])
         if x_engines:
-            res = run_xl_pillar(inv, engines=x_engines)
+            res = run_xl_pillar(inv, engines=x_engines, xl_filter=args.xl_filter)
             _save_json(RESULTS_DIR / "05_xl_workloads.json", res, merge=args.merge, kind="xl")
+
+    if args.command in ("all", "footprint"):
+        f_engines = _filter_engines([
+            e for e, ok in [
+                ("numkit", inv.numkit_exe),
+                ("numkit-aot", inv.numkit_exe),
+                ("runmat-cpu", inv.runmat_exe),
+                ("runmat-gpu", inv.runmat_exe),
+                ("matlab", inv.matlab_exe),
+            ] if ok
+        ], aot_mode=True)
+        if f_engines:
+            res = run_footprint_pillar(inv, engines=f_engines)
+            _save_json(RESULTS_DIR / "06_footprint.json", res, merge=args.merge, kind="footprint")
 
     if args.command == "repro":
         from repros.run_repros import run_all_repros

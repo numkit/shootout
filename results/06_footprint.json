@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "workloads": {
+    "cli_startup": "Minimal CLI hello world (startup + teardown latency)",
+    "jit_loop_rss": "Scalar trig harmonic (200k) + Mandelbrot (120x120)",
+    "tensor_f32_20m": "20M-element single-precision (80 MB) fused math + reduction",
+    "linalg_lu_1024": "1024x1024 double LU factorization"
+  },
+  "distribution": {
+    "numkit_bin_mb": 18.19,
+    "runmat_bin_mb": 852.22,
+    "runmat_install_mb": 1198.36,
+    "numkit_aot_sample_kb": 10.0
+  },
+  "engines": {
+    "numkit": {
+      "wall_seconds": 2.89,
+      "workloads": {
+        "cli_startup": {
+          "status": "ok",
+          "runs": 5,
+          "cold_ms": 229.41,
+          "warm_median_ms": 172.86,
+          "peak_rss_mb": 12.07,
+          "median_rss_mb": 12.03
+        },
+        "jit_loop_rss": {
+          "status": "ok",
+          "runs": 3,
+          "cold_ms": 223.54,
+          "warm_median_ms": 218.99,
+          "peak_rss_mb": 12.22,
+          "median_rss_mb": 12.21
+        },
+        "tensor_f32_20m": {
+          "status": "ok",
+          "runs": 3,
+          "cold_ms": 208.74,
+          "warm_median_ms": 218.14,
+          "peak_rss_mb": 318.9,
+          "median_rss_mb": 318.82
+        },
+        "linalg_lu_1024": {
+          "status": "ok",
+          "runs": 3,
+          "cold_ms": 208.77,
+          "warm_median_ms": 178.66,
+          "peak_rss_mb": 96.46,
+          "median_rss_mb": 96.43
+        }
+      }
+    },
+    "numkit-aot": {
+      "wall_seconds": 5.76,
+      "workloads": {
+        "cli_startup": {
+          "status": "ok",
+          "runs": 5,
+          "compile_ms": 2771.6,
+          "binary_kb": 10.0,
+          "cold_ms": 25.73,
+          "warm_median_ms": 9.48,
+          "peak_rss_mb": 4.56,
+          "median_rss_mb": 4.06
+        },
+        "jit_loop_rss": {
+          "status": "ok",
+          "runs": 5,
+          "compile_ms": 2859.3,
+          "binary_kb": 10.5,
+          "cold_ms": 23.21,
+          "warm_median_ms": 9.39,
+          "peak_rss_mb": 4.63,
+          "median_rss_mb": 4.12
+        },
+        "tensor_f32_20m": {
+          "status": "n/a",
+          "note": "scalar/kernel AOT only"
+        },
+        "linalg_lu_1024": {
+          "status": "n/a",
+          "note": "scalar/kernel AOT only"
+        }
+      }
+    },
+    "runmat-cpu": {
+      "wall_seconds": 53.6,
+      "workloads": {
+        "cli_startup": {
+          "status": "ok",
+          "runs": 5,
+          "cold_ms": 313.33,
+          "warm_median_ms": 296.91,
+          "peak_rss_mb": 80.19,
+          "median_rss_mb": 79.42
+        },
+        "jit_loop_rss": {
+          "status": "ok",
+          "runs": 1,
+          "cold_ms": 43469.51,
+          "warm_median_ms": 43469.51,
+          "peak_rss_mb": 80.48,
+          "median_rss_mb": 80.48
+        },
+        "tensor_f32_20m": {
+          "status": "ok",
+          "runs": 3,
+          "cold_ms": 2014.03,
+          "warm_median_ms": 2020.11,
+          "peak_rss_mb": 686.08,
+          "median_rss_mb": 686.0
+        },
+        "linalg_lu_1024": {
+          "status": "ok",
+          "runs": 3,
+          "cold_ms": 872.56,
+          "warm_median_ms": 852.14,
+          "peak_rss_mb": 204.78,
+          "median_rss_mb": 204.54
+        }
+      }
+    },
+    "runmat-gpu": {
+      "wall_seconds": 86.34,
+      "workloads": {
+        "cli_startup": {
+          "status": "ok",
+          "runs": 2,
+          "cold_ms": 4505.33,
+          "warm_median_ms": 2502.64,
+          "peak_rss_mb": 833.44,
+          "median_rss_mb": 832.04
+        },
+        "jit_loop_rss": {
+          "status": "ok",
+          "runs": 1,
+          "cold_ms": 60023.84,
+          "warm_median_ms": 60023.84,
+          "peak_rss_mb": 846.74,
+          "median_rss_mb": 846.74
+        },
+        "tensor_f32_20m": {
+          "status": "ok",
+          "runs": 3,
+          "cold_ms": 3727.3,
+          "warm_median_ms": 3886.56,
+          "peak_rss_mb": 1666.04,
+          "median_rss_mb": 1665.46
+        },
+        "linalg_lu_1024": {
+          "status": "ok",
+          "runs": 3,
+          "cold_ms": 2580.89,
+          "warm_median_ms": 2611.61,
+          "peak_rss_mb": 967.54,
+          "median_rss_mb": 967.16
+        }
+      }
+    },
+    "matlab": {
+      "wall_seconds": 30.42,
+      "workloads": {
+        "cli_startup": {
+          "status": "ok",
+          "runs": 2,
+          "cold_ms": 4035.07,
+          "warm_median_ms": 4177.09,
+          "peak_rss_mb": 1208.05,
+          "median_rss_mb": 1206.65
+        },
+        "jit_loop_rss": {
+          "status": "ok",
+          "runs": 2,
+          "cold_ms": 4219.69,
+          "warm_median_ms": 3661.25,
+          "peak_rss_mb": 1200.35,
+          "median_rss_mb": 1192.83
+        },
+        "tensor_f32_20m": {
+          "status": "ok",
+          "runs": 2,
+          "cold_ms": 3290.6,
+          "warm_median_ms": 3611.79,
+          "peak_rss_mb": 1199.18,
+          "median_rss_mb": 1194.66
+        },
+        "linalg_lu_1024": {
+          "status": "ok",
+          "runs": 2,
+          "cold_ms": 3674.57,
+          "warm_median_ms": 3737.26,
+          "peak_rss_mb": 1211.16,
+          "median_rss_mb": 1200.86
+        }
+      }
+    }
+  }
+}

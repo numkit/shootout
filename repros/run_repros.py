@@ -85,7 +85,8 @@ def run_all_repros(
     *,
     runmat_exe: Path | None = None,
     numkit_exe: Path | None = None,
-    timeout_s: int = 45,
+    timeout_s: int = 60,
+    filter_sub: str | None = None,
 ) -> int:
     if runmat_exe is None and numkit_exe is None:
         print("No engines found. Pass --runmat-exe or run scripts/setup_runmat.py first.")
@@ -100,13 +101,22 @@ def run_all_repros(
         ("01_core_language_checks.m", ["cpu"]),
         ("02_syntax_and_compiler_bugs.m", ["cpu"]),
         ("02b_compiler_varargout.m", ["cpu"]),
+        ("02c_compiler_stack_depth.m", ["cpu"]),
+        ("02d_compiler_args_defaults.m", ["cpu"]),
         ("03_oop_classdef_checks.m", ["cpu"]),
+        ("03b_vm_scoping_raii_args.m", ["cpu"]),
+        ("03c_core_types_sparse_text.m", ["cpu"]),
         ("04_jit_scalar_loops.m", ["cpu"]),
         ("05_jit_stencil_fdtd.m", ["cpu"]),
         ("06_xl_ewise_and_linalg.m", ["cpu", "gpu"]),
         ("07_xl_wgpu_monte_carlo.m", ["cpu", "gpu"]),
+        ("07b_xl_pure_f32_gpu_mlp_stencil.m", ["cpu", "gpu"]),
+        ("07c_xl_4k_image_f32.m", ["cpu", "gpu"]),
         ("08_aot_compile_minimal.m", ["compile"]),
     ]
+    if filter_sub:
+        toks = [t.strip().lower() for t in filter_sub.split(",") if t.strip()]
+        cases = [c for c in cases if any(tok in c[0].lower() for tok in toks)]
 
     if runmat_exe is not None:
         ver_out = subprocess.run([str(runmat_exe), "--version"], env=rm_env, capture_output=True, text=True).stdout.strip()
@@ -189,12 +199,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Run standalone Core MATLAB repros on RunMat (and optionally NumKit)")
     ap.add_argument("--runmat-exe", default=None, help="Path to runmat binary")
     ap.add_argument("--numkit-exe", default=None, help="Optional path to numkit binary")
-    ap.add_argument("--timeout", type=int, default=45, help="Per-script timeout in seconds (default: 45)")
+    ap.add_argument("--timeout", type=int, default=60, help="Per-script timeout in seconds (default: 60)")
+    ap.add_argument("--filter", default=None, help="Comma-separated script filter (e.g. 02d,03b,07b)")
     args = ap.parse_args()
 
     rm = Path(args.runmat_exe).resolve() if args.runmat_exe else _default_runmat()
     nk = Path(args.numkit_exe).resolve() if args.numkit_exe else None
-    return run_all_repros(runmat_exe=rm, numkit_exe=nk, timeout_s=args.timeout)
+    return run_all_repros(runmat_exe=rm, numkit_exe=nk, timeout_s=args.timeout, filter_sub=args.filter)
 
 
 if __name__ == "__main__":

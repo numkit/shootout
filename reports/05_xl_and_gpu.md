@@ -21,10 +21,14 @@ Heavy ordinary-MATLAB array workloads (no explicit `gpuArray`) comparing CPU SIM
 | `linalg_lu/N1024` | `1024x1024` | 17.74 ms | 519.61 ms | 488.29 ms | 25.01 ms | **numkit** |
 | `linalg_qr/N1024` | `1024x1024` | 73.99 ms | 2.27 s | 2.01 s | 74.99 ms | **numkit** |
 | `linalg_svd/N512` | `512x512` | 16.42 ms | 67.47 ms | 113.50 ms | 13.20 ms | **matlab** |
+| `mlp_forward_f32/B1024_D512` | `1024x512,L=8` | 19.62 ms | 5.05 s | 3.62 s | 16.57 ms | **matlab** |
+| `mlp_forward_f32/B2048_D512` | `2048x512,L=8` | 31.35 ms | 9.84 s | 8.98 s | 27.05 ms | **matlab** |
 | `monte_carlo_gbm/M1M_T64` | `M=1000000,T=64` | 114.33 ms | 17.13 s | — | 549.53 ms | **numkit** |
 | `monte_carlo_gbm/M250k_T64` | `M=250000,T=64` | 45.86 ms | 2.88 s | — | 200.86 ms | **numkit** |
 | `sparse_poisson_solve/G150` | `22500x22500` | 17.63 ms | 2.12 s | 2.97 s | 46.65 ms | **numkit** |
 | `sparse_poisson_solve/G300` | `90000x90000` | 139.37 ms | 15.23 s | 27.01 s | 183.95 ms | **numkit** |
+| `stencil2d_f32/N1024_S15` | `1024x1024,S=15` | 114.03 ms | 3.05 s | 3.84 s | 159.31 ms | **numkit** |
+| `stencil2d_f32/N512_S10` | `512x512,S=10` | 23.43 ms | 705.75 ms | 814.81 ms | 27.74 ms | **numkit** |
 
 ## Errors / Unsupported Workloads
 

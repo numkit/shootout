@@ -7,12 +7,14 @@
     "xl04_image_4k_pipeline",
     "xl05_gemm_dense",
     "xl06_linalg_decompositions",
-    "xl07_fft_and_sparse"
+    "xl07_fft_and_sparse",
+    "xl08_stencil2d_f32",
+    "xl09_mlp_forward_f32"
   ],
   "engines": {
     "numkit": {
-      "wall_seconds": 3.72,
-      "points_completed": 21,
+      "wall_seconds": 4.67,
+      "points_completed": 25,
       "rows": {
         "ewise_fusion_f32/M5": {
           "op": "ewise_fusion_f32",
@@ -202,13 +204,49 @@
           "min_ms": 132.951,
           "spread_pct": 15.41,
           "checksum": 8291.36443546
+        },
+        "stencil2d_f32/N512_S10": {
+          "op": "stencil2d_f32",
+          "tier": "N512_S10",
+          "shape": "512x512,S=10",
+          "median_ms": 23.4283,
+          "min_ms": 16.9936,
+          "spread_pct": 34.31,
+          "checksum": 0.00447130622342
+        },
+        "stencil2d_f32/N1024_S15": {
+          "op": "stencil2d_f32",
+          "tier": "N1024_S15",
+          "shape": "1024x1024,S=15",
+          "median_ms": 114.0258,
+          "min_ms": 104.1149,
+          "spread_pct": 9.95,
+          "checksum": 0.006887847092
+        },
+        "mlp_forward_f32/B1024_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B1024_D512",
+          "shape": "1024x512,L=8",
+          "median_ms": 19.6243,
+          "min_ms": 18.3599,
+          "spread_pct": 16.79,
+          "checksum": 2.99926233292
+        },
+        "mlp_forward_f32/B2048_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B2048_D512",
+          "shape": "2048x512,L=8",
+          "median_ms": 31.3519,
+          "min_ms": 30.2268,
+          "spread_pct": 14.88,
+          "checksum": 3.52967500687
         }
       },
       "errors": {}
     },
     "runmat-cpu": {
-      "wall_seconds": 545.7,
-      "points_completed": 19,
+      "wall_seconds": 604.14,
+      "points_completed": 23,
       "rows": {
         "ewise_fusion_f32/M5": {
           "op": "ewise_fusion_f32",
@@ -380,6 +418,42 @@
           "min_ms": 13578.7173,
           "spread_pct": 21.66,
           "checksum": 8291.36443545
+        },
+        "stencil2d_f32/N512_S10": {
+          "op": "stencil2d_f32",
+          "tier": "N512_S10",
+          "shape": "512x512,S=10",
+          "median_ms": 705.7457,
+          "min_ms": 683.6669,
+          "spread_pct": 11.88,
+          "checksum": 0.00447130622342
+        },
+        "stencil2d_f32/N1024_S15": {
+          "op": "stencil2d_f32",
+          "tier": "N1024_S15",
+          "shape": "1024x1024,S=15",
+          "median_ms": 3046.2164,
+          "min_ms": 2892.1664,
+          "spread_pct": 37.86,
+          "checksum": 0.006887847092
+        },
+        "mlp_forward_f32/B1024_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B1024_D512",
+          "shape": "1024x512,L=8",
+          "median_ms": 5048.5733,
+          "min_ms": 4301.3803,
+          "spread_pct": 27.34,
+          "checksum": 2.99926233292
+        },
+        "mlp_forward_f32/B2048_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B2048_D512",
+          "shape": "2048x512,L=8",
+          "median_ms": 9844.9657,
+          "min_ms": 9296.3978,
+          "spread_pct": 14.98,
+          "checksum": 3.52967524529
         }
       },
       "errors": {
@@ -389,8 +463,8 @@
       }
     },
     "runmat-gpu": {
-      "wall_seconds": 1109.85,
-      "points_completed": 15,
+      "wall_seconds": 1226.36,
+      "points_completed": 19,
       "rows": {
         "ewise_fusion_f32/M5": {
           "op": "ewise_fusion_f32",
@@ -526,6 +600,42 @@
           "min_ms": 25577.542,
           "spread_pct": 6.38,
           "checksum": 8291.36443545
+        },
+        "stencil2d_f32/N512_S10": {
+          "op": "stencil2d_f32",
+          "tier": "N512_S10",
+          "shape": "512x512,S=10",
+          "median_ms": 814.8127,
+          "min_ms": 595.5299,
+          "spread_pct": 40.6,
+          "checksum": 0.00447130622342
+        },
+        "stencil2d_f32/N1024_S15": {
+          "op": "stencil2d_f32",
+          "tier": "N1024_S15",
+          "shape": "1024x1024,S=15",
+          "median_ms": 3837.7532,
+          "min_ms": 3109.0534,
+          "spread_pct": 1572.88,
+          "checksum": 0.006887847092
+        },
+        "mlp_forward_f32/B1024_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B1024_D512",
+          "shape": "1024x512,L=8",
+          "median_ms": 3621.3809,
+          "min_ms": 3060.5259,
+          "spread_pct": 16.18,
+          "checksum": 2.99926233292
+        },
+        "mlp_forward_f32/B2048_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B2048_D512",
+          "shape": "2048x512,L=8",
+          "median_ms": 8980.679,
+          "min_ms": 8926.0078,
+          "spread_pct": 1.59,
+          "checksum": 3.52967524529
         }
       },
       "errors": {
@@ -541,8 +651,8 @@
       }
     },
     "matlab": {
-      "wall_seconds": 44.21,
-      "points_completed": 21,
+      "wall_seconds": 52.34,
+      "points_completed": 25,
       "rows": {
         "ewise_fusion_f32/M5": {
           "op": "ewise_fusion_f32",
@@ -732,6 +842,42 @@
           "min_ms": 176.469,
           "spread_pct": 7.11,
           "checksum": 8291.36443545
+        },
+        "stencil2d_f32/N512_S10": {
+          "op": "stencil2d_f32",
+          "tier": "N512_S10",
+          "shape": "512x512,S=10",
+          "median_ms": 27.7437,
+          "min_ms": 26.5821,
+          "spread_pct": 22.96,
+          "checksum": 0.00447131646797
+        },
+        "stencil2d_f32/N1024_S15": {
+          "op": "stencil2d_f32",
+          "tier": "N1024_S15",
+          "shape": "1024x1024,S=15",
+          "median_ms": 159.308,
+          "min_ms": 145.5269,
+          "spread_pct": 40.01,
+          "checksum": 0.00688785035163
+        },
+        "mlp_forward_f32/B1024_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B1024_D512",
+          "shape": "1024x512,L=8",
+          "median_ms": 16.5715,
+          "min_ms": 16.1125,
+          "spread_pct": 20.74,
+          "checksum": 2.99926257133
+        },
+        "mlp_forward_f32/B2048_D512": {
+          "op": "mlp_forward_f32",
+          "tier": "B2048_D512",
+          "shape": "2048x512,L=8",
+          "median_ms": 27.052,
+          "min_ms": 25.8853,
+          "spread_pct": 9.72,
+          "checksum": 3.52967500687
         }
       },
       "errors": {}
